@@ -196,7 +196,7 @@ class AdSkipper:
 		return None
 
 	def noteFocusedDocument(self, focusObj):
-		if not self._active or not getINI("AutoSkipAds"):
+		if not self._active or not getINI("AutoSkipAds") or getINI("DisableAnnouncementHold"):
 			return
 		treeInt = getattr(focusObj, "treeInterceptor", None)
 		if not isinstance(treeInt, browseMode.BrowseModeTreeInterceptor):
@@ -216,6 +216,8 @@ class AdSkipper:
 		log.debug("adSkip: speech hold started on page load for %s", url[:80])
 
 	def _onFilterSpeechSequence(self, speechSequence):
+		if getINI("DisableAnnouncementHold"):
+			return speechSequence
 		now = time.monotonic()
 		isPageLoadHold = now < self._pageLoadHoldUntil
 		holdTreeInt = self._pageLoadHoldTreeInt if isPageLoadHold else self._speechHoldTreeInt()

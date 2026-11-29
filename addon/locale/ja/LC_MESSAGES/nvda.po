@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AbsoluteYoutube 2026.12.0\n"
+"Project-Id-Version: AbsoluteYoutube 2026.12.1\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-25 17:38+0700\n"
+"POT-Creation-Date: 2026-11-29 07:59+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Japanese\n"
@@ -12,11 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: Youtube_settings.py:313
+#: Youtube_settings.py:319
 msgid "&Announce download progress"
 msgstr "ダウンロードの進捗を読み上げる(&A)"
 
-#: Youtube_settings.py:272
+#: Youtube_settings.py:278
 msgid "&Beep while converting"
 msgstr "変換中にビープ音を鳴らす(&B)"
 
@@ -24,7 +24,7 @@ msgstr "変換中にビープ音を鳴らす(&B)"
 msgid "&Browse..."
 msgstr "参照(&B)..."
 
-#: Youtube_settings.py:352
+#: Youtube_settings.py:358
 msgid "&Browser for automatic cookies (used when cookies file is off):"
 msgstr "自動クッキー用ブラウザ (クッキーファイルが無効な場合に使用)(&B):"
 
@@ -74,23 +74,23 @@ msgstr "選択項目をダウンロード(&D)"
 msgid "&Download folder"
 msgstr "ダウンロードフォルダ(&D)"
 
-#: update.py:173
+#: update.py:175
 msgid "&Later"
 msgstr "&L後で"
 
-#: Youtube_settings.py:399
+#: Youtube_settings.py:405
 msgid "&Mark as watched"
 msgstr "視聴済みとしてマーク(&M)"
 
-#: Youtube_settings.py:152
+#: Youtube_settings.py:153
 msgid "&Max concurrent downloads (1-4):"
 msgstr "同時ダウンロード数の上限 (1〜4)(&M):"
 
-#: Download_core.py:1210
+#: Download_core.py:1213
 msgid "&No"
 msgstr "いいえ(&N)"
 
-#: Youtube_settings.py:200
+#: Youtube_settings.py:206
 msgid "&Number of connections:"
 msgstr "接続数(&N):"
 
@@ -113,15 +113,15 @@ msgstr "ピン留めまたは解除(&P)"
 msgid "&Remove"
 msgstr "削除(&R)"
 
-#: Youtube_settings.py:246
+#: Youtube_settings.py:252
 msgid "&Retry count:"
 msgstr "再試行回数(&R):"
 
-#: Youtube_settings.py:308
+#: Youtube_settings.py:314
 msgid "&Say download complete"
 msgstr "ダウンロード完了を読み上げる(&S)"
 
-#: Youtube_settings.py:239
+#: Youtube_settings.py:245
 msgid "&Sleep between requests (seconds):"
 msgstr "リクエスト間の待機時間 (秒)(&S):"
 
@@ -129,24 +129,24 @@ msgstr "リクエスト間の待機時間 (秒)(&S):"
 msgid "&Source"
 msgstr "ソース(&S)"
 
-#: Youtube_settings.py:219
+#: Youtube_settings.py:225
 msgid "&Throttle rate (KB/s, 0=unlimited, step of 5):"
 msgstr "帯域制限 (KB/s、0=無制限、5刻み)(&T):"
 
-#: update.py:171
+#: update.py:173
 msgid "&Update now"
 msgstr "&U今すぐアップデート"
 
-#: Download_core.py:1209
+#: Download_core.py:1212
 msgid "&Yes"
 msgstr "はい(&Y)"
 
-#: subtitleWatcher.py:408
-#: subtitleWatcher.py:416
+#: subtitleWatcher.py:415
+#: subtitleWatcher.py:423
 msgid "...truncated"
 msgstr "...省略されました"
 
-#: Download_core.py:2015
+#: Download_core.py:2018
 msgid "0%"
 msgstr "0%"
 
@@ -158,7 +158,7 @@ msgstr "この名前のチャンネルはすでに存在します。上書きし
 msgid "A new version of yt-dlp is available: {latest}. Current: {current}. Please update in settings."
 msgstr "yt-dlpの新しいバージョンが利用可能です: {latest}。現在: {current}。設定からアップデートしてください。"
 
-#: Download_core.py:35
+#: Download_core.py:37
 #: Youtube_settings.py:36
 #: addonCore.py:47
 msgid "Absolute YouTube"
@@ -176,7 +176,7 @@ msgstr "Absolute YouTube 設定"
 msgid "Absolute Youtube"
 msgstr "Absolute Youtube"
 
-#: adSkip.py:526
+#: adSkip.py:528
 msgid "Ad skipped"
 msgstr "広告をスキップしました"
 
@@ -212,7 +212,7 @@ msgstr "ダウンロードリストに追加しました: {format} - {title}"
 msgid "Added to download queue: {format} - {title}"
 msgstr "ダウンロードキューに追加しました: {format} - {title}"
 
-#: Download_core.py:2601
+#: Download_core.py:2604
 msgid "Adding link as {format} to download queue"
 msgstr "リンクを {format} としてダウンロードキューに追加しています"
 
@@ -253,7 +253,7 @@ msgstr "すでにダウンロードキューにあります"
 msgid "An unexpected error occurred."
 msgstr "予期せぬエラーが発生しました。"
 
-#: Youtube_settings.py:319
+#: Youtube_settings.py:325
 msgid "Anti-blocking settings"
 msgstr "アンチブロッキング設定"
 
@@ -261,7 +261,7 @@ msgstr "アンチブロッキング設定"
 msgid "Are you sure you want to delete saved data for '{name}'?"
 msgstr "'{name}' の保存されたデータを削除してもよろしいですか？"
 
-#: Youtube_settings.py:228
+#: Youtube_settings.py:234
 msgid "At the maximum (10,000 KB/s = 10 MB/s), this limit essentially never binds -- YouTube's own per-connection serving speed and most home connections stay well under that, so the maximum behaves almost identically to leaving it at 0 (unlimited)."
 msgstr "最大値（10,000 KB/s = 10 MB/s）に設定した場合、YouTubeの接続ごとの配信速度や一般的な家庭の回線の多くはこれを大きく下回るため、実質的に制限がかかることはありません。したがって、最大値の設定は 0（無制限）のままにするのとほぼ同じ動作になります。"
 
@@ -270,7 +270,7 @@ msgstr "最大値（10,000 KB/s = 10 MB/s）に設定した場合、YouTubeの�
 msgid "Audio Quality"
 msgstr "音質"
 
-#: Youtube_settings.py:414
+#: Youtube_settings.py:420
 msgid "Auto-update yt-dlp on startup"
 msgstr "起動時にyt-dlpを自動更新する"
 
@@ -282,20 +282,20 @@ msgstr "自動字幕読み上げが無効になりました"
 msgid "Automatic subtitle reading enabled"
 msgstr "自動字幕読み上げが有効になりました"
 
-#: Youtube_settings.py:282
+#: Youtube_settings.py:288
 msgid "Beep &volume (%):"
 msgstr "ビープ音の音量(&V) (%):"
 
-#: Youtube_settings.py:298
+#: Youtube_settings.py:304
 msgid "Beep e&very (seconds):"
 msgstr "ビープ音を鳴らす間隔(&E) (秒):"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Brave"
 msgstr "Brave"
 
-#: Youtube_settings.py:520
+#: Youtube_settings.py:526
 msgid "Browser still running"
 msgstr "ブラウザが実行中です"
 
@@ -317,7 +317,7 @@ msgstr "ダウンロードフォルダを作成できません"
 msgid "Cannot create download folder."
 msgstr "ダウンロードフォルダを作成できません。"
 
-#: Download_core.py:1122
+#: Download_core.py:1125
 msgid "Cannot create folder"
 msgstr "フォルダを作成できません"
 
@@ -392,7 +392,7 @@ msgstr "チャンネル:"
 msgid "Checking for new videos..."
 msgstr "新しい動画を確認中..."
 
-#: Download_core.py:1388
+#: Download_core.py:1391
 msgid "Checking interrupted downloads..."
 msgstr "中断されたダウンロードを確認中..."
 
@@ -423,25 +423,25 @@ msgstr "上書きの確認"
 msgid "Content type:"
 msgstr "コンテンツの種類:"
 
-#: Download_core.py:1827
-#: Download_core.py:1849
+#: Download_core.py:1830
+#: Download_core.py:1852
 msgid "Converting"
 msgstr "変換中"
 
-#: Youtube_settings.py:626
-#: Youtube_settings.py:645
+#: Youtube_settings.py:632
+#: Youtube_settings.py:651
 msgid "Cookie export failed: {str}"
 msgstr "Cookie のエクスポートに失敗しました: {str}"
 
-#: Youtube_settings.py:636
+#: Youtube_settings.py:642
 msgid "Cookie export timed out"
 msgstr "Cookie のエクスポートがタイムアウトしました"
 
-#: Youtube_settings.py:329
+#: Youtube_settings.py:335
 msgid "Cookies &file:"
 msgstr "Cookie ファイル(&F):"
 
-#: Youtube_settings.py:668
+#: Youtube_settings.py:674
 msgid "Cookies exported successfully to {path}. Anti-blocking is now active."
 msgstr "Cookie が {path} に正常にエクスポートされました。アンチブロックが有効になっています。"
 
@@ -465,7 +465,7 @@ msgstr "今すぐタイトルを修正"
 msgid "Correcting title for selected video..."
 msgstr "選択した動画のタイトルを修正中..."
 
-#: adSkip.py:487
+#: adSkip.py:489
 msgid "Could not click the skip button."
 msgstr "スキップボタンをクリックできませんでした。"
 
@@ -478,15 +478,15 @@ msgstr "短縮URLを作成できませんでした"
 msgid "Could not create shortened URL"
 msgstr "短縮URLを作成できませんでした"
 
-#: Youtube_settings.py:610
+#: Youtube_settings.py:616
 msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating to support this browser's newer cookie encryption. Try 'Update yt-dlp now' below, then export again, or export from Firefox instead, which does not use this encryption. If it still fails, use the manual cookies.txt method."
 msgstr "{browser}のクッキーを復号化できませんでした（DPAPIの復号に失敗しました）。通常これは、このブラウザの新しいクッキー暗号化をサポートするためにyt-dlpをアップデートする必要があることを意味します。下の「今すぐyt-dlpをアップデート」を試してから再度エクスポートするか、代わりにこの暗号化を使用していないFirefoxからエクスポートしてください。それでも失敗する場合は、手動のcookies.txt方法を使用してください。"
 
-#: Youtube_settings.py:618
+#: Youtube_settings.py:624
 msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating. Try 'Update yt-dlp now' below, then export again. If it still fails, use the manual cookies.txt method instead."
 msgstr "{browser}のクッキーを復号化できませんでした（DPAPIの復号に失敗しました）。通常これは、yt-dlpをアップデートする必要があることを意味します。下の「今すぐyt-dlpをアップデート」を試してから再度エクスポートしてください。それでも失敗する場合は、代わりに手動のcookies.txt方法を使用してください。"
 
-#: update.py:255
+#: update.py:257
 msgid "Could not download the update. Opening the releases page."
 msgstr "アップデートをダウンロードできませんでした。リリースページを開きます。"
 
@@ -498,7 +498,7 @@ msgstr "プレビューURLを開けませんでした"
 msgid "Could not open the URL"
 msgstr "URLを開けませんでした"
 
-#: Youtube_settings.py:592
+#: Youtube_settings.py:598
 msgid "Could not read the {browser} cookie database. Close {browser} completely and try exporting again."
 msgstr "{browser}のクッキーデータベースを読み込めませんでした。{browser}を完全に終了してから、再度エクスポートを試してください。"
 
@@ -525,13 +525,17 @@ msgstr "削除"
 msgid "Delete selected"
 msgstr "選択項目を削除"
 
-#: Youtube_settings.py:781
+#: Youtube_settings.py:787
 msgid "Deno updated successfully"
 msgstr "Denoが正常に更新されました"
 
 #: Youtube_settings.py:66
 msgid "Destination folder"
 msgstr "保存先フォルダ"
+
+#: Youtube_settings.py:175
+msgid "Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped"
+msgstr "YouTubeの動画ページの読み込み中や広告のスキップ時にNVDAの読み上げを中断しない"
 
 #: download_list.py:127
 #: video_history.py:119
@@ -582,7 +586,7 @@ msgstr "すべてダウンロード"
 msgid "Download all {count} videos in this playlist?"
 msgstr "このプレイリストのすべての動画 {count} 件をダウンロードしますか？"
 
-#: Download_core.py:2059
+#: Download_core.py:2062
 msgid "Download complete"
 msgstr "ダウンロード完了"
 
@@ -598,39 +602,39 @@ msgstr "失敗したダウンロードの管理"
 msgid "Download fail manager (no failed)"
 msgstr "失敗したダウンロードの管理 (失敗なし)"
 
-#: Download_core.py:2169
+#: Download_core.py:2172
 msgid "Download failed"
 msgstr "ダウンロード失敗"
 
-#: Download_core.py:2193
+#: Download_core.py:2196
 msgid "Download failed due to an error"
 msgstr "エラーのためダウンロードに失敗しました"
 
-#: Download_core.py:2181
+#: Download_core.py:2184
 msgid "Download failed due to timeout"
 msgstr "タイムアウトのためダウンロードに失敗しました"
 
-#: Download_core.py:2227
+#: Download_core.py:2230
 msgid "Download failed to start"
 msgstr "ダウンロードを開始できませんでした"
 
-#: Download_core.py:2144
+#: Download_core.py:2147
 msgid "Download failed: YouTube blocked this request. Try exporting cookies from your browser in the Anti-blocking settings."
 msgstr "ダウンロード失敗: YouTubeがこのリクエストをブロックしました。アンチブロック設定でブラウザからクッキーをエクスポートしてください。"
 
-#: Download_core.py:2167
+#: Download_core.py:2170
 msgid "Download failed: YouTube reports this video is unavailable"
 msgstr "ダウンロードに失敗しました: YouTubeはこの動画を利用できないと報告しています"
 
-#: Download_core.py:2157
+#: Download_core.py:2160
 msgid "Download failed: the downloaded JavaScript runtime isn't working. Try deleting the bin folder in your AbsoluteYoutube config directory so it re-downloads."
 msgstr "ダウンロードに失敗しました: ダウンロードしたJavaScriptランタイムが機能していません。AbsoluteYoutubeの設定ディレクトリ内にあるbinフォルダーを削除して、再ダウンロードしてみてください。"
 
-#: Download_core.py:2165
+#: Download_core.py:2168
 msgid "Download failed: this may be because yt-dlp is outdated (current {current}, latest {latest}). Try updating yt-dlp in settings."
 msgstr "ダウンロードに失敗しました: yt-dlpが古くなっていることが原因の可能性があります（現在: {current}、最新: {latest}）。設定でyt-dlpを更新してみてください。"
 
-#: Download_core.py:2160
+#: Download_core.py:2163
 msgid "Download failed: yt-dlp needs a JavaScript runtime, which this add-on is downloading automatically in the background. Please wait a moment and try again."
 msgstr "ダウンロードに失敗しました: yt-dlpにはJavaScriptランタイムが必要であり、このアドオンがバックグラウンドで自動的にダウンロードしています。しばらく待ってからもう一度お試しください。"
 
@@ -674,7 +678,7 @@ msgstr "ダウンロードを開始しました: {title}"
 msgid "Downloading thumbnail..."
 msgstr "サムネイルをダウンロード中..."
 
-#: update.py:244
+#: update.py:246
 msgid "Downloading {name} {version}"
 msgstr "{name} {version} をダウンロード中"
 
@@ -803,7 +807,7 @@ msgstr "トリミングダイアログを開くエラー: {str}"
 msgid "Error opening video history: {str}"
 msgstr "動画履歴を開く際にエラーが発生しました: {str}"
 
-#: Download_core.py:2546
+#: Download_core.py:2549
 msgid "Error processing URL"
 msgstr "URLの処理エラー"
 
@@ -851,7 +855,7 @@ msgstr "エラー: トリミングモジュールが利用できません"
 msgid "Error: Video history module not available"
 msgstr "エラー: 動画履歴モジュールを利用できません"
 
-#: Download_core.py:2571
+#: Download_core.py:2574
 #: Trim.py:326
 msgid "Error: ffmpeg.exe not found."
 msgstr "エラー: ffmpeg.exe が見つかりません。"
@@ -860,19 +864,19 @@ msgstr "エラー: ffmpeg.exe が見つかりません。"
 msgid "Error: yt-dlp.exe not found."
 msgstr "エラー: yt-dlp.exe が見つかりません。"
 
-#: Youtube_settings.py:496
+#: Youtube_settings.py:502
 msgid "Export YouTube Cookies"
 msgstr "YouTube クッキーのエクスポート"
 
-#: Youtube_settings.py:362
+#: Youtube_settings.py:368
 msgid "Export YouTube Cookies (Anti-Block)"
 msgstr "YouTube クッキーのエクスポート (アンチブロック)"
 
-#: Youtube_settings.py:527
+#: Youtube_settings.py:533
 msgid "Exporting cookies from {browser}..."
 msgstr "{browser} からクッキーをエクスポートしています..."
 
-#: Youtube_settings.py:805
+#: Youtube_settings.py:811
 msgid "Failed to create the specified folder. Please select a valid folder."
 msgstr "指定されたフォルダーを作成できませんでした。有効なフォルダーを選択してください。"
 
@@ -902,19 +906,19 @@ msgstr "チャンネル動画を取得しています..."
 msgid "File Format"
 msgstr "ファイル形式"
 
-#: Download_core.py:2576
+#: Download_core.py:2579
 msgid "File already exists. Skipping download."
 msgstr "ファイルはすでに存在します。ダウンロードをスキップします。"
 
-#: Download_core.py:2532
+#: Download_core.py:2535
 msgid "File exists"
 msgstr "ファイルが存在します"
 
-#: Youtube_settings.py:389
+#: Youtube_settings.py:395
 msgid "Force I&Pv4"
 msgstr "IPv4を強制(&P)"
 
-#: Youtube_settings.py:394
+#: Youtube_settings.py:400
 msgid "Force I&Pv6"
 msgstr "IPv6を強制(&P)"
 
@@ -923,7 +927,7 @@ msgstr "IPv6を強制(&P)"
 msgid "Format"
 msgstr "形式"
 
-#: Download_core.py:1241
+#: Download_core.py:1244
 msgid ""
 "Found {count} interrupted downloads\n"
 "Resume all?"
@@ -939,7 +943,7 @@ msgstr "「{query}」の動画が {count} 件見つかりました。"
 msgid "Found {} videos..."
 msgstr "{} 件の動画が見つかりました..."
 
-#: Youtube_settings.py:253
+#: Youtube_settings.py:259
 msgid "Fragment &retries:"
 msgstr "断片と再試行(&R):"
 
@@ -957,12 +961,12 @@ msgstr "移動"
 msgid "Go to page of {}:"
 msgstr "{} のページへ移動:"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Google Chrome"
 msgstr "Google Chrome"
 
-#: Youtube_settings.py:458
+#: Youtube_settings.py:464
 msgid ""
 "How to get YouTube cookies:\n"
 "\n"
@@ -988,11 +992,11 @@ msgstr ""
 "\n"
 "クッキーを使用すると、YouTubeがログイン済みユーザーとして認識するため、ブロックを回避しやすくなります。"
 
-#: Youtube_settings.py:470
+#: Youtube_settings.py:476
 msgid "How to get cookies"
 msgstr "Cookieの取得方法"
 
-#: Youtube_settings.py:337
+#: Youtube_settings.py:343
 msgid "How to get cookies?"
 msgstr "Cookieの取得方法"
 
@@ -1034,7 +1038,7 @@ msgstr "アイテムを削除しました"
 msgid "Item removed."
 msgstr "項目が削除されました。"
 
-#: Youtube_settings.py:429
+#: Youtube_settings.py:435
 msgid "JavaScript Runtime (Deno)"
 msgstr "JavaScriptランタイム（Deno）"
 
@@ -1059,12 +1063,12 @@ msgstr "{count} 件の動画を読み込みました。"
 msgid "Loading playlist videos..."
 msgstr "プレイリストの動画を読み込み中..."
 
-#: Youtube_settings.py:139
+#: Youtube_settings.py:140
 msgid "MP3 &quality (kbps):"
 msgstr "MP3 の音質 (kbps)(&Q):"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Microsoft Edge"
 msgstr "Microsoft Edge"
 
@@ -1076,8 +1080,8 @@ msgstr "下に移動"
 msgid "Move Up"
 msgstr "上に移動"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Mozilla Firefox"
 msgstr "Mozilla Firefox"
 
@@ -1161,11 +1165,11 @@ msgstr "このチャンネルの保存されたデータはありません。"
 msgid "No saved data for this content type yet."
 msgstr "このコンテンツタイプの保存されたデータはまだありません。"
 
-#: adSkip.py:489
+#: adSkip.py:491
 msgid "No skip button found."
 msgstr "スキップボタンが見つかりません。"
 
-#: Download_core.py:2579
+#: Download_core.py:2582
 msgid "No valid multimedia link found."
 msgstr "有効なマルチメディアリンクが見つかりません。"
 
@@ -1183,7 +1187,7 @@ msgstr "ダウンロードする動画がありません。"
 msgid "Not a YouTube URL"
 msgstr "YouTubeのURLではありません"
 
-#: Download_core.py:2612
+#: Download_core.py:2615
 msgid "Not a YouTube video or valid multimedia link"
 msgstr "YouTubeの動画または有効なマルチメディアリンクではありません"
 
@@ -1203,8 +1207,8 @@ msgstr "ダウンロードリストを開く (シングルタップ)、ダウン
 msgid "Open in browser"
 msgstr "ブラウザで開く"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Opera"
 msgstr "Opera"
 
@@ -1301,7 +1305,7 @@ msgstr "前のページ"
 msgid "Processing snapshot..."
 msgstr "スナップショットを処理中..."
 
-#: Youtube_settings.py:383
+#: Youtube_settings.py:389
 msgid "Proxy &URL:"
 msgstr "プロキシ URL(&U):"
 
@@ -1326,15 +1330,15 @@ msgstr "動画履歴からすべてのアイテムを削除しますか？"
 msgid "Remove from list"
 msgstr "リストから削除"
 
-#: Youtube_settings.py:403
+#: Youtube_settings.py:409
 msgid "Reset to &safe settings (recommended if blocked)"
 msgstr "安全な設定にリセット (ブロックされた場合に推奨) (&s)"
 
-#: Youtube_settings.py:688
+#: Youtube_settings.py:694
 msgid "Reset to safe settings. Remember to use cookies for best results."
 msgstr "安全な設定にリセットします。最良の結果を得るためにクッキーを使用することを忘れないでください。"
 
-#: Download_core.py:1203
+#: Download_core.py:1206
 msgid "Resume downloads"
 msgstr "ダウンロードを再開"
 
@@ -1414,7 +1418,7 @@ msgstr "検索中..."
 msgid "Select a directory"
 msgstr "ディレクトリの選択"
 
-#: Youtube_settings.py:491
+#: Youtube_settings.py:497
 msgid ""
 "Select the browser you are currently logged into YouTube with.\n"
 "Close that browser first if possible -- yt-dlp usually cannot read its cookie database while the browser is still running."
@@ -1456,15 +1460,15 @@ msgstr "ショート"
 msgid "Show items:"
 msgstr "表示アイテム:"
 
-#: Youtube_settings.py:260
+#: Youtube_settings.py:266
 msgid "Skip &unavailable fragments"
 msgstr "利用不可のフラグメントをスキップ(&u)"
 
-#: Youtube_settings.py:168
+#: Youtube_settings.py:169
 msgid "Skip YouTube a&ds automatically (Z skips the ad that is playing)"
 msgstr "YouTubeの広告を自動的にスキップする (Zで再生中の広告をスキップ)"
 
-#: Youtube_settings.py:176
+#: Youtube_settings.py:182
 msgid "Skip button te&xt for other YouTube languages, comma separated (for example {example}):"
 msgstr "他のYouTube言語のスキップボタンのテキスト、カンマ区切り（例: {example}）："
 
@@ -1484,11 +1488,11 @@ msgstr "スナップショット"
 msgid "Snapshot file already exists"
 msgstr "スナップショットファイルはすでに存在します"
 
-#: Youtube_settings.py:267
+#: Youtube_settings.py:273
 msgid "Sound && Status Announcements"
 msgstr "サウンドとステータスの通知(&S)"
 
-#: Youtube_settings.py:191
+#: Youtube_settings.py:197
 msgid "Speed && Connections"
 msgstr "速度と接続(&S)"
 
@@ -1523,7 +1527,7 @@ msgstr "ダウンロードを開始します: {format} - {title}"
 msgid "Starting download: {title}"
 msgstr "ダウンロードを開始します: {title}"
 
-#: Download_core.py:1640
+#: Download_core.py:1643
 msgid "Starting next download from queue: {title}"
 msgstr "キューから次のダウンロードを開始します: {title}"
 
@@ -1547,11 +1551,11 @@ msgstr "この項目にはウェブアドレスがありません"
 msgid "This item is already downloading"
 msgstr "このアイテムはすでにダウンロード中です"
 
-#: Download_core.py:2142
+#: Download_core.py:2145
 msgid "This livestream hasn't started yet. It starts in {time}."
 msgstr "このライブ配信はまだ始まっていません。{time}後に始まります。"
 
-#: Download_core.py:2140
+#: Download_core.py:2143
 msgid "This video hasn't premiered yet. It starts in {time}."
 msgstr "この動画はまだプレミア公開されていません。{time}後に始まります。"
 
@@ -1603,11 +1607,11 @@ msgstr "URLをクリップボードにコピーしました"
 msgid "URL is required"
 msgstr "URLが必要です"
 
-#: Download_core.py:2517
+#: Download_core.py:2520
 msgid "URL not found"
 msgstr "URLが見つかりません"
 
-#: Download_core.py:1495
+#: Download_core.py:1498
 #: addonCore.py:420
 #: downloadFail.py:110
 #: downloadFail.py:111
@@ -1626,66 +1630,66 @@ msgstr "固定を解除"
 msgid "Unpinned"
 msgstr "ピン留め解除されました"
 
-#: Youtube_settings.py:434
+#: Youtube_settings.py:440
 msgid "Update Deno now"
 msgstr "今すぐDenoを更新"
 
-#: Youtube_settings.py:770
-#: Youtube_settings.py:785
+#: Youtube_settings.py:776
+#: Youtube_settings.py:791
 #: addonCore.py:298
 msgid "Update failed: {str}"
 msgstr "更新に失敗しました: {str}"
 
-#: Youtube_settings.py:423
-#: Youtube_settings.py:438
+#: Youtube_settings.py:429
+#: Youtube_settings.py:444
 msgid "Update status: Idle"
 msgstr "更新ステータス: 待機中"
 
-#: Youtube_settings.py:769
-#: Youtube_settings.py:784
+#: Youtube_settings.py:775
+#: Youtube_settings.py:790
 msgid "Update status: Update failed: {str}"
 msgstr "更新ステータス: 更新に失敗しました: {str}"
 
-#: Youtube_settings.py:765
-#: Youtube_settings.py:780
+#: Youtube_settings.py:771
+#: Youtube_settings.py:786
 msgid "Update status: Update successful"
 msgstr "更新ステータス: 更新成功"
 
-#: Youtube_settings.py:754
-#: Youtube_settings.py:777
+#: Youtube_settings.py:760
+#: Youtube_settings.py:783
 msgid "Update status: Updating..."
 msgstr "更新ステータス: 更新中..."
 
-#: Youtube_settings.py:419
+#: Youtube_settings.py:425
 msgid "Update yt-dlp now"
 msgstr "今すぐ yt-dlp を更新"
 
-#: Youtube_settings.py:778
+#: Youtube_settings.py:784
 msgid "Updating Deno..."
 msgstr "Denoを更新中..."
 
-#: Youtube_settings.py:755
+#: Youtube_settings.py:761
 #: addonCore.py:293
 msgid "Updating yt-dlp..."
 msgstr "yt-dlp を更新しています..."
 
-#: Youtube_settings.py:324
+#: Youtube_settings.py:330
 msgid "Use &cookies (recommended to avoid block)"
 msgstr "クッキーを使用する (&C) (ブロックを避けるため推奨)"
 
-#: Youtube_settings.py:367
+#: Youtube_settings.py:373
 msgid "Use &custom user agent"
 msgstr "カスタムユーザーエージェントを使用する (&C)"
 
-#: Youtube_settings.py:378
+#: Youtube_settings.py:384
 msgid "Use &proxy"
 msgstr "プロキシを使用する (&P)"
 
-#: Youtube_settings.py:196
+#: Youtube_settings.py:202
 msgid "Use download section"
 msgstr "ダウンロードセクションを使用する"
 
-#: Youtube_settings.py:372
+#: Youtube_settings.py:378
 msgid "User &agent:"
 msgstr "ユーザーエージェント (&A):"
 
@@ -1733,7 +1737,7 @@ msgstr "待機中"
 msgid "You must be on a YouTube page to use this feature"
 msgstr "この機能を使用するにはYouTubeのページを開いている必要があります"
 
-#: Youtube_settings.py:163
+#: Youtube_settings.py:164
 msgid "YouTube ad skipping"
 msgstr "YouTube広告のスキップ"
 
@@ -1757,21 +1761,21 @@ msgstr "読み込み中..."
 msgid "unknown"
 msgstr "不明"
 
-#: Youtube_settings.py:625
+#: Youtube_settings.py:631
 msgid "unknown error"
 msgstr "不明なエラー"
 
-#: Youtube_settings.py:409
+#: Youtube_settings.py:415
 msgid "yt-dlp Update"
 msgstr "yt-dlp のアップデート"
 
-#: Youtube_settings.py:766
+#: Youtube_settings.py:772
 #: addonCore.py:295
 msgid "yt-dlp updated successfully"
 msgstr "yt-dlp が正常にアップデートされました"
 
-#: Download_core.py:2549
-#: Youtube_settings.py:507
+#: Download_core.py:2552
+#: Youtube_settings.py:513
 msgid "yt-dlp.exe missing"
 msgstr "yt-dlp.exe がありません"
 
@@ -1780,7 +1784,7 @@ msgstr "yt-dlp.exe がありません"
 msgid "yt-dlp.exe not found."
 msgstr "yt-dlp.exe が見つかりません。"
 
-#: Youtube_settings.py:513
+#: Youtube_settings.py:519
 msgid ""
 "{browser} appears to still be running. The cookie database is usually locked while the browser is open, so the export will likely fail with a database error.\n"
 "\n"
@@ -1799,15 +1803,15 @@ msgstr "{count}件のダウンロードをキューに追加しました。"
 msgid "{count} new items updated."
 msgstr "{count}件の新しい項目を更新しました。"
 
-#: Download_core.py:1857
+#: Download_core.py:1860
 msgid "{mb} MB downloaded"
 msgstr "{mb} MB ダウンロード済み"
 
-#: update.py:159
+#: update.py:161
 msgid "{name} update"
 msgstr "{name} のアップデート"
 
-#: update.py:164
+#: update.py:166
 msgid ""
 "{name} {new} is available (installed: {old}).\n"
 "Update now?"
@@ -1815,7 +1819,7 @@ msgstr ""
 "{name} {new} が利用可能です (インストール済み: {old})。\n"
 "今すぐアップデートしますか？"
 
-#: Download_core.py:1842
+#: Download_core.py:1845
 msgid "{percent}%"
 msgstr "{percent}%"
 

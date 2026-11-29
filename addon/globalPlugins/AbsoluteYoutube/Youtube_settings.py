@@ -136,6 +136,7 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 		)
 		self.autoReadSubtitlesChk.SetValue(getINI("AutoReadSubtitles"))
 
+
 		qualityLabel = _("MP3 &quality (kbps):")
 		self.qualityChoice = behaviorHelper.addLabeledControl(
 			qualityLabel,
@@ -169,6 +170,11 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 		)
 		self.autoSkipAdsChk.SetValue(getINI("AutoSkipAds"))
 		self.autoSkipAdsChk.Bind(wx.EVT_CHECKBOX, self.on_auto_skip_ads_toggled)
+
+		self.disableHoldChk = adSkipHelper.addItem(
+			wx.CheckBox(adSkipBox, label=_("Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped"))
+		)
+		self.disableHoldChk.SetValue(getINI("DisableAnnouncementHold"))
 
 		# The Thai word is written as escapes because source files stay ASCII.
 		skipWordExample = "\u0e02\u0e49\u0e32\u0e21"
@@ -845,4 +851,5 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 		setINI("SubtitleLanguages", _cleanSubtitleLanguages(self.subtitleLangText.GetValue()))
 		setINI("AutoReadSubtitles", self.autoReadSubtitlesChk.GetValue())
 		setINI("AutoSkipAds", self.autoSkipAdsChk.GetValue())
+		setINI("DisableAnnouncementHold", self.disableHoldChk.GetValue())
 		setINI("AdSkipExtraWords", cleanSkipWords(self.adSkipWordsText.GetValue()))

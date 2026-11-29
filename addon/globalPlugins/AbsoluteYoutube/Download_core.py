@@ -30,6 +30,8 @@ import urllib.request
 import zipfile
 from queue import Queue, Empty
 
+from .netUtils import openUrl
+
 addonHandler.initTranslation()
 
 AddOnSummary = _("Absolute YouTube")
@@ -406,6 +408,7 @@ _SETTING_DEFAULTS = {
 	"SubtitleLanguages": "th,en",
 	"AutoReadSubtitles": False,
 	"AutoSkipAds": True,
+	"DisableAnnouncementHold": True,
 	"AdSkipExtraWords": "",
 }
 
@@ -596,7 +599,7 @@ def download_and_replace_yt_dlp_binary():
 		headers={'User-Agent': 'Mozilla/5.0'}
 	)
 	temp_file = os.path.join(tempfile.gettempdir(), f"yt-dlp_{uuid.uuid4().hex}.exe")
-	with urllib.request.urlopen(req) as response, open(temp_file, 'wb') as out_file:
+	with openUrl(req) as response, open(temp_file, 'wb') as out_file:
 		out_file.write(response.read())
 	shutil.move(temp_file, YouTubeEXE)
 	# yt-dlp caches per-player-version extraction results (signature and
@@ -690,7 +693,7 @@ def get_yt_dlp_versions():
 			"https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest",
 			headers={'User-Agent': 'Mozilla/5.0'}
 		)
-		with urllib.request.urlopen(req, timeout=10) as response:
+		with openUrl(req, timeout=10) as response:
 			data = json.loads(response.read().decode())
 			latest_version = data['tag_name']
 		return current_version, latest_version
@@ -716,7 +719,7 @@ def _download_aria2c_worker(statusCallback=None):
 				Aria2cReleaseAPI,
 				headers={'User-Agent': 'Mozilla/5.0'}
 			)
-			with urllib.request.urlopen(releaseReq, timeout=15) as response:
+			with openUrl(releaseReq, timeout=15) as response:
 				releaseData = json.loads(response.read().decode())
 			assetUrl = None
 			for asset in releaseData.get('assets', []):
@@ -728,7 +731,7 @@ def _download_aria2c_worker(statusCallback=None):
 				log("Error: no matching win-64bit aria2c release asset found")
 				return
 			zipReq = urllib.request.Request(assetUrl, headers={'User-Agent': 'Mozilla/5.0'})
-			with urllib.request.urlopen(zipReq, timeout=60) as response, open(tmpZipPath, 'wb') as f:
+			with openUrl(zipReq, timeout=60) as response, open(tmpZipPath, 'wb') as f:
 				shutil.copyfileobj(response, f)
 			with zipfile.ZipFile(tmpZipPath, 'r') as archive:
 				exeEntryName = next((n for n in archive.namelist() if n.lower().endswith("aria2c.exe")), None)
@@ -791,7 +794,7 @@ def _fetch_and_install_deno():
 		DenoReleaseAPI,
 		headers={'User-Agent': 'Mozilla/5.0'}
 	)
-	with urllib.request.urlopen(releaseReq, timeout=15) as response:
+	with openUrl(releaseReq, timeout=15) as response:
 		releaseData = json.loads(response.read().decode())
 	assetUrl = None
 	for asset in releaseData.get('assets', []):
@@ -811,7 +814,7 @@ def _fetch_and_install_deno():
 	tmpZipPath = os.path.join(DenoDir, f"deno_download_{uuid.uuid4().hex}.tmp")
 	try:
 		zipReq = urllib.request.Request(assetUrl, headers={'User-Agent': 'Mozilla/5.0'})
-		with urllib.request.urlopen(zipReq, timeout=120) as response, open(tmpZipPath, 'wb') as f:
+		with openUrl(zipReq, timeout=120) as response, open(tmpZipPath, 'wb') as f:
 			shutil.copyfileobj(response, f)
 		with zipfile.ZipFile(tmpZipPath, 'r') as archive:
 			exeEntryName = next((n for n in archive.namelist() if n.lower().endswith("deno.exe")), None)
@@ -1717,7 +1720,7 @@ def estimate_optimal_connections(user_setting):
 			)
 			probe_start = time.time()
 			bytes_read = 0
-			with urllib.request.urlopen(probe_request, timeout=5) as resp:
+			with openUrl(probe_request, timeout=5) as resp:
 				deadline = probe_start + 5
 				while bytes_read < probe_bytes and time.time() < deadline:
 					chunk = resp.read(16_384)

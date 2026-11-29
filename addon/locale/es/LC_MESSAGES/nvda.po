@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AbsoluteYoutube 2026.12.0\n"
+"Project-Id-Version: AbsoluteYoutube 2026.12.1\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-25 17:38+0700\n"
+"POT-Creation-Date: 2026-11-29 07:59+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Spanish\n"
@@ -12,11 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: Youtube_settings.py:313
+#: Youtube_settings.py:319
 msgid "&Announce download progress"
 msgstr "&Anunciar progreso de descarga"
 
-#: Youtube_settings.py:272
+#: Youtube_settings.py:278
 msgid "&Beep while converting"
 msgstr "&Emitir pitido al convertir"
 
@@ -24,7 +24,7 @@ msgstr "&Emitir pitido al convertir"
 msgid "&Browse..."
 msgstr "&Examinar..."
 
-#: Youtube_settings.py:352
+#: Youtube_settings.py:358
 msgid "&Browser for automatic cookies (used when cookies file is off):"
 msgstr "&Navegador para cookies automáticas (usado cuando el archivo de cookies está desactivado):"
 
@@ -74,24 +74,24 @@ msgstr "&Descargar seleccionado"
 msgid "&Download folder"
 msgstr "&Carpeta de descargas"
 
-#: update.py:173
+#: update.py:175
 msgid "&Later"
 msgstr "&Más tarde"
 
-#: Youtube_settings.py:399
+#: Youtube_settings.py:405
 msgid "&Mark as watched"
 msgstr "&Marcar como visto"
 
-#: Youtube_settings.py:152
+#: Youtube_settings.py:153
 msgid "&Max concurrent downloads (1-4):"
 msgstr "&Máximo de descargas simultáneas (1-4):"
 
-#: Download_core.py:1210
+#: Download_core.py:1213
 # keep-identical
 msgid "&No"
 msgstr "&No"
 
-#: Youtube_settings.py:200
+#: Youtube_settings.py:206
 msgid "&Number of connections:"
 msgstr "&Número de conexiones:"
 
@@ -114,15 +114,15 @@ msgstr "&Fijar o des fijar"
 msgid "&Remove"
 msgstr "E&liminar"
 
-#: Youtube_settings.py:246
+#: Youtube_settings.py:252
 msgid "&Retry count:"
 msgstr "&Número de reintentos:"
 
-#: Youtube_settings.py:308
+#: Youtube_settings.py:314
 msgid "&Say download complete"
 msgstr "&Decir descarga completa"
 
-#: Youtube_settings.py:239
+#: Youtube_settings.py:245
 msgid "&Sleep between requests (seconds):"
 msgstr "&Suspender entre solicitudes (segundos):"
 
@@ -130,24 +130,24 @@ msgstr "&Suspender entre solicitudes (segundos):"
 msgid "&Source"
 msgstr "&Origen"
 
-#: Youtube_settings.py:219
+#: Youtube_settings.py:225
 msgid "&Throttle rate (KB/s, 0=unlimited, step of 5):"
 msgstr "&Tasa de limitación (KB/s, 0=sin límite, intervalo de 5):"
 
-#: update.py:171
+#: update.py:173
 msgid "&Update now"
 msgstr "&Actualizar ahora"
 
-#: Download_core.py:1209
+#: Download_core.py:1212
 msgid "&Yes"
 msgstr "&Sí"
 
-#: subtitleWatcher.py:408
-#: subtitleWatcher.py:416
+#: subtitleWatcher.py:415
+#: subtitleWatcher.py:423
 msgid "...truncated"
 msgstr "...truncado"
 
-#: Download_core.py:2015
+#: Download_core.py:2018
 msgid "0%"
 msgstr "0%"
 
@@ -159,7 +159,7 @@ msgstr "Ya existe un canal con este nombre. ¿Sobrescribir?"
 msgid "A new version of yt-dlp is available: {latest}. Current: {current}. Please update in settings."
 msgstr "Hay una nueva versión de yt-dlp disponible: {latest}. Actual: {current}. Por favor, actualiza en la configuración."
 
-#: Download_core.py:35
+#: Download_core.py:37
 #: Youtube_settings.py:36
 #: addonCore.py:47
 msgid "Absolute YouTube"
@@ -177,7 +177,7 @@ msgstr "Configuración de YouTube absoluto"
 msgid "Absolute Youtube"
 msgstr "YouTube absoluto"
 
-#: adSkip.py:526
+#: adSkip.py:528
 msgid "Ad skipped"
 msgstr "Anuncio omitido"
 
@@ -213,7 +213,7 @@ msgstr "Añadido a la lista de descargas: {format} - {title}"
 msgid "Added to download queue: {format} - {title}"
 msgstr "Añadido a la cola de descargas: {format} - {title}"
 
-#: Download_core.py:2601
+#: Download_core.py:2604
 msgid "Adding link as {format} to download queue"
 msgstr "Añadiendo enlace como {format} a la cola de descargas"
 
@@ -254,7 +254,7 @@ msgstr "Ya está en la cola de descargas"
 msgid "An unexpected error occurred."
 msgstr "Se ha producido un error inesperado."
 
-#: Youtube_settings.py:319
+#: Youtube_settings.py:325
 msgid "Anti-blocking settings"
 msgstr "Configuración antibloqueo"
 
@@ -262,7 +262,7 @@ msgstr "Configuración antibloqueo"
 msgid "Are you sure you want to delete saved data for '{name}'?"
 msgstr "¿Está seguro de que desea eliminar los datos guardados de '{name}'?"
 
-#: Youtube_settings.py:228
+#: Youtube_settings.py:234
 msgid "At the maximum (10,000 KB/s = 10 MB/s), this limit essentially never binds -- YouTube's own per-connection serving speed and most home connections stay well under that, so the maximum behaves almost identically to leaving it at 0 (unlimited)."
 msgstr "Al máximo (10 000 KB/s = 10 MB/s), este límite prácticamente nunca se aplica; la velocidad de servicio propia de YouTube por cada conexión y la mayoría de las conexiones domésticas se mantienen muy por debajo de eso, por lo que el máximo se comporta casi de forma idéntica a dejarlo en 0 (ilimitado)."
 
@@ -271,7 +271,7 @@ msgstr "Al máximo (10 000 KB/s = 10 MB/s), este límite prácticamente nunca se
 msgid "Audio Quality"
 msgstr "Calidad de audio"
 
-#: Youtube_settings.py:414
+#: Youtube_settings.py:420
 msgid "Auto-update yt-dlp on startup"
 msgstr "Actualizar automáticamente yt-dlp al iniciar"
 
@@ -283,20 +283,20 @@ msgstr "Lectura automática de subtítulos desactivada"
 msgid "Automatic subtitle reading enabled"
 msgstr "Lectura automática de subtítulos activada"
 
-#: Youtube_settings.py:282
+#: Youtube_settings.py:288
 msgid "Beep &volume (%):"
 msgstr "Tono de &volumen (%):"
 
-#: Youtube_settings.py:298
+#: Youtube_settings.py:304
 msgid "Beep e&very (seconds):"
 msgstr "Tono ca&da (segundos):"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Brave"
 msgstr "Brave"
 
-#: Youtube_settings.py:520
+#: Youtube_settings.py:526
 msgid "Browser still running"
 msgstr "El navegador sigue abierto"
 
@@ -318,7 +318,7 @@ msgstr "No se puede crear la carpeta de descargas"
 msgid "Cannot create download folder."
 msgstr "No se puede crear la carpeta de descargas."
 
-#: Download_core.py:1122
+#: Download_core.py:1125
 msgid "Cannot create folder"
 msgstr "No se puede crear la carpeta"
 
@@ -393,7 +393,7 @@ msgstr "Canal:"
 msgid "Checking for new videos..."
 msgstr "Comprobando nuevos vídeos..."
 
-#: Download_core.py:1388
+#: Download_core.py:1391
 msgid "Checking interrupted downloads..."
 msgstr "Comprobando descargas interrumpidas..."
 
@@ -424,25 +424,25 @@ msgstr "Confirmar sobrescritura"
 msgid "Content type:"
 msgstr "Tipo de contenido:"
 
-#: Download_core.py:1827
-#: Download_core.py:1849
+#: Download_core.py:1830
+#: Download_core.py:1852
 msgid "Converting"
 msgstr "Convirtiendo"
 
-#: Youtube_settings.py:626
-#: Youtube_settings.py:645
+#: Youtube_settings.py:632
+#: Youtube_settings.py:651
 msgid "Cookie export failed: {str}"
 msgstr "Error al exportar las cookies: {str}"
 
-#: Youtube_settings.py:636
+#: Youtube_settings.py:642
 msgid "Cookie export timed out"
 msgstr "Tiempo de espera agotado al exportar las cookies"
 
-#: Youtube_settings.py:329
+#: Youtube_settings.py:335
 msgid "Cookies &file:"
 msgstr "Cookies &archivo:"
 
-#: Youtube_settings.py:668
+#: Youtube_settings.py:674
 msgid "Cookies exported successfully to {path}. Anti-blocking is now active."
 msgstr "Cookies exportadas correctamente a {path}. La protección antibloqueo está activa."
 
@@ -466,7 +466,7 @@ msgstr "Corregir título ahora"
 msgid "Correcting title for selected video..."
 msgstr "Corrigiendo título del vídeo seleccionado..."
 
-#: adSkip.py:487
+#: adSkip.py:489
 msgid "Could not click the skip button."
 msgstr "No se pudo hacer clic en el botón de omitir."
 
@@ -479,15 +479,15 @@ msgstr "No se pudo crear la URL corta"
 msgid "Could not create shortened URL"
 msgstr "No se pudo crear la URL abreviada"
 
-#: Youtube_settings.py:610
+#: Youtube_settings.py:616
 msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating to support this browser's newer cookie encryption. Try 'Update yt-dlp now' below, then export again, or export from Firefox instead, which does not use this encryption. If it still fails, use the manual cookies.txt method."
 msgstr "No se pudieron descifrar las cookies de {browser} (falló el descifrado DPAPI). Esto usually significa que yt-dlp necesita actualizarse para admitir el cifrado de cookies más reciente de este navegador. Intente actualizar yt-dlp a continuación y vuelva a exportar, o exporte desde Firefox, que no usa este cifrado. Si sigue fallando, use el método manual de cookies.txt."
 
-#: Youtube_settings.py:618
+#: Youtube_settings.py:624
 msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating. Try 'Update yt-dlp now' below, then export again. If it still fails, use the manual cookies.txt method instead."
 msgstr "No se pudieron descifrar las cookies de {browser} (falló el descifrado DPAPI). Esto usually significa que yt-dlp necesita actualizarse. Intente actualizar yt-dlp a continuación y vuelva a exportar. Si sigue fallando, use el método manual de cookies.txt."
 
-#: update.py:255
+#: update.py:257
 msgid "Could not download the update. Opening the releases page."
 msgstr "No se pudo descargar la actualización. Abriendo la página de versiones."
 
@@ -499,7 +499,7 @@ msgstr "No se pudo abrir la URL de vista previa"
 msgid "Could not open the URL"
 msgstr "No se pudo abrir la URL"
 
-#: Youtube_settings.py:592
+#: Youtube_settings.py:598
 msgid "Could not read the {browser} cookie database. Close {browser} completely and try exporting again."
 msgstr "No se pudo leer la base de datos de cookies de {browser}. Cierre {browser} por completo e intente exportar de nuevo."
 
@@ -526,13 +526,17 @@ msgstr "Eliminar"
 msgid "Delete selected"
 msgstr "Eliminar selección"
 
-#: Youtube_settings.py:781
+#: Youtube_settings.py:787
 msgid "Deno updated successfully"
 msgstr "Deno actualizado correctamente"
 
 #: Youtube_settings.py:66
 msgid "Destination folder"
 msgstr "Carpeta de destino"
+
+#: Youtube_settings.py:175
+msgid "Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped"
+msgstr "No silenciar los anuncios de NVDA mientras se carga una página de vídeo de YouTube o se omite un anuncio"
 
 #: download_list.py:127
 #: video_history.py:119
@@ -583,7 +587,7 @@ msgstr "Descargar todo"
 msgid "Download all {count} videos in this playlist?"
 msgstr "¿Descargar los {count} videos de esta lista de reproducción?"
 
-#: Download_core.py:2059
+#: Download_core.py:2062
 msgid "Download complete"
 msgstr "Descarga completa"
 
@@ -599,39 +603,39 @@ msgstr "Administrador de descargas fallidas"
 msgid "Download fail manager (no failed)"
 msgstr "Administrador de descargas fallidas (sin errores)"
 
-#: Download_core.py:2169
+#: Download_core.py:2172
 msgid "Download failed"
 msgstr "Descarga fallida"
 
-#: Download_core.py:2193
+#: Download_core.py:2196
 msgid "Download failed due to an error"
 msgstr "Descarga fallida debido a un error"
 
-#: Download_core.py:2181
+#: Download_core.py:2184
 msgid "Download failed due to timeout"
 msgstr "Descarga fallida debido a un tiempo de espera agotado"
 
-#: Download_core.py:2227
+#: Download_core.py:2230
 msgid "Download failed to start"
 msgstr "La descarga no pudo iniciarse"
 
-#: Download_core.py:2144
+#: Download_core.py:2147
 msgid "Download failed: YouTube blocked this request. Try exporting cookies from your browser in the Anti-blocking settings."
 msgstr "Descarga fallida: YouTube bloqueó esta solicitud. Intente exportar las cookies de su navegador en la configuración antibloqueo."
 
-#: Download_core.py:2167
+#: Download_core.py:2170
 msgid "Download failed: YouTube reports this video is unavailable"
 msgstr "Error en la descarga: YouTube indica que este vídeo no está disponible"
 
-#: Download_core.py:2157
+#: Download_core.py:2160
 msgid "Download failed: the downloaded JavaScript runtime isn't working. Try deleting the bin folder in your AbsoluteYoutube config directory so it re-downloads."
 msgstr "Error en la descarga: el entorno de ejecución de JavaScript descargado no funciona. Prueba a eliminar la carpeta bin en el directorio de configuración de AbsoluteYoutube para que se vuelva a descargar."
 
-#: Download_core.py:2165
+#: Download_core.py:2168
 msgid "Download failed: this may be because yt-dlp is outdated (current {current}, latest {latest}). Try updating yt-dlp in settings."
 msgstr "Error en la descarga: esto puede deberse a que yt-dlp está desactualizado (actual {current}, última {latest}). Prueba a actualizar yt-dlp en la configuración."
 
-#: Download_core.py:2160
+#: Download_core.py:2163
 msgid "Download failed: yt-dlp needs a JavaScript runtime, which this add-on is downloading automatically in the background. Please wait a moment and try again."
 msgstr "Error en la descarga: yt-dlp necesita un entorno de ejecución de JavaScript, que este complemento está descargando automáticamente en segundo plano. Espera un momento y vuelve a intentarlo."
 
@@ -675,7 +679,7 @@ msgstr "Descarga iniciada para: {title}"
 msgid "Downloading thumbnail..."
 msgstr "Descargando miniatura..."
 
-#: update.py:244
+#: update.py:246
 msgid "Downloading {name} {version}"
 msgstr "Descargando {name} {version}"
 
@@ -805,7 +809,7 @@ msgstr "Error al abrir el diálogo de recorte: {str}"
 msgid "Error opening video history: {str}"
 msgstr "Error al abrir el historial de vídeos: {str}"
 
-#: Download_core.py:2546
+#: Download_core.py:2549
 msgid "Error processing URL"
 msgstr "Error al procesar la URL"
 
@@ -853,7 +857,7 @@ msgstr "Error: El módulo de recorte no está disponible"
 msgid "Error: Video history module not available"
 msgstr "Error: El módulo de historial de vídeos no está disponible"
 
-#: Download_core.py:2571
+#: Download_core.py:2574
 #: Trim.py:326
 msgid "Error: ffmpeg.exe not found."
 msgstr "Error: no se encontró ffmpeg.exe."
@@ -862,19 +866,19 @@ msgstr "Error: no se encontró ffmpeg.exe."
 msgid "Error: yt-dlp.exe not found."
 msgstr "Error: no se encontró yt-dlp.exe."
 
-#: Youtube_settings.py:496
+#: Youtube_settings.py:502
 msgid "Export YouTube Cookies"
 msgstr "Exportar cookies de YouTube"
 
-#: Youtube_settings.py:362
+#: Youtube_settings.py:368
 msgid "Export YouTube Cookies (Anti-Block)"
 msgstr "Exportar cookies de YouTube (antibloqueo)"
 
-#: Youtube_settings.py:527
+#: Youtube_settings.py:533
 msgid "Exporting cookies from {browser}..."
 msgstr "Exportando cookies de {browser}..."
 
-#: Youtube_settings.py:805
+#: Youtube_settings.py:811
 msgid "Failed to create the specified folder. Please select a valid folder."
 msgstr "Error al crear la carpeta especificada. Seleccione una carpeta válida."
 
@@ -904,19 +908,19 @@ msgstr "Obteniendo videos del canal..."
 msgid "File Format"
 msgstr "Formato de archivo"
 
-#: Download_core.py:2576
+#: Download_core.py:2579
 msgid "File already exists. Skipping download."
 msgstr "El archivo ya existe. Omitiendo la descarga."
 
-#: Download_core.py:2532
+#: Download_core.py:2535
 msgid "File exists"
 msgstr "El archivo ya existe"
 
-#: Youtube_settings.py:389
+#: Youtube_settings.py:395
 msgid "Force I&Pv4"
 msgstr "Forzar I&Pv4"
 
-#: Youtube_settings.py:394
+#: Youtube_settings.py:400
 msgid "Force I&Pv6"
 msgstr "Forzar I&Pv6"
 
@@ -925,7 +929,7 @@ msgstr "Forzar I&Pv6"
 msgid "Format"
 msgstr "Formato"
 
-#: Download_core.py:1241
+#: Download_core.py:1244
 msgid ""
 "Found {count} interrupted downloads\n"
 "Resume all?"
@@ -941,7 +945,7 @@ msgstr "Se encontraron {count} videos para '{query}'."
 msgid "Found {} videos..."
 msgstr "Se han encontrado {} vídeos..."
 
-#: Youtube_settings.py:253
+#: Youtube_settings.py:259
 msgid "Fragment &retries:"
 msgstr "&Reintentos de fragmento:"
 
@@ -959,12 +963,12 @@ msgstr "Ir"
 msgid "Go to page of {}:"
 msgstr "Ir a la página de {}:"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Google Chrome"
 msgstr "Google Chrome"
 
-#: Youtube_settings.py:458
+#: Youtube_settings.py:464
 msgid ""
 "How to get YouTube cookies:\n"
 "\n"
@@ -990,11 +994,11 @@ msgstr ""
 "\n"
 "Usar cookies ayuda a evitar bloqueos porque YouTube le ve como un usuario conectado."
 
-#: Youtube_settings.py:470
+#: Youtube_settings.py:476
 msgid "How to get cookies"
 msgstr "Cómo obtener las cookies"
 
-#: Youtube_settings.py:337
+#: Youtube_settings.py:343
 msgid "How to get cookies?"
 msgstr "¿Cómo obtener las cookies?"
 
@@ -1036,7 +1040,7 @@ msgstr "Elemento eliminado"
 msgid "Item removed."
 msgstr "Elemento quitado."
 
-#: Youtube_settings.py:429
+#: Youtube_settings.py:435
 msgid "JavaScript Runtime (Deno)"
 msgstr "Entorno de ejecución de JavaScript (Deno)"
 
@@ -1061,12 +1065,12 @@ msgstr "Cargados {count} vídeos."
 msgid "Loading playlist videos..."
 msgstr "Cargando vídeos de la lista de reproducción..."
 
-#: Youtube_settings.py:139
+#: Youtube_settings.py:140
 msgid "MP3 &quality (kbps):"
 msgstr "Calidad de MP3 (kbps):"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Microsoft Edge"
 msgstr "Microsoft Edge"
 
@@ -1078,8 +1082,8 @@ msgstr "Mover hacia abajo"
 msgid "Move Up"
 msgstr "Mover hacia arriba"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Mozilla Firefox"
 msgstr "Mozilla Firefox"
 
@@ -1163,11 +1167,11 @@ msgstr "No hay datos guardados para este canal."
 msgid "No saved data for this content type yet."
 msgstr "Aún no hay datos guardados para este tipo de contenido."
 
-#: adSkip.py:489
+#: adSkip.py:491
 msgid "No skip button found."
 msgstr "No se encontró el botón de omitir."
 
-#: Download_core.py:2579
+#: Download_core.py:2582
 msgid "No valid multimedia link found."
 msgstr "No se encontró ningún enlace multimedia válido."
 
@@ -1185,7 +1189,7 @@ msgstr "No hay vídeos para descargar."
 msgid "Not a YouTube URL"
 msgstr "No es una URL de YouTube"
 
-#: Download_core.py:2612
+#: Download_core.py:2615
 msgid "Not a YouTube video or valid multimedia link"
 msgstr "No es un vídeo de YouTube ni un enlace multimedia válido"
 
@@ -1205,8 +1209,8 @@ msgstr "Abrir lista de descargas (un toque), gestor de descargas fallidas (dos t
 msgid "Open in browser"
 msgstr "Abrir en el navegador"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Opera"
 msgstr "Opera"
 
@@ -1304,7 +1308,7 @@ msgstr "Página anterior"
 msgid "Processing snapshot..."
 msgstr "Procesando instantánea..."
 
-#: Youtube_settings.py:383
+#: Youtube_settings.py:389
 msgid "Proxy &URL:"
 msgstr "&URL del proxy:"
 
@@ -1329,15 +1333,15 @@ msgstr "¿Desea eliminar todos los elementos del historial de vídeos?"
 msgid "Remove from list"
 msgstr "Eliminar de la lista"
 
-#: Youtube_settings.py:403
+#: Youtube_settings.py:409
 msgid "Reset to &safe settings (recommended if blocked)"
 msgstr "Restablecer a la configuración &segura (recomendado si está bloqueado)"
 
-#: Youtube_settings.py:688
+#: Youtube_settings.py:694
 msgid "Reset to safe settings. Remember to use cookies for best results."
 msgstr "Restablecer a la configuración segura. Recuerde usar cookies para obtener los mejores resultados."
 
-#: Download_core.py:1203
+#: Download_core.py:1206
 msgid "Resume downloads"
 msgstr "Reanudar descargas"
 
@@ -1417,7 +1421,7 @@ msgstr "Buscando..."
 msgid "Select a directory"
 msgstr "Seleccionar un directorio"
 
-#: Youtube_settings.py:491
+#: Youtube_settings.py:497
 msgid ""
 "Select the browser you are currently logged into YouTube with.\n"
 "Close that browser first if possible -- yt-dlp usually cannot read its cookie database while the browser is still running."
@@ -1460,15 +1464,15 @@ msgstr "Shorts"
 msgid "Show items:"
 msgstr "Mostrar elementos:"
 
-#: Youtube_settings.py:260
+#: Youtube_settings.py:266
 msgid "Skip &unavailable fragments"
 msgstr "Omitir fragmentos &no disponibles"
 
-#: Youtube_settings.py:168
+#: Youtube_settings.py:169
 msgid "Skip YouTube a&ds automatically (Z skips the ad that is playing)"
 msgstr "Omitir an&uncios de YouTube automáticamente (Z omite el anuncio que se está reproduciendo)"
 
-#: Youtube_settings.py:176
+#: Youtube_settings.py:182
 msgid "Skip button te&xt for other YouTube languages, comma separated (for example {example}):"
 msgstr "Te&xto del botón de omitir para otros idiomas de YouTube, separados por comas (por ejemplo {example}):"
 
@@ -1488,11 +1492,11 @@ msgstr "Captura"
 msgid "Snapshot file already exists"
 msgstr "El archivo de captura ya existe"
 
-#: Youtube_settings.py:267
+#: Youtube_settings.py:273
 msgid "Sound && Status Announcements"
 msgstr "Sonido y anuncios de &estado"
 
-#: Youtube_settings.py:191
+#: Youtube_settings.py:197
 msgid "Speed && Connections"
 msgstr "&Velocidad y conexiones"
 
@@ -1527,7 +1531,7 @@ msgstr "Iniciando descarga: {format} - {title}"
 msgid "Starting download: {title}"
 msgstr "Iniciando descarga: {title}"
 
-#: Download_core.py:1640
+#: Download_core.py:1643
 msgid "Starting next download from queue: {title}"
 msgstr "Iniciando la siguiente descarga de la cola: {title}"
 
@@ -1551,11 +1555,11 @@ msgstr "Este elemento no tiene dirección web"
 msgid "This item is already downloading"
 msgstr "Este elemento ya se está descargando"
 
-#: Download_core.py:2142
+#: Download_core.py:2145
 msgid "This livestream hasn't started yet. It starts in {time}."
 msgstr "Esta emisión en directo aún no ha comenzado. Empieza en {time}."
 
-#: Download_core.py:2140
+#: Download_core.py:2143
 msgid "This video hasn't premiered yet. It starts in {time}."
 msgstr "Este vídeo aún no se ha estrenado. Empieza en {time}."
 
@@ -1607,11 +1611,11 @@ msgstr "URL copiada al portapapeles"
 msgid "URL is required"
 msgstr "La URL es obligatoria"
 
-#: Download_core.py:2517
+#: Download_core.py:2520
 msgid "URL not found"
 msgstr "URL no encontrada"
 
-#: Download_core.py:1495
+#: Download_core.py:1498
 #: addonCore.py:420
 #: downloadFail.py:110
 #: downloadFail.py:111
@@ -1630,66 +1634,66 @@ msgstr "Desfijar"
 msgid "Unpinned"
 msgstr "Desfijado"
 
-#: Youtube_settings.py:434
+#: Youtube_settings.py:440
 msgid "Update Deno now"
 msgstr "Actualizar Deno ahora"
 
-#: Youtube_settings.py:770
-#: Youtube_settings.py:785
+#: Youtube_settings.py:776
+#: Youtube_settings.py:791
 #: addonCore.py:298
 msgid "Update failed: {str}"
 msgstr "Error al actualizar: {str}"
 
-#: Youtube_settings.py:423
-#: Youtube_settings.py:438
+#: Youtube_settings.py:429
+#: Youtube_settings.py:444
 msgid "Update status: Idle"
 msgstr "Estado de actualización: Inactivo"
 
-#: Youtube_settings.py:769
-#: Youtube_settings.py:784
+#: Youtube_settings.py:775
+#: Youtube_settings.py:790
 msgid "Update status: Update failed: {str}"
 msgstr "Estado de actualización: Error al actualizar: {str}"
 
-#: Youtube_settings.py:765
-#: Youtube_settings.py:780
+#: Youtube_settings.py:771
+#: Youtube_settings.py:786
 msgid "Update status: Update successful"
 msgstr "Estado de actualización: Actualización exitosa"
 
-#: Youtube_settings.py:754
-#: Youtube_settings.py:777
+#: Youtube_settings.py:760
+#: Youtube_settings.py:783
 msgid "Update status: Updating..."
 msgstr "Estado de actualización: Actualizando..."
 
-#: Youtube_settings.py:419
+#: Youtube_settings.py:425
 msgid "Update yt-dlp now"
 msgstr "Actualizar yt-dlp ahora"
 
-#: Youtube_settings.py:778
+#: Youtube_settings.py:784
 msgid "Updating Deno..."
 msgstr "Actualizando Deno..."
 
-#: Youtube_settings.py:755
+#: Youtube_settings.py:761
 #: addonCore.py:293
 msgid "Updating yt-dlp..."
 msgstr "Actualizando yt-dlp..."
 
-#: Youtube_settings.py:324
+#: Youtube_settings.py:330
 msgid "Use &cookies (recommended to avoid block)"
 msgstr "Usar &cookies (recomendado para evitar bloqueos)"
 
-#: Youtube_settings.py:367
+#: Youtube_settings.py:373
 msgid "Use &custom user agent"
 msgstr "Usar agente de usuario &personalizado"
 
-#: Youtube_settings.py:378
+#: Youtube_settings.py:384
 msgid "Use &proxy"
 msgstr "Usar &proxy"
 
-#: Youtube_settings.py:196
+#: Youtube_settings.py:202
 msgid "Use download section"
 msgstr "Usar sección de descargas"
 
-#: Youtube_settings.py:372
+#: Youtube_settings.py:378
 msgid "User &agent:"
 msgstr "&Agente de usuario:"
 
@@ -1737,7 +1741,7 @@ msgstr "Esperando"
 msgid "You must be on a YouTube page to use this feature"
 msgstr "Debes estar en una página de YouTube para usar esta función"
 
-#: Youtube_settings.py:163
+#: Youtube_settings.py:164
 msgid "YouTube ad skipping"
 msgstr "Omisión de anuncios de YouTube"
 
@@ -1761,21 +1765,21 @@ msgstr "cargando..."
 msgid "unknown"
 msgstr "desconocido"
 
-#: Youtube_settings.py:625
+#: Youtube_settings.py:631
 msgid "unknown error"
 msgstr "error desconocido"
 
-#: Youtube_settings.py:409
+#: Youtube_settings.py:415
 msgid "yt-dlp Update"
 msgstr "Actualización de yt-dlp"
 
-#: Youtube_settings.py:766
+#: Youtube_settings.py:772
 #: addonCore.py:295
 msgid "yt-dlp updated successfully"
 msgstr "yt-dlp actualizado correctamente"
 
-#: Download_core.py:2549
-#: Youtube_settings.py:507
+#: Download_core.py:2552
+#: Youtube_settings.py:513
 msgid "yt-dlp.exe missing"
 msgstr "Falta yt-dlp.exe"
 
@@ -1784,7 +1788,7 @@ msgstr "Falta yt-dlp.exe"
 msgid "yt-dlp.exe not found."
 msgstr "No se encontró yt-dlp.exe."
 
-#: Youtube_settings.py:513
+#: Youtube_settings.py:519
 msgid ""
 "{browser} appears to still be running. The cookie database is usually locked while the browser is open, so the export will likely fail with a database error.\n"
 "\n"
@@ -1803,15 +1807,15 @@ msgstr "{count} descargas en cola."
 msgid "{count} new items updated."
 msgstr "{count} elementos nuevos actualizados."
 
-#: Download_core.py:1857
+#: Download_core.py:1860
 msgid "{mb} MB downloaded"
 msgstr "{mb} MB descargados"
 
-#: update.py:159
+#: update.py:161
 msgid "{name} update"
 msgstr "actualización de {name}"
 
-#: update.py:164
+#: update.py:166
 msgid ""
 "{name} {new} is available (installed: {old}).\n"
 "Update now?"
@@ -1819,7 +1823,7 @@ msgstr ""
 "{name} {new} está disponible (instalada: {old}).\n"
 "¿Actualizar ahora?"
 
-#: Download_core.py:1842
+#: Download_core.py:1845
 msgid "{percent}%"
 msgstr "{percent}%"
 

@@ -59,6 +59,13 @@ def is_youtube_video_url(url):
 	lower_url = url.lower()
 	return any(x in lower_url for x in ["youtube.com/watch", "youtu.be/", "youtube.com/shorts/"])
 
+def is_youtube_video_list_url(url):
+	if not is_youtube_url(url):
+		return False
+	if is_youtube_video_url(url):
+		return False
+	return "youtube.com/live/" not in url.lower()
+
 def is_youtube_homepage(url):
 	if not url:
 		return False

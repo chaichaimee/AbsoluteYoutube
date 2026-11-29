@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AbsoluteYoutube 2026.12.0\n"
+"Project-Id-Version: AbsoluteYoutube 2026.12.1\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-25 17:38+0700\n"
+"POT-Creation-Date: 2026-11-29 07:59+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Korean\n"
@@ -12,11 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: Youtube_settings.py:313
+#: Youtube_settings.py:319
 msgid "&Announce download progress"
 msgstr "다운로드 진행 상황 알림(&A)"
 
-#: Youtube_settings.py:272
+#: Youtube_settings.py:278
 msgid "&Beep while converting"
 msgstr "변환 중 삐 소리 재생(&B)"
 
@@ -24,7 +24,7 @@ msgstr "변환 중 삐 소리 재생(&B)"
 msgid "&Browse..."
 msgstr "찾아보기(&B)..."
 
-#: Youtube_settings.py:352
+#: Youtube_settings.py:358
 msgid "&Browser for automatic cookies (used when cookies file is off):"
 msgstr "자동 쿠키용 브라우저 (쿠키 파일이 꺼져있을 때 사용)(&B):"
 
@@ -74,23 +74,23 @@ msgstr "선택한 항목 다운로드(&D)"
 msgid "&Download folder"
 msgstr "다운로드 폴더(&D)"
 
-#: update.py:173
+#: update.py:175
 msgid "&Later"
 msgstr "나중에(&L)"
 
-#: Youtube_settings.py:399
+#: Youtube_settings.py:405
 msgid "&Mark as watched"
 msgstr "시청한 상태로 표시(&M)"
 
-#: Youtube_settings.py:152
+#: Youtube_settings.py:153
 msgid "&Max concurrent downloads (1-4):"
 msgstr "최대 동시 다운로드 수 (1-4)(&M):"
 
-#: Download_core.py:1210
+#: Download_core.py:1213
 msgid "&No"
 msgstr "아니오(&N)"
 
-#: Youtube_settings.py:200
+#: Youtube_settings.py:206
 msgid "&Number of connections:"
 msgstr "연결 수(&N):"
 
@@ -113,15 +113,15 @@ msgstr "고정 또는 고정 해제(&P)"
 msgid "&Remove"
 msgstr "제거(&R)"
 
-#: Youtube_settings.py:246
+#: Youtube_settings.py:252
 msgid "&Retry count:"
 msgstr "재시도 횟수(&R):"
 
-#: Youtube_settings.py:308
+#: Youtube_settings.py:314
 msgid "&Say download complete"
 msgstr "다운로드 완료 알림(&S)"
 
-#: Youtube_settings.py:239
+#: Youtube_settings.py:245
 msgid "&Sleep between requests (seconds):"
 msgstr "요청 간 대기 시간(초)(&S):"
 
@@ -129,24 +129,24 @@ msgstr "요청 간 대기 시간(초)(&S):"
 msgid "&Source"
 msgstr "소스(&S)"
 
-#: Youtube_settings.py:219
+#: Youtube_settings.py:225
 msgid "&Throttle rate (KB/s, 0=unlimited, step of 5):"
 msgstr "속도 제한 (KB/s, 0=제한 없음, 5 단위)(&T):"
 
-#: update.py:171
+#: update.py:173
 msgid "&Update now"
 msgstr "지금 업데이트(&U)"
 
-#: Download_core.py:1209
+#: Download_core.py:1212
 msgid "&Yes"
 msgstr "예(&Y)"
 
-#: subtitleWatcher.py:408
-#: subtitleWatcher.py:416
+#: subtitleWatcher.py:415
+#: subtitleWatcher.py:423
 msgid "...truncated"
 msgstr "...잘림"
 
-#: Download_core.py:2015
+#: Download_core.py:2018
 msgid "0%"
 msgstr "0%"
 
@@ -158,7 +158,7 @@ msgstr "이 이름의 채널이 이미 존재합니다. 덮어쓰시겠습니까
 msgid "A new version of yt-dlp is available: {latest}. Current: {current}. Please update in settings."
 msgstr "새로운 yt-dlp 버전을 사용할 수 있습니다: {latest}. 현재 버전: {current}. 설정에서 업데이트하세요."
 
-#: Download_core.py:35
+#: Download_core.py:37
 #: Youtube_settings.py:36
 #: addonCore.py:47
 msgid "Absolute YouTube"
@@ -176,7 +176,7 @@ msgstr "절대 유튜브 설정"
 msgid "Absolute Youtube"
 msgstr "절대 유튜브"
 
-#: adSkip.py:526
+#: adSkip.py:528
 msgid "Ad skipped"
 msgstr "광고 건너뜀"
 
@@ -212,7 +212,7 @@ msgstr "다운로드 목록에 추가됨: {format} - {title}"
 msgid "Added to download queue: {format} - {title}"
 msgstr "다운로드 대기열에 추가됨: {format} - {title}"
 
-#: Download_core.py:2601
+#: Download_core.py:2604
 msgid "Adding link as {format} to download queue"
 msgstr "다운로드 대기열에 링크를 {format}(으)로 추가하는 중"
 
@@ -253,7 +253,7 @@ msgstr "이미 다운로드 대기열에 있습니다"
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
-#: Youtube_settings.py:319
+#: Youtube_settings.py:325
 msgid "Anti-blocking settings"
 msgstr "차단 우회 설정"
 
@@ -261,7 +261,7 @@ msgstr "차단 우회 설정"
 msgid "Are you sure you want to delete saved data for '{name}'?"
 msgstr "'{name}'에 대한 저장된 데이터를 삭제하시겠습니까?"
 
-#: Youtube_settings.py:228
+#: Youtube_settings.py:234
 msgid "At the maximum (10,000 KB/s = 10 MB/s), this limit essentially never binds -- YouTube's own per-connection serving speed and most home connections stay well under that, so the maximum behaves almost identically to leaving it at 0 (unlimited)."
 msgstr "최대값(10,000 KB/s = 10 MB/s)으로 설정하면 제한이 사실상 거의 작동하지 않습니다. 유튜브 자체의 연결당 전송 속도와 대부분의 가정용 인터넷은 그보다 훨씬 낮기 때문에, 최대값으로 설정하는 것은 0(제한 없음)으로 두는 것과 거의 동일하게 작동합니다."
 
@@ -270,7 +270,7 @@ msgstr "최대값(10,000 KB/s = 10 MB/s)으로 설정하면 제한이 사실상 
 msgid "Audio Quality"
 msgstr "오디오 품질"
 
-#: Youtube_settings.py:414
+#: Youtube_settings.py:420
 msgid "Auto-update yt-dlp on startup"
 msgstr "시작할 때 yt-dlp 자동 업데이트"
 
@@ -282,20 +282,20 @@ msgstr "자동 자막 읽기 사용 안 함"
 msgid "Automatic subtitle reading enabled"
 msgstr "자동 자막 읽기 사용"
 
-#: Youtube_settings.py:282
+#: Youtube_settings.py:288
 msgid "Beep &volume (%):"
 msgstr "알림음 &볼륨 (%):"
 
-#: Youtube_settings.py:298
+#: Youtube_settings.py:304
 msgid "Beep e&very (seconds):"
 msgstr "알림음 &간격 (초):"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Brave"
 msgstr "Brave"
 
-#: Youtube_settings.py:520
+#: Youtube_settings.py:526
 msgid "Browser still running"
 msgstr "브라우저가 아직 실행 중입니다"
 
@@ -317,7 +317,7 @@ msgstr "다운로드 폴더를 만들 수 없습니다"
 msgid "Cannot create download folder."
 msgstr "다운로드 폴더를 만들 수 없습니다."
 
-#: Download_core.py:1122
+#: Download_core.py:1125
 msgid "Cannot create folder"
 msgstr "폴더를 만들 수 없습니다"
 
@@ -392,7 +392,7 @@ msgstr "채널:"
 msgid "Checking for new videos..."
 msgstr "새 동영상 확인 중..."
 
-#: Download_core.py:1388
+#: Download_core.py:1391
 msgid "Checking interrupted downloads..."
 msgstr "중단된 다운로드 확인 중..."
 
@@ -423,25 +423,25 @@ msgstr "덮어쓰기 확인"
 msgid "Content type:"
 msgstr "콘텐츠 유형:"
 
-#: Download_core.py:1827
-#: Download_core.py:1849
+#: Download_core.py:1830
+#: Download_core.py:1852
 msgid "Converting"
 msgstr "변환 중"
 
-#: Youtube_settings.py:626
-#: Youtube_settings.py:645
+#: Youtube_settings.py:632
+#: Youtube_settings.py:651
 msgid "Cookie export failed: {str}"
 msgstr "쿠키 내보내기 실패: {str}"
 
-#: Youtube_settings.py:636
+#: Youtube_settings.py:642
 msgid "Cookie export timed out"
 msgstr "쿠키 내보내기 시간 초과"
 
-#: Youtube_settings.py:329
+#: Youtube_settings.py:335
 msgid "Cookies &file:"
 msgstr "쿠키(&f):"
 
-#: Youtube_settings.py:668
+#: Youtube_settings.py:674
 msgid "Cookies exported successfully to {path}. Anti-blocking is now active."
 msgstr "쿠키를 {path}(으)로 성공적으로 내보냈습니다. 이제 차단 방지 기능이 활성화됩니다."
 
@@ -465,7 +465,7 @@ msgstr "지금 제목 수정"
 msgid "Correcting title for selected video..."
 msgstr "선택한 동영상의 제목을 수정하는 중..."
 
-#: adSkip.py:487
+#: adSkip.py:489
 msgid "Could not click the skip button."
 msgstr "건너뛰기 버튼을 클릭할 수 없습니다."
 
@@ -478,15 +478,15 @@ msgstr "단축 URL을 만들 수 없습니다."
 msgid "Could not create shortened URL"
 msgstr "단축 URL을 만들 수 없습니다."
 
-#: Youtube_settings.py:610
+#: Youtube_settings.py:616
 msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating to support this browser's newer cookie encryption. Try 'Update yt-dlp now' below, then export again, or export from Firefox instead, which does not use this encryption. If it still fails, use the manual cookies.txt method."
 msgstr "{browser}의 쿠키를 복호화할 수 없습니다(DPAPI 복호화 실패). 이는 보통 이 브라우저의 새로운 쿠키 암호화를 지원하기 위해 yt-dlp 업데이트가 필요함을 의미합니다. 아래의 '지금 yt-dlp 업데이트'를 시도한 후 다시 내보내거나, 이 암호화를 사용하지 않는 Firefox에서 대신 내보내세요. 여전히 실패하는 경우 수동 cookies.txt 방법을 사용하세요."
 
-#: Youtube_settings.py:618
+#: Youtube_settings.py:624
 msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating. Try 'Update yt-dlp now' below, then export again. If it still fails, use the manual cookies.txt method instead."
 msgstr "{browser}의 쿠키를 복호화할 수 없습니다(DPAPI 복호화 실패). 이는 보통 yt-dlp 업데이트가 필요함을 의미합니다. 아래의 '지금 yt-dlp 업데이트'를 시도한 후 다시 내보내세요. 여전히 실패하는 경우 대신 수동 cookies.txt 방법을 사용하세요."
 
-#: update.py:255
+#: update.py:257
 msgid "Could not download the update. Opening the releases page."
 msgstr "업데이트를 다운로드할 수 없습니다. 릴리스 페이지를 엽니다."
 
@@ -498,7 +498,7 @@ msgstr "미리보기 URL을 열 수 없습니다."
 msgid "Could not open the URL"
 msgstr "URL을 열 수 없습니다"
 
-#: Youtube_settings.py:592
+#: Youtube_settings.py:598
 msgid "Could not read the {browser} cookie database. Close {browser} completely and try exporting again."
 msgstr "{browser} 쿠키 데이터베이스를 읽을 수 없습니다. {browser}를 완전히 종료한 후 다시 내보내기를 시도하세요."
 
@@ -525,13 +525,17 @@ msgstr "삭제"
 msgid "Delete selected"
 msgstr "선택 항목 삭제"
 
-#: Youtube_settings.py:781
+#: Youtube_settings.py:787
 msgid "Deno updated successfully"
 msgstr "Deno가 성공적으로 업데이트되었습니다"
 
 #: Youtube_settings.py:66
 msgid "Destination folder"
 msgstr "대상 폴더"
+
+#: Youtube_settings.py:175
+msgid "Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped"
+msgstr "YouTube 동영상 페이지가 로드되거나 광고를 건너뛸 때 NVDA 음성 안내를 중단하지 않음"
 
 #: download_list.py:127
 #: video_history.py:119
@@ -582,7 +586,7 @@ msgstr "모두 다운로드"
 msgid "Download all {count} videos in this playlist?"
 msgstr "이 재생 목록의 동영상 {count}개를 모두 다운로드하시겠습니까?"
 
-#: Download_core.py:2059
+#: Download_core.py:2062
 msgid "Download complete"
 msgstr "다운로드 완료"
 
@@ -598,39 +602,39 @@ msgstr "다운로드 실패 관리자"
 msgid "Download fail manager (no failed)"
 msgstr "다운로드 실패 관리자 (실패 항목 없음)"
 
-#: Download_core.py:2169
+#: Download_core.py:2172
 msgid "Download failed"
 msgstr "다운로드 실패"
 
-#: Download_core.py:2193
+#: Download_core.py:2196
 msgid "Download failed due to an error"
 msgstr "오류로 인해 다운로드 실패"
 
-#: Download_core.py:2181
+#: Download_core.py:2184
 msgid "Download failed due to timeout"
 msgstr "시간 초과로 인해 다운로드 실패"
 
-#: Download_core.py:2227
+#: Download_core.py:2230
 msgid "Download failed to start"
 msgstr "다운로드를 시작하지 못했습니다."
 
-#: Download_core.py:2144
+#: Download_core.py:2147
 msgid "Download failed: YouTube blocked this request. Try exporting cookies from your browser in the Anti-blocking settings."
 msgstr "다운로드 실패: YouTube에서 이 요청을 차단했습니다. 안티 블로킹 설정에서 브라우저 쿠키를 내보내어 시도해 보세요."
 
-#: Download_core.py:2167
+#: Download_core.py:2170
 msgid "Download failed: YouTube reports this video is unavailable"
 msgstr "다운로드 실패: YouTube에서 이 동영상을 사용할 수 없다고 합니다"
 
-#: Download_core.py:2157
+#: Download_core.py:2160
 msgid "Download failed: the downloaded JavaScript runtime isn't working. Try deleting the bin folder in your AbsoluteYoutube config directory so it re-downloads."
 msgstr "다운로드 실패: 다운로드한 JavaScript 런타임이 작동하지 않습니다. AbsoluteYoutube 구성 디렉터리의 bin 폴더를 삭제하여 다시 다운로드해 보세요."
 
-#: Download_core.py:2165
+#: Download_core.py:2168
 msgid "Download failed: this may be because yt-dlp is outdated (current {current}, latest {latest}). Try updating yt-dlp in settings."
 msgstr "다운로드 실패: yt-dlp가 오래되어 발생한 문제일 수 있습니다(현재 {current}, 최신 {latest}). 설정에서 yt-dlp를 업데이트해 보세요."
 
-#: Download_core.py:2160
+#: Download_core.py:2163
 msgid "Download failed: yt-dlp needs a JavaScript runtime, which this add-on is downloading automatically in the background. Please wait a moment and try again."
 msgstr "다운로드 실패: yt-dlp에 JavaScript 런타임이 필요하며, 이 애드온이 백그라운드에서 자동으로 다운로드하고 있습니다. 잠시 후 다시 시도해 주세요."
 
@@ -674,7 +678,7 @@ msgstr "다운로드 시작됨: {title}"
 msgid "Downloading thumbnail..."
 msgstr "썸네일 다운로드 중..."
 
-#: update.py:244
+#: update.py:246
 msgid "Downloading {name} {version}"
 msgstr "{name} {version} 다운로드 중"
 
@@ -803,7 +807,7 @@ msgstr "자르기 대화상자를 여는 중 오류 발생: {str}"
 msgid "Error opening video history: {str}"
 msgstr "비디오 기록을 여는 중 오류 발생: {str}"
 
-#: Download_core.py:2546
+#: Download_core.py:2549
 msgid "Error processing URL"
 msgstr "URL을 처리하는 중 오류가 발생했습니다."
 
@@ -851,7 +855,7 @@ msgstr "오류: 자르기 모듈을 사용할 수 없습니다."
 msgid "Error: Video history module not available"
 msgstr "오류: 비디오 기록 모듈을 사용할 수 없습니다"
 
-#: Download_core.py:2571
+#: Download_core.py:2574
 #: Trim.py:326
 msgid "Error: ffmpeg.exe not found."
 msgstr "오류: ffmpeg.exe를 찾을 수 없습니다."
@@ -860,19 +864,19 @@ msgstr "오류: ffmpeg.exe를 찾을 수 없습니다."
 msgid "Error: yt-dlp.exe not found."
 msgstr "오류: yt-dlp.exe를 찾을 수 없습니다."
 
-#: Youtube_settings.py:496
+#: Youtube_settings.py:502
 msgid "Export YouTube Cookies"
 msgstr "유튜브 쿠키 내보내기"
 
-#: Youtube_settings.py:362
+#: Youtube_settings.py:368
 msgid "Export YouTube Cookies (Anti-Block)"
 msgstr "유튜브 쿠키 내보내기 (차단 방지)"
 
-#: Youtube_settings.py:527
+#: Youtube_settings.py:533
 msgid "Exporting cookies from {browser}..."
 msgstr "{browser}에서 쿠키를 내보내는 중..."
 
-#: Youtube_settings.py:805
+#: Youtube_settings.py:811
 msgid "Failed to create the specified folder. Please select a valid folder."
 msgstr "지정한 폴더를 만들지 못했습니다. 올바른 폴더를 선택하십시오."
 
@@ -902,19 +906,19 @@ msgstr "채널 동영상을 가져오는 중..."
 msgid "File Format"
 msgstr "파일 형식"
 
-#: Download_core.py:2576
+#: Download_core.py:2579
 msgid "File already exists. Skipping download."
 msgstr "파일이 이미 있습니다. 다운로드를 건너뜁니다."
 
-#: Download_core.py:2532
+#: Download_core.py:2535
 msgid "File exists"
 msgstr "파일이 존재함"
 
-#: Youtube_settings.py:389
+#: Youtube_settings.py:395
 msgid "Force I&Pv4"
 msgstr "IPv4 강제 사용"
 
-#: Youtube_settings.py:394
+#: Youtube_settings.py:400
 msgid "Force I&Pv6"
 msgstr "IPv6 강제 사용"
 
@@ -923,7 +927,7 @@ msgstr "IPv6 강제 사용"
 msgid "Format"
 msgstr "형식"
 
-#: Download_core.py:1241
+#: Download_core.py:1244
 msgid ""
 "Found {count} interrupted downloads\n"
 "Resume all?"
@@ -939,7 +943,7 @@ msgstr "'{query}'에 대한 동영상 {count}개를 찾았습니다."
 msgid "Found {} videos..."
 msgstr "동영상 {}개를 찾는 중..."
 
-#: Youtube_settings.py:253
+#: Youtube_settings.py:259
 msgid "Fragment &retries:"
 msgstr "프래그먼트 재시도 횟수(&R):"
 
@@ -957,12 +961,12 @@ msgstr "이동"
 msgid "Go to page of {}:"
 msgstr "{} 페이지로 이동:"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Google Chrome"
 msgstr "Google Chrome"
 
-#: Youtube_settings.py:458
+#: Youtube_settings.py:464
 msgid ""
 "How to get YouTube cookies:\n"
 "\n"
@@ -988,11 +992,11 @@ msgstr ""
 "\n"
 "쿠키를 사용하면 YouTube가 로그인된 사용자로 인식하므로 차단을 방지하는 데 도움이 됩니다."
 
-#: Youtube_settings.py:470
+#: Youtube_settings.py:476
 msgid "How to get cookies"
 msgstr "쿠키 가져오는 방법"
 
-#: Youtube_settings.py:337
+#: Youtube_settings.py:343
 msgid "How to get cookies?"
 msgstr "쿠키를 어떻게 가져오나요?"
 
@@ -1034,7 +1038,7 @@ msgstr "항목이 제거되었습니다"
 msgid "Item removed."
 msgstr "항목이 제거되었습니다."
 
-#: Youtube_settings.py:429
+#: Youtube_settings.py:435
 msgid "JavaScript Runtime (Deno)"
 msgstr "JavaScript 런타임(Deno)"
 
@@ -1059,12 +1063,12 @@ msgstr "{count}개의 동영상을 로드했습니다."
 msgid "Loading playlist videos..."
 msgstr "재생목록 동영상을 로드하는 중..."
 
-#: Youtube_settings.py:139
+#: Youtube_settings.py:140
 msgid "MP3 &quality (kbps):"
 msgstr "MP3 화질(kbps):"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Microsoft Edge"
 msgstr "Microsoft Edge"
 
@@ -1076,8 +1080,8 @@ msgstr "아래로 이동"
 msgid "Move Up"
 msgstr "위로 이동"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Mozilla Firefox"
 msgstr "Mozilla Firefox"
 
@@ -1161,11 +1165,11 @@ msgstr "이 채널에 대한 저장된 데이터가 없습니다."
 msgid "No saved data for this content type yet."
 msgstr "이 콘텐츠 유형에 대해 아직 저장된 데이터가 없습니다."
 
-#: adSkip.py:489
+#: adSkip.py:491
 msgid "No skip button found."
 msgstr "건너뛰기 버튼을 찾을 수 없습니다."
 
-#: Download_core.py:2579
+#: Download_core.py:2582
 msgid "No valid multimedia link found."
 msgstr "유효한 멀티미디어 링크를 찾을 수 없습니다."
 
@@ -1183,7 +1187,7 @@ msgstr "다운로드할 동영상이 없습니다."
 msgid "Not a YouTube URL"
 msgstr "YouTube URL이 아닙니다."
 
-#: Download_core.py:2612
+#: Download_core.py:2615
 msgid "Not a YouTube video or valid multimedia link"
 msgstr "YouTube 동영상 또는 유효한 멀티미디어 링크가 아닙니다."
 
@@ -1203,8 +1207,8 @@ msgstr "다운로드 목록 열기(한 번 탭), 다운로드 실패 관리자(�
 msgid "Open in browser"
 msgstr "브라우저에서 열기"
 
-#: Youtube_settings.py:349
-#: Youtube_settings.py:474
+#: Youtube_settings.py:355
+#: Youtube_settings.py:480
 msgid "Opera"
 msgstr "오페라"
 
@@ -1301,7 +1305,7 @@ msgstr "이전 페이지"
 msgid "Processing snapshot..."
 msgstr "스냅샷 처리 중..."
 
-#: Youtube_settings.py:383
+#: Youtube_settings.py:389
 msgid "Proxy &URL:"
 msgstr "프록시 &URL:"
 
@@ -1326,15 +1330,15 @@ msgstr "비디오 기록에서 모든 항목을 제거하시겠습니까?"
 msgid "Remove from list"
 msgstr "목록에서 제거"
 
-#: Youtube_settings.py:403
+#: Youtube_settings.py:409
 msgid "Reset to &safe settings (recommended if blocked)"
 msgstr "&안전한 설정으로 초기화 (차단된 경우 권장)"
 
-#: Youtube_settings.py:688
+#: Youtube_settings.py:694
 msgid "Reset to safe settings. Remember to use cookies for best results."
 msgstr "안전한 설정으로 초기화합니다. 최상의 결과를 위해 쿠키를 사용하세요."
 
-#: Download_core.py:1203
+#: Download_core.py:1206
 msgid "Resume downloads"
 msgstr "다운로드 재개"
 
@@ -1414,7 +1418,7 @@ msgstr "검색 중..."
 msgid "Select a directory"
 msgstr "디렉토리 선택"
 
-#: Youtube_settings.py:491
+#: Youtube_settings.py:497
 msgid ""
 "Select the browser you are currently logged into YouTube with.\n"
 "Close that browser first if possible -- yt-dlp usually cannot read its cookie database while the browser is still running."
@@ -1456,15 +1460,15 @@ msgstr "쇼츠"
 msgid "Show items:"
 msgstr "항목 표시:"
 
-#: Youtube_settings.py:260
+#: Youtube_settings.py:266
 msgid "Skip &unavailable fragments"
 msgstr "재생할 수 없는 조각 건너뛰기"
 
-#: Youtube_settings.py:168
+#: Youtube_settings.py:169
 msgid "Skip YouTube a&ds automatically (Z skips the ad that is playing)"
 msgstr "YouTube 광고 자동 건너뛰기 (Z는 재생 중인 광고를 건너뜁니다)"
 
-#: Youtube_settings.py:176
+#: Youtube_settings.py:182
 msgid "Skip button te&xt for other YouTube languages, comma separated (for example {example}):"
 msgstr "다른 YouTube 언어의 건너뛰기 버튼 텍스트, 쉼표로 구분 (예: {example}):"
 
@@ -1484,11 +1488,11 @@ msgstr "스냅샷"
 msgid "Snapshot file already exists"
 msgstr "스냅샷 파일이 이미 존재합니다."
 
-#: Youtube_settings.py:267
+#: Youtube_settings.py:273
 msgid "Sound && Status Announcements"
 msgstr "사운드 및 상태 알림"
 
-#: Youtube_settings.py:191
+#: Youtube_settings.py:197
 msgid "Speed && Connections"
 msgstr "속도 및 연결"
 
@@ -1523,7 +1527,7 @@ msgstr "다운로드 시작: {format} - {title}"
 msgid "Starting download: {title}"
 msgstr "다운로드 시작: {title}"
 
-#: Download_core.py:1640
+#: Download_core.py:1643
 msgid "Starting next download from queue: {title}"
 msgstr "대기열에서 다음 다운로드 시작: {title}"
 
@@ -1547,11 +1551,11 @@ msgstr "이 항목에는 웹 주소가 없습니다"
 msgid "This item is already downloading"
 msgstr "이 항목은 이미 다운로드 중입니다."
 
-#: Download_core.py:2142
+#: Download_core.py:2145
 msgid "This livestream hasn't started yet. It starts in {time}."
 msgstr "이 실시간 방송은 아직 시작되지 않았습니다. {time} 후에 시작됩니다."
 
-#: Download_core.py:2140
+#: Download_core.py:2143
 msgid "This video hasn't premiered yet. It starts in {time}."
 msgstr "이 동영상은 아직 프리미어 방송이 시작되지 않았습니다. {time} 후에 시작됩니다."
 
@@ -1603,11 +1607,11 @@ msgstr "URL이 클립보드에 복사되었습니다."
 msgid "URL is required"
 msgstr "URL이 필요합니다."
 
-#: Download_core.py:2517
+#: Download_core.py:2520
 msgid "URL not found"
 msgstr "URL을 찾을 수 없습니다."
 
-#: Download_core.py:1495
+#: Download_core.py:1498
 #: addonCore.py:420
 #: downloadFail.py:110
 #: downloadFail.py:111
@@ -1626,66 +1630,66 @@ msgstr "고정 해제"
 msgid "Unpinned"
 msgstr "고정 해제됨"
 
-#: Youtube_settings.py:434
+#: Youtube_settings.py:440
 msgid "Update Deno now"
 msgstr "지금 Deno 업데이트"
 
-#: Youtube_settings.py:770
-#: Youtube_settings.py:785
+#: Youtube_settings.py:776
+#: Youtube_settings.py:791
 #: addonCore.py:298
 msgid "Update failed: {str}"
 msgstr "업데이트 실패: {str}"
 
-#: Youtube_settings.py:423
-#: Youtube_settings.py:438
+#: Youtube_settings.py:429
+#: Youtube_settings.py:444
 msgid "Update status: Idle"
 msgstr "업데이트 상태: 대기 중"
 
-#: Youtube_settings.py:769
-#: Youtube_settings.py:784
+#: Youtube_settings.py:775
+#: Youtube_settings.py:790
 msgid "Update status: Update failed: {str}"
 msgstr "업데이트 상태: 업데이트 실패: {str}"
 
-#: Youtube_settings.py:765
-#: Youtube_settings.py:780
+#: Youtube_settings.py:771
+#: Youtube_settings.py:786
 msgid "Update status: Update successful"
 msgstr "업데이트 상태: 업데이트 성공"
 
-#: Youtube_settings.py:754
-#: Youtube_settings.py:777
+#: Youtube_settings.py:760
+#: Youtube_settings.py:783
 msgid "Update status: Updating..."
 msgstr "업데이트 상태: 업데이트 중..."
 
-#: Youtube_settings.py:419
+#: Youtube_settings.py:425
 msgid "Update yt-dlp now"
 msgstr "지금 yt-dlp 업데이트"
 
-#: Youtube_settings.py:778
+#: Youtube_settings.py:784
 msgid "Updating Deno..."
 msgstr "Deno 업데이트 중..."
 
-#: Youtube_settings.py:755
+#: Youtube_settings.py:761
 #: addonCore.py:293
 msgid "Updating yt-dlp..."
 msgstr "yt-dlp 업데이트 중..."
 
-#: Youtube_settings.py:324
+#: Youtube_settings.py:330
 msgid "Use &cookies (recommended to avoid block)"
 msgstr "&쿠키 사용 (차단 방지 권장)"
 
-#: Youtube_settings.py:367
+#: Youtube_settings.py:373
 msgid "Use &custom user agent"
 msgstr "사용자 지정 &에이전트 사용"
 
-#: Youtube_settings.py:378
+#: Youtube_settings.py:384
 msgid "Use &proxy"
 msgstr "&프록시 사용"
 
-#: Youtube_settings.py:196
+#: Youtube_settings.py:202
 msgid "Use download section"
 msgstr "다운로드 섹션 사용"
 
-#: Youtube_settings.py:372
+#: Youtube_settings.py:378
 msgid "User &agent:"
 msgstr "사용자 &에이전트:"
 
@@ -1733,7 +1737,7 @@ msgstr "대기 중"
 msgid "You must be on a YouTube page to use this feature"
 msgstr "이 기능을 사용하려면 YouTube 페이지에 있어야 합니다"
 
-#: Youtube_settings.py:163
+#: Youtube_settings.py:164
 msgid "YouTube ad skipping"
 msgstr "YouTube 광고 건너뛰기"
 
@@ -1757,21 +1761,21 @@ msgstr "로딩 중..."
 msgid "unknown"
 msgstr "알 수 없음"
 
-#: Youtube_settings.py:625
+#: Youtube_settings.py:631
 msgid "unknown error"
 msgstr "알 수 없는 오류"
 
-#: Youtube_settings.py:409
+#: Youtube_settings.py:415
 msgid "yt-dlp Update"
 msgstr "yt-dlp 업데이트"
 
-#: Youtube_settings.py:766
+#: Youtube_settings.py:772
 #: addonCore.py:295
 msgid "yt-dlp updated successfully"
 msgstr "yt-dlp가 성공적으로 업데이트되었습니다"
 
-#: Download_core.py:2549
-#: Youtube_settings.py:507
+#: Download_core.py:2552
+#: Youtube_settings.py:513
 msgid "yt-dlp.exe missing"
 msgstr "yt-dlp.exe가 없습니다"
 
@@ -1780,7 +1784,7 @@ msgstr "yt-dlp.exe가 없습니다"
 msgid "yt-dlp.exe not found."
 msgstr "yt-dlp.exe를 찾을 수 없습니다."
 
-#: Youtube_settings.py:513
+#: Youtube_settings.py:519
 msgid ""
 "{browser} appears to still be running. The cookie database is usually locked while the browser is open, so the export will likely fail with a database error.\n"
 "\n"
@@ -1799,15 +1803,15 @@ msgstr "{count}개의 다운로드가 대기 중입니다."
 msgid "{count} new items updated."
 msgstr "{count}개의 새 항목이 업데이트되었습니다."
 
-#: Download_core.py:1857
+#: Download_core.py:1860
 msgid "{mb} MB downloaded"
 msgstr "{mb} MB 다운로드됨"
 
-#: update.py:159
+#: update.py:161
 msgid "{name} update"
 msgstr "{name} 업데이트"
 
-#: update.py:164
+#: update.py:166
 msgid ""
 "{name} {new} is available (installed: {old}).\n"
 "Update now?"
@@ -1815,7 +1819,7 @@ msgstr ""
 "{name} {new} 버전을 사용할 수 있습니다 (설치됨: {old}).\n"
 "지금 업데이트하시겠습니까?"
 
-#: Download_core.py:1842
+#: Download_core.py:1845
 msgid "{percent}%"
 msgstr "{percent}%"
 

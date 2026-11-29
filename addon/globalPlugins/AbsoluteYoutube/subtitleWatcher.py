@@ -16,6 +16,7 @@ from NVDAObjects import InvalidNVDAObject
 from speech.commands import RateCommand
 
 from .Download_core import getINI
+from .utils import is_youtube_video_list_url
 
 addonHandler.initTranslation()
 
@@ -236,6 +237,12 @@ class SubtitleWatcher:
 		treeInterceptor = focus.treeInterceptor
 		if treeInterceptor is None or not treeInterceptor.isReady:
 			self._note("the page document is not ready")
+			self._resetState()
+			return IDLE_INTERVAL_MS
+		if getINI("DisableOnVideoListPage") and is_youtube_video_list_url(
+			str(getattr(treeInterceptor, "documentConstantIdentifier", "") or "")
+		):
+			self._note("paused while a video list page is open")
 			self._resetState()
 			return IDLE_INTERVAL_MS
 		if treeInterceptor is not self._treeInterceptor:

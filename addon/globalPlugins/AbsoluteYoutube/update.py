@@ -18,6 +18,8 @@ import ui
 import wx
 from logHandler import log
 
+from .netUtils import openUrl
+
 addonHandler.initTranslation()
 
 GITHUB_OWNER = "chaichaimee"
@@ -117,7 +119,7 @@ def _request(url, addonName):
 
 def _fetchLatestRelease(addonName):
 	url = "https://api.github.com/repos/{}/{}/releases/latest".format(GITHUB_OWNER, addonName)
-	with urllib.request.urlopen(_request(url, addonName), timeout=REQUEST_TIMEOUT_SECONDS) as response:
+	with openUrl(_request(url, addonName), timeout=REQUEST_TIMEOUT_SECONDS) as response:
 		raw = response.read(MAX_RELEASE_JSON_BYTES)
 	return _parseRelease(json.loads(raw.decode("utf-8")), addonName)
 
@@ -134,7 +136,7 @@ def _download(assetUrl, sha256, addonName):
 	digest = hashlib.sha256()
 	received = 0
 	try:
-		with urllib.request.urlopen(_request(assetUrl, addonName), timeout=REQUEST_TIMEOUT_SECONDS) as response:
+		with openUrl(_request(assetUrl, addonName), timeout=REQUEST_TIMEOUT_SECONDS) as response:
 			with open(path, "wb") as outFile:
 				while True:
 					chunk = response.read(65536)
