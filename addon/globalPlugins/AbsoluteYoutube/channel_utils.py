@@ -4,6 +4,7 @@ import os
 import re
 import json
 import urllib.parse
+import time
 import threading
 import addonHandler
 from .Download_core import log, getAddonConfigBaseDir
@@ -26,9 +27,16 @@ VIDEO_CACHE_FILE = os.path.join(
 )
 
 _cache_lock = threading.RLock()
+_cache_load_lock = threading.Lock()
+_cache_write_lock = threading.Lock()
 _cache_dirty = False
 _cache_debounce_timer = None
 _internal_cache = None
+CACHE_SAVE_DELAY_SECONDS = 5.0
+LISTING_CACHE_TTL_SECONDS = 1800
+LISTING_CACHE_MAX_ENTRIES = 12
+_listing_cache = {}
+_listing_cache_lock = threading.Lock()
 MAX_CACHE_SIZE_BYTES = 3 * 1024 * 1024
 CACHE_TARGET_SIZE_BYTES = 2 * 1024 * 1024
 
@@ -42,6 +50,13 @@ def _atomic_write_json(filepath, data):
 	tmp_path = filepath + f'.{os.getpid()}.tmp'
 	with open(tmp_path, 'w', encoding='utf-8') as f:
 		json.dump(data, f, ensure_ascii=False, indent=2)
+	os.replace(tmp_path, filepath)
+
+def _atomic_write_text(filepath, text):
+	os.makedirs(os.path.dirname(filepath), exist_ok=True)
+	tmp_path = filepath + f'.{os.getpid()}.tmp'
+	with open(tmp_path, 'w', encoding='utf-8') as f:
+		f.write(text)
 	os.replace(tmp_path, filepath)
 
 def ensure_channel_dir():
@@ -113,8 +128,16 @@ def get_all_channel_files():
 def _get_internal_cache():
 	global _internal_cache
 	if _internal_cache is None:
-		_internal_cache = load_video_cache()
+		# Two threads asking at the same moment must not both parse the file.
+		with _cache_load_lock:
+			if _internal_cache is None:
+				_internal_cache = load_video_cache()
 	return _internal_cache
+
+def warm_video_cache():
+	# Loads the cache file ahead of the first dialog so opening one never
+	# waits on the file; safe to call from any thread, repeated calls do nothing.
+	_get_internal_cache()
 
 def load_video_cache():
 	if os.path.exists(VIDEO_CACHE_FILE):
@@ -129,83 +152,86 @@ def load_video_cache():
 			log(f"Error loading video cache: {e}")
 	return {}
 
-def _enforce_cache_size_limit():
-	global _internal_cache, _cache_dirty
-	if _internal_cache is None:
-		_internal_cache = {}
-		return
+def _trim_cache_snapshot(snapshot):
+	# Keeps the most recently used entries within the target size. Sizes are
+	# measured once per entry (linear), and only when the whole snapshot is
+	# over the limit. Returns the kept snapshot and the evicted urls.
+	sorted_items = sorted(
+		snapshot.items(),
+		key=lambda item: item[1].get('last_accessed', 0),
+		reverse=True
+	)
+	kept = {}
+	evicted = []
+	running_size = 2
+	for url, info in sorted_items:
+		try:
+			entry_size = len(json.dumps({url: info}, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+		except Exception:
+			entry_size = 0
+		if running_size + entry_size > CACHE_TARGET_SIZE_BYTES:
+			evicted.append(url)
+			continue
+		kept[url] = info
+		running_size += entry_size
+	return kept, evicted
 
-	current_size = 0
-	try:
-		current_size = os.path.getsize(VIDEO_CACHE_FILE)
-	except OSError:
-		pass
-
-	if current_size > MAX_CACHE_SIZE_BYTES and _internal_cache:
-		log(f"Cache size {current_size} bytes exceeds limit {MAX_CACHE_SIZE_BYTES}. Trimming...")
-		# Keep the most-recently-accessed entries (proper LRU eviction) and
-		# stop once we hit the target size. Each entry's size is computed once
-		# and added to a running total -- O(N) overall. The previous version
-		# re-serialized the entire (growing) new_cache dict to JSON on every
-		# single item to check its size, which is O(N^2) and was freezing
-		# NVDA for tens of seconds once the cache grew large.
-		sorted_items = sorted(
-			_internal_cache.items(),
-			key=lambda x: x[1].get('last_accessed', 0),
-			reverse=True
-		)
-		new_cache = {}
-		running_size = 2  # account for the surrounding {}
-		for url, info in sorted_items:
-			try:
-				entry_size = len(json.dumps({url: info}, ensure_ascii=False).encode('utf-8'))
-			except Exception:
-				entry_size = 0
-			if running_size + entry_size > CACHE_TARGET_SIZE_BYTES:
-				break
-			new_cache[url] = info
-			running_size += entry_size
-
-		_internal_cache = new_cache
-		_cache_dirty = True
-		log(f"Trimmed cache to {len(_internal_cache)} items.")
-		schedule_video_cache_save(delay=0.5)
+def _serialize_cache_snapshot(snapshot):
+	payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':'))
+	if len(payload.encode('utf-8')) <= MAX_CACHE_SIZE_BYTES:
+		return payload
+	kept, evicted = _trim_cache_snapshot(snapshot)
+	with _cache_lock:
+		for url in evicted:
+			_internal_cache.pop(url, None)
+	log(f"Trimmed cache to {len(kept)} items.")
+	return json.dumps(kept, ensure_ascii=False, separators=(',', ':'))
 
 def _do_save_video_cache():
-	global _cache_dirty, _cache_debounce_timer, _internal_cache
+	global _cache_dirty
+	# The lock is held only long enough to copy the entries. Serialising and
+	# writing happen outside it, so a save never makes a dialog wait for it.
 	with _cache_lock:
-		if not _cache_dirty:
+		if not _cache_dirty or _internal_cache is None:
 			return
-		try:
-			_enforce_cache_size_limit()
-			_atomic_write_json(VIDEO_CACHE_FILE, _internal_cache if _internal_cache else {})
-			_cache_dirty = False
-			log("Video cache saved (debounced)")
-		except Exception as e:
-			log(f"Error saving video cache: {e}")
-		_cache_debounce_timer = None
+		_cache_dirty = False
+		snapshot = {url: dict(info) for url, info in _internal_cache.items()}
+	try:
+		with _cache_write_lock:
+			_atomic_write_text(VIDEO_CACHE_FILE, _serialize_cache_snapshot(snapshot))
+	except Exception as e:
+		log(f"Error saving video cache: {e}")
+		with _cache_lock:
+			_cache_dirty = True
 
-def schedule_video_cache_save(delay=2.0):
+def _run_scheduled_save():
 	global _cache_debounce_timer
 	with _cache_lock:
-		if _cache_debounce_timer:
-			_cache_debounce_timer.cancel()
-		_cache_debounce_timer = threading.Timer(delay, _do_save_video_cache)
+		_cache_debounce_timer = None
+	_do_save_video_cache()
+
+def schedule_video_cache_save(delay=CACHE_SAVE_DELAY_SECONDS):
+	global _cache_debounce_timer
+	# One pending save already covers every change made before it runs, so a
+	# burst of updates (a whole playlist merged) creates one timer, not one
+	# per video.
+	with _cache_lock:
+		if _cache_debounce_timer is not None:
+			return
+		_cache_debounce_timer = threading.Timer(delay, _run_scheduled_save)
 		_cache_debounce_timer.daemon = True
 		_cache_debounce_timer.start()
 
 def update_video_cache(video_url, video_info):
 	global _cache_dirty
 	cache = _get_internal_cache()
-	if video_url not in cache:
-		cache[video_url] = {}
-
-	current_info = cache[video_url]
-	current_info.update(video_info)
-	current_info['last_accessed'] = __import__('time').time()
-	cache[video_url] = current_info
-
 	with _cache_lock:
+		current_info = cache.get(video_url)
+		if current_info is None:
+			current_info = {}
+			cache[video_url] = current_info
+		current_info.update(video_info)
+		current_info['last_accessed'] = time.time()
 		_cache_dirty = True
 	schedule_video_cache_save()
 
@@ -213,9 +239,32 @@ def get_video_from_cache(video_url):
 	cache = _get_internal_cache()
 	entry = cache.get(video_url)
 	if entry:
-		entry['last_accessed'] = __import__('time').time()
+		entry['last_accessed'] = time.time()
 		return entry
 	return None
+
+def get_cached_listing(listing_key):
+	# Returns a private copy of a recent listing, so reopening the same
+	# playlist shows it at once instead of fetching it again.
+	with _listing_cache_lock:
+		entry = _listing_cache.get(listing_key)
+		if entry is None:
+			return None
+		stored_at, items = entry
+		if time.monotonic() - stored_at > LISTING_CACHE_TTL_SECONDS:
+			del _listing_cache[listing_key]
+			return None
+		return [dict(item) for item in items]
+
+def store_listing(listing_key, items):
+	if not items:
+		return
+	snapshot = [dict(item) for item in items]
+	with _listing_cache_lock:
+		_listing_cache[listing_key] = (time.monotonic(), snapshot)
+		while len(_listing_cache) > LISTING_CACHE_MAX_ENTRIES:
+			oldest_key = min(_listing_cache, key=lambda key: _listing_cache[key][0])
+			del _listing_cache[oldest_key]
 
 def flush_video_cache():
 	global _cache_debounce_timer
@@ -223,8 +272,7 @@ def flush_video_cache():
 		if _cache_debounce_timer:
 			_cache_debounce_timer.cancel()
 			_cache_debounce_timer = None
-		if _cache_dirty:
-			_do_save_video_cache()
+	_do_save_video_cache()
 
 def merge_videos(old_videos, new_videos):
 	cache = _get_internal_cache()

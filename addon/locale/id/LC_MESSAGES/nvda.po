@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AbsoluteYoutube 2026.12.1\n"
+"Project-Id-Version: AbsoluteYoutube 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-29 07:59+0700\n"
+"POT-Creation-Date: 2026-12-20 08:19+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Indonesian\n"
@@ -12,21 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: Youtube_settings.py:319
+#: Youtube_settings.py:351
 msgid "&Announce download progress"
 msgstr "&Umumkan kemajuan unduhan"
 
-#: Youtube_settings.py:278
+#: Youtube_settings.py:310
 msgid "&Beep while converting"
 msgstr "&Bunyikan bip saat mengonversi"
 
-#: Youtube_settings.py:69
+#: Youtube_settings.py:101
 msgid "&Browse..."
 msgstr "&Jelajahi..."
-
-#: Youtube_settings.py:358
-msgid "&Browser for automatic cookies (used when cookies file is off):"
-msgstr "&Peramban untuk kuki otomatis (digunakan saat berkas kuki mati):"
 
 #: channel_dialogs.py:69
 #: channel_dialogs.py:119
@@ -39,9 +35,9 @@ msgstr "&Batal"
 msgid "&Clear All"
 msgstr "&Bersihkan Semua"
 
-#: channel_core.py:191
+#: channel_core.py:194
 #: playlist.py:90
-#: search.py:149
+#: search.py:166
 msgid "&Close"
 msgstr "&Tutup"
 
@@ -54,10 +50,10 @@ msgstr "&Hapus yang Dipilih"
 msgid "&Download"
 msgstr "&Unduh"
 
-#: channel_core.py:183
+#: channel_core.py:186
 #: downloadFail.py:84
 #: download_list.py:84
-#: search.py:141
+#: search.py:158
 msgid "&Download All"
 msgstr "&Unduh Semua"
 
@@ -70,7 +66,7 @@ msgstr "&Unduh Semua Video dalam Daftar Putar"
 msgid "&Download Selected"
 msgstr "&Unduh yang Dipilih"
 
-#: search.py:145
+#: search.py:162
 msgid "&Download folder"
 msgstr "&Folder unduhan"
 
@@ -78,19 +74,19 @@ msgstr "&Folder unduhan"
 msgid "&Later"
 msgstr "&Nanti"
 
-#: Youtube_settings.py:405
+#: Youtube_settings.py:422
 msgid "&Mark as watched"
 msgstr "&Tandai sebagai sudah ditonton"
 
-#: Youtube_settings.py:153
+#: Youtube_settings.py:185
 msgid "&Max concurrent downloads (1-4):"
 msgstr "&Maksimum unduhan bersamaan (1-4):"
 
-#: Download_core.py:1213
+#: Download_core.py:1376
 msgid "&No"
 msgstr "&Tidak"
 
-#: Youtube_settings.py:206
+#: Youtube_settings.py:238
 msgid "&Number of connections:"
 msgstr "&Jumlah koneksi:"
 
@@ -113,23 +109,23 @@ msgstr "Sematk&an atau lepaskan sematan"
 msgid "&Remove"
 msgstr "&Hapus"
 
-#: Youtube_settings.py:252
+#: Youtube_settings.py:284
 msgid "&Retry count:"
 msgstr "&Jumlah percobaan ulang:"
 
-#: Youtube_settings.py:314
+#: Youtube_settings.py:346
 msgid "&Say download complete"
 msgstr "&Ucapkan unduhan selesai"
 
-#: Youtube_settings.py:245
+#: Youtube_settings.py:277
 msgid "&Sleep between requests (seconds):"
 msgstr "&Jeda waktu antar permintaan (detik):"
 
-#: channel_core.py:187
+#: channel_core.py:190
 msgid "&Source"
 msgstr "&Sumber"
 
-#: Youtube_settings.py:225
+#: Youtube_settings.py:257
 msgid "&Throttle rate (KB/s, 0=unlimited, step of 5):"
 msgstr "&Kecepatan pembatas (KB/d, 0=tanpa batas, kelipatan 5):"
 
@@ -137,30 +133,30 @@ msgstr "&Kecepatan pembatas (KB/d, 0=tanpa batas, kelipatan 5):"
 msgid "&Update now"
 msgstr "&Perbarui sekarang"
 
-#: Download_core.py:1212
+#: Download_core.py:1375
 msgid "&Yes"
 msgstr "&Ya"
 
-#: subtitleWatcher.py:415
-#: subtitleWatcher.py:423
+#: subtitleWatcher.py:408
+#: subtitleWatcher.py:416
 msgid "...truncated"
 msgstr "...terpotong"
 
-#: Download_core.py:2018
+#: Download_core.py:2207
 msgid "0%"
 msgstr "0%"
 
-#: channel_core.py:1348
+#: channel_core.py:1353
 msgid "A channel with this name already exists. Overwrite?"
 msgstr "Saluran dengan nama ini sudah ada. Timpa?"
 
-#: addonCore.py:272
+#: addonCore.py:281
 msgid "A new version of yt-dlp is available: {latest}. Current: {current}. Please update in settings."
 msgstr "Versi baru yt-dlp tersedia: {latest}. Saat ini: {current}. Silakan perbarui di pengaturan."
 
-#: Download_core.py:37
+#: Download_core.py:39
 #: Youtube_settings.py:36
-#: addonCore.py:47
+#: addonCore.py:48
 msgid "Absolute YouTube"
 msgstr "YouTube Absolut"
 
@@ -168,7 +164,7 @@ msgstr "YouTube Absolut"
 msgid "Absolute YouTube Trim"
 msgstr "Pangkas YouTube Absolut"
 
-#: addonCore.py:666
+#: addonCore.py:718
 msgid "Absolute YouTube setting"
 msgstr "Pengaturan YouTube Absolut"
 
@@ -176,7 +172,7 @@ msgstr "Pengaturan YouTube Absolut"
 msgid "Absolute Youtube"
 msgstr "YouTube Absolut"
 
-#: adSkip.py:528
+#: adSkip.py:561
 msgid "Ad skipped"
 msgstr "Iklan dilewati"
 
@@ -184,15 +180,15 @@ msgstr "Iklan dilewati"
 msgid "Add New Channel"
 msgstr "Tambah Saluran Baru"
 
-#: Youtube_settings.py:99
+#: Youtube_settings.py:131
 msgid "Add item numbers to file names in playlist mode"
 msgstr "Tambahkan nomor item ke nama file dalam mode daftar putar"
 
-#: channel_core.py:114
+#: channel_core.py:117
 msgid "Add new channel"
 msgstr "Tambah saluran baru"
 
-#: addonCore.py:154
+#: addonCore.py:157
 msgid "Add-on initialization failed: missing pending file path function. Please restart NVDA."
 msgstr "Inisialisasi pengaya gagal: fungsi jalur berkas tertunda hilang. Silakan mulai ulang NVDA."
 
@@ -204,32 +200,32 @@ msgstr "Kesalahan internal pengaya: komponen hilang. Silakan mulai ulang NVDA."
 msgid "Added Time"
 msgstr "Waktu Ditambahkan"
 
-#: addonCore.py:443
+#: addonCore.py:454
 msgid "Added to download list: {format} - {title}"
 msgstr "Ditambahkan ke daftar unduhan: {format} - {title}"
 
-#: addonCore.py:437
+#: addonCore.py:448
 msgid "Added to download queue: {format} - {title}"
 msgstr "Ditambahkan ke antrean unduhan: {format} - {title}"
 
-#: Download_core.py:2604
+#: Download_core.py:2801
 msgid "Adding link as {format} to download queue"
 msgstr "Menambahkan tautan sebagai {format} ke antrean unduhan"
 
-#: channel_core.py:300
-#: search.py:571
+#: channel_core.py:303
+#: search.py:550
 msgid "Adding {count} videos to download queue..."
 msgstr "Menambahkan {count} video ke antrean unduhan..."
 
-#: channel_core.py:1633
-#: playlist.py:465
-#: search.py:550
-#: search.py:553
+#: channel_core.py:1638
+#: playlist.py:472
+#: search.py:529
+#: search.py:532
 msgid "Adding {title} to download queue."
 msgstr "Menambahkan {title} ke antrean unduhan."
 
-#: search.py:115
-#: search.py:193
+#: search.py:132
+#: search.py:210
 msgid "All"
 msgstr "Semua"
 
@@ -241,11 +237,11 @@ msgstr "Semua unduhan yang gagal dibersihkan"
 msgid "All pending downloads cleared"
 msgstr "Semua unduhan tertunda dibersihkan"
 
-#: addonCore.py:445
+#: addonCore.py:456
 msgid "Already in download list"
 msgstr "Sudah ada di dalam daftar unduhan"
 
-#: addonCore.py:439
+#: addonCore.py:450
 msgid "Already in download queue"
 msgstr "Sudah ada di dalam antrean unduhan"
 
@@ -253,15 +249,15 @@ msgstr "Sudah ada di dalam antrean unduhan"
 msgid "An unexpected error occurred."
 msgstr "Terjadi galat yang tidak terduga."
 
-#: Youtube_settings.py:325
+#: Youtube_settings.py:357
 msgid "Anti-blocking settings"
 msgstr "Pengaturan anti-pemblokiran"
 
-#: channel_core.py:853
+#: channel_core.py:856
 msgid "Are you sure you want to delete saved data for '{name}'?"
 msgstr "Apakah Anda yakin ingin menghapus data tersimpan untuk '{name}'?"
 
-#: Youtube_settings.py:234
+#: Youtube_settings.py:266
 msgid "At the maximum (10,000 KB/s = 10 MB/s), this limit essentially never binds -- YouTube's own per-connection serving speed and most home connections stay well under that, so the maximum behaves almost identically to leaving it at 0 (unlimited)."
 msgstr "Pada batas maksimum (10.000 KB/s = 10 MB/s), batas ini pada dasarnya tidak pernah membatasi -- kecepatan penyajian per-koneksi YouTube sendiri dan sebagian besar koneksi rumah berada jauh di bawah itu, sehingga nilai maksimum berperilaku hampir persis seperti membiarkannya di angka 0 (tanpa batas)."
 
@@ -270,34 +266,25 @@ msgstr "Pada batas maksimum (10.000 KB/s = 10 MB/s), batas ini pada dasarnya tid
 msgid "Audio Quality"
 msgstr "Kualitas Audio"
 
-#: Youtube_settings.py:420
+#: Youtube_settings.py:437
 msgid "Auto-update yt-dlp on startup"
 msgstr "Perbarui otomatis yt-dlp saat pengaktifan"
 
-#: addonCore.py:895
+#: addonCore.py:985
 msgid "Automatic subtitle reading disabled"
 msgstr "Pembacaan subtitle otomatis dinonaktifkan"
 
-#: addonCore.py:895
+#: addonCore.py:985
 msgid "Automatic subtitle reading enabled"
 msgstr "Pembacaan subtitle otomatis diaktifkan"
 
-#: Youtube_settings.py:288
+#: Youtube_settings.py:320
 msgid "Beep &volume (%):"
 msgstr "Bunyi bip &volume (%):"
 
-#: Youtube_settings.py:304
+#: Youtube_settings.py:336
 msgid "Beep e&very (seconds):"
 msgstr "Bunyi bip se&tiap (detik):"
-
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Brave"
-msgstr "Brave"
-
-#: Youtube_settings.py:526
-msgid "Browser still running"
-msgstr "Peramban masih berjalan"
 
 #: video_history.py:57
 msgid "C&lose"
@@ -305,7 +292,7 @@ msgstr "T&utup"
 
 #: Trim.py:176
 #: channel_dialogs.py:169
-#: search.py:690
+#: search.py:669
 msgid "Cancel"
 msgstr "Batal"
 
@@ -313,31 +300,31 @@ msgstr "Batal"
 msgid "Cannot create download folder"
 msgstr "Tidak dapat membuat folder unduhan"
 
-#: channel_core.py:287
+#: channel_core.py:290
 msgid "Cannot create download folder."
 msgstr "Tidak dapat membuat folder unduhan."
 
-#: Download_core.py:1125
+#: Download_core.py:1288
 msgid "Cannot create folder"
 msgstr "Tidak dapat membuat folder"
 
-#: search.py:541
+#: search.py:520
 msgid "Cannot determine URL for this video."
 msgstr "Tidak dapat menentukan URL untuk video ini."
 
-#: addonCore.py:401
+#: addonCore.py:412
 msgid "Cannot download from YouTube homepage. Please navigate to a video or playlist."
 msgstr "Tidak dapat mengunduh dari beranda YouTube. Silakan navigasikan ke video atau daftar putar."
 
-#: addonCore.py:404
+#: addonCore.py:415
 msgid "Cannot download from this YouTube page. Please select a specific video."
 msgstr "Tidak dapat mengunduh dari halaman YouTube ini. Silakan pilih video tertentu."
 
-#: search.py:618
+#: search.py:597
 msgid "Cannot open download folder."
 msgstr "Tidak dapat membuka folder unduhan."
 
-#: channel_core.py:343
+#: channel_core.py:346
 msgid "Cannot open source folder."
 msgstr "Tidak dapat membuka folder sumber."
 
@@ -345,7 +332,7 @@ msgstr "Tidak dapat membuka folder sumber."
 msgid "Capturing full-size snapshot..."
 msgstr "Mengambil cuplikan layar ukuran penuh..."
 
-#: channel_core.py:835
+#: channel_core.py:838
 msgid "Channel URL updated."
 msgstr "URL saluran diperbarui."
 
@@ -354,12 +341,12 @@ msgstr "URL saluran diperbarui."
 msgid "Channel URL:"
 msgstr "URL Saluran:"
 
-#: channel_core.py:1084
+#: channel_core.py:1087
 msgid "Channel added successfully."
 msgstr "Saluran berhasil ditambahkan."
 
-#: channel_core.py:865
 #: channel_core.py:868
+#: channel_core.py:871
 msgid "Channel deleted."
 msgstr "Saluran dihapus."
 
@@ -368,31 +355,31 @@ msgstr "Saluran dihapus."
 msgid "Channel name:"
 msgstr "Nama saluran:"
 
-#: channel_core.py:755
+#: channel_core.py:758
 msgid "Channel pinned."
 msgstr "Saluran disematkan."
 
-#: channel_core.py:1369
+#: channel_core.py:1374
 msgid "Channel saved."
 msgstr "Saluran disimpan."
 
-#: channel_core.py:752
+#: channel_core.py:755
 msgid "Channel unpinned."
 msgstr "Sematan saluran dilepas."
 
-#: channel_core.py:822
+#: channel_core.py:825
 msgid "Channel updated."
 msgstr "Saluran diperbarui."
 
-#: channel_core.py:102
+#: channel_core.py:105
 msgid "Channel:"
 msgstr "Saluran:"
 
-#: channel_core.py:1137
+#: channel_core.py:1140
 msgid "Checking for new videos..."
 msgstr "Memeriksa video baru..."
 
-#: Download_core.py:1391
+#: Download_core.py:1576
 msgid "Checking interrupted downloads..."
 msgstr "Memeriksa unduhan yang terganggu..."
 
@@ -407,84 +394,80 @@ msgstr "Bersihkan se&mua"
 msgid "Clear all"
 msgstr "Bersihkan semua"
 
-#: channel_core.py:854
+#: channel_core.py:857
 msgid "Confirm Delete"
 msgstr "Konfirmasi Penghapusan"
 
-#: playlist.py:475
+#: playlist.py:482
 msgid "Confirm Download"
 msgstr "Konfirmasi Unduhan"
 
-#: channel_core.py:1349
+#: channel_core.py:1354
 msgid "Confirm Overwrite"
 msgstr "Konfirmasi Timpa"
 
-#: channel_core.py:127
+#: channel_core.py:130
 msgid "Content type:"
 msgstr "Jenis konten:"
 
-#: Download_core.py:1830
-#: Download_core.py:1852
+#: Download_core.py:2019
+#: Download_core.py:2041
 msgid "Converting"
 msgstr "Mengonversi"
 
-#: Youtube_settings.py:632
-#: Youtube_settings.py:651
+#: Youtube_settings.py:592
 msgid "Cookie export failed: {str}"
 msgstr "Ekspor kuki gagal: {str}"
 
-#: Youtube_settings.py:642
-msgid "Cookie export timed out"
-msgstr "Ekspor kuki habis waktu"
+#: Youtube_settings.py:585
+msgid "Cookie export timed out. Close Firefox and try again."
+msgstr "Ekspor kuki habis waktu. Tutup Firefox dan coba lagi."
 
-#: Youtube_settings.py:335
+#: Youtube_settings.py:367
 msgid "Cookies &file:"
 msgstr "Kuki &berkas:"
 
-#: Youtube_settings.py:674
+#: Youtube_settings.py:610
 msgid "Cookies exported successfully to {path}. Anti-blocking is now active."
 msgstr "Kuki berhasil diekspor ke {path}. Anti-pemblokiran kini aktif."
 
-#: channel_core.py:1573
+#: channel_core.py:1578
 msgid "Copy URL"
 msgstr "Salin URL"
 
-#: addonCore.py:646
-#: playlist.py:415
-#: search.py:504
+#: addonCore.py:690
+#: playlist.py:422
+#: search.py:483
 msgid "Copy video Shorten URL"
 msgstr "Salin URL Pendek video"
 
-#: channel_core.py:1583
-#: playlist.py:421
+#: addonCore.py:696
+msgid "Copy video URL at current time"
+msgstr "Salin URL video pada waktu saat ini"
+
+#: channel_core.py:1588
+#: playlist.py:428
 msgid "Correct title now"
 msgstr "Koreksi judul sekarang"
 
-#: channel_core.py:1641
-#: playlist.py:438
+#: channel_core.py:1646
+#: playlist.py:445
 msgid "Correcting title for selected video..."
 msgstr "Mengoreksi judul untuk video yang dipilih..."
 
-#: adSkip.py:489
+#: adSkip.py:517
 msgid "Could not click the skip button."
 msgstr "Tidak dapat mengklik tombol lewati."
 
-#: playlist.py:455
-#: search.py:533
+#: playlist.py:462
+#: search.py:512
 msgid "Could not create short URL"
 msgstr "Tidak dapat membuat URL pendek"
 
-#: addonCore.py:700
+#: addonCore.py:752
+#: addonCore.py:771
 msgid "Could not create shortened URL"
 msgstr "Tidak dapat membuat URL yang diperpendek"
-
-#: Youtube_settings.py:616
-msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating to support this browser's newer cookie encryption. Try 'Update yt-dlp now' below, then export again, or export from Firefox instead, which does not use this encryption. If it still fails, use the manual cookies.txt method."
-msgstr "Tidak dapat mendeskripsi koin {browser} (dekripsi DPAPI gagal). Ini biasanya berarti yt-dlp perlu diperbarui untuk mendukung enkripsi koin yang lebih baru dari peramban ini. Coba 'Perbarui yt-dlp sekarang' di bawah, lalu ekspor lagi, atau ekspor dari Firefox sebagai gantinya, yang tidak menggunakan enkripsi ini. Jika masih gagal, gunakan metode cookies.txt manual."
-
-#: Youtube_settings.py:624
-msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating. Try 'Update yt-dlp now' below, then export again. If it still fails, use the manual cookies.txt method instead."
-msgstr "Tidak dapat mendeskripsi koin {browser} (dekripsi DPAPI gagal). Ini biasanya berarti yt-dlp perlu diperbarui. Coba 'Perbarui yt-dlp sekarang' di bawah, lalu ekspor lagi. Jika masih gagal, gunakan metode cookies.txt manual sebagai gantinya."
 
 #: update.py:257
 msgid "Could not download the update. Opening the releases page."
@@ -498,15 +481,19 @@ msgstr "Tidak dapat membuka URL pratinjau"
 msgid "Could not open the URL"
 msgstr "Tidak dapat membuka URL"
 
-#: Youtube_settings.py:598
-msgid "Could not read the {browser} cookie database. Close {browser} completely and try exporting again."
-msgstr "Tidak dapat membaca database koin {browser}. Tutup {browser} sepenuhnya dan coba ekspor lagi."
+#: addonCore.py:761
+msgid "Could not read the current video time"
+msgstr "Tidak dapat membaca waktu video saat ini"
 
-#: addonCore.py:518
+#: addonCore.py:557
+msgid "Current time actions: download MP3 (single tap), MP4 (double tap), WAV (triple tap), copy video URL at current time (four taps)"
+msgstr "Tindakan waktu saat ini: unduh MP3 (ketuk sekali), MP4 (ketuk dua kali), WAV (ketuk tiga kali), salin URL video pada waktu saat ini (ketuk empat kali)"
+
+#: addonCore.py:545
 msgid "Cycle MP3 quality (single tap), toggle download immediately (double tap), toggle playlist mode (triple tap)"
 msgstr "Siklus kualitas MP3 (ketuk sekali), alihkan unduhan segera (ketuk dua kali), alihkan mode daftar putar (ketuk tiga kali)"
 
-#: addonCore.py:907
+#: addonCore.py:997
 msgid "Cycle MP3 quality settings"
 msgstr "Siklus pengaturan kualitas MP3"
 
@@ -514,7 +501,7 @@ msgstr "Siklus pengaturan kualitas MP3"
 msgid "Date"
 msgstr "Tanggal"
 
-#: channel_core.py:729
+#: channel_core.py:732
 #: downloadFail.py:137
 #: download_list.py:125
 msgid "Delete"
@@ -525,15 +512,15 @@ msgstr "Hapus"
 msgid "Delete selected"
 msgstr "Hapus yang dipilih"
 
-#: Youtube_settings.py:787
+#: Youtube_settings.py:723
 msgid "Deno updated successfully"
 msgstr "Deno berhasil diperbarui"
 
-#: Youtube_settings.py:66
+#: Youtube_settings.py:98
 msgid "Destination folder"
 msgstr "Folder tujuan"
 
-#: Youtube_settings.py:175
+#: Youtube_settings.py:207
 msgid "Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped"
 msgstr "Jangan bisukan pengumuman NVDA saat halaman video YouTube dimuat atau iklan dilewati"
 
@@ -543,11 +530,11 @@ msgid "Download"
 msgstr "Unduh"
 
 #: channel_dialogs.py:141
-#: search.py:672
+#: search.py:651
 msgid "Download All Videos"
 msgstr "Unduh Semua Video"
 
-#: Youtube_settings.py:84
+#: Youtube_settings.py:116
 msgid "Download Behavior"
 msgstr "Perilaku Unduhan"
 
@@ -559,21 +546,21 @@ msgstr "Pengelola Kegagalan Unduhan - Absolute YouTube"
 msgid "Download List Manager - Absolute YouTube"
 msgstr "Pengelola Daftar Unduhan - Absolute YouTube"
 
-#: channel_core.py:1586
-#: playlist.py:424
-#: search.py:510
+#: channel_core.py:1591
+#: playlist.py:431
+#: search.py:489
 msgid "Download MP3"
 msgstr "Unduh MP3"
 
-#: channel_core.py:1589
-#: playlist.py:427
-#: search.py:513
+#: channel_core.py:1594
+#: playlist.py:434
+#: search.py:492
 msgid "Download MP4"
 msgstr "Unduh MP4"
 
-#: channel_core.py:1592
-#: playlist.py:430
-#: search.py:516
+#: channel_core.py:1597
+#: playlist.py:437
+#: search.py:495
 msgid "Download WAV"
 msgstr "Unduh WAV"
 
@@ -582,59 +569,67 @@ msgstr "Unduh WAV"
 msgid "Download all"
 msgstr "Unduh semua"
 
-#: playlist.py:474
+#: playlist.py:481
 msgid "Download all {count} videos in this playlist?"
 msgstr "Unduh semua {count} video dalam daftar putar ini?"
 
-#: Download_core.py:2062
+#: Download_core.py:2251
 msgid "Download complete"
 msgstr "Unduh selesai"
 
-#: channel_core.py:1580
+#: channel_core.py:1585
 msgid "Download entire playlist"
 msgstr "Unduh seluruh daftar putar"
 
-#: addonCore.py:652
+#: addonCore.py:704
 msgid "Download fail manager"
 msgstr "Pengelola unduhan gagal"
 
-#: addonCore.py:654
+#: addonCore.py:706
 msgid "Download fail manager (no failed)"
 msgstr "Pengelola unduhan gagal (tidak ada yang gagal)"
 
-#: Download_core.py:2172
+#: Download_core.py:2370
 msgid "Download failed"
 msgstr "Unduhan gagal"
 
-#: Download_core.py:2196
+#: Download_core.py:2394
 msgid "Download failed due to an error"
 msgstr "Unduhan gagal karena galat"
 
-#: Download_core.py:2184
+#: Download_core.py:2382
 msgid "Download failed due to timeout"
 msgstr "Unduhan gagal karena habis waktu"
 
-#: Download_core.py:2230
+#: Download_core.py:2428
 msgid "Download failed to start"
 msgstr "Unduhan gagal dimulai"
 
-#: Download_core.py:2147
+#: Download_core.py:2343
+msgid "Download failed: YouTube asks to confirm you are not a bot. Set a cookies file in the Anti-blocking settings. If you use Chrome, close it first or export the cookies from Firefox."
+msgstr "Unduhan gagal: YouTube meminta konfirmasi bahwa Anda bukan bot. Atur berkas kuki di pengaturan Anti-pemblokiran. Jika Anda menggunakan Chrome, tutup terlebih dahulu atau ekspor kuki dari Firefox."
+
+#: Download_core.py:2345
 msgid "Download failed: YouTube blocked this request. Try exporting cookies from your browser in the Anti-blocking settings."
 msgstr "Unduhan gagal: YouTube memblokir permintaan ini. Coba ekspor kuki dari peramban Anda di pengaturan anti-pemblokiran."
 
-#: Download_core.py:2170
+#: Download_core.py:2368
 msgid "Download failed: YouTube reports this video is unavailable"
 msgstr "Unduhan gagal: YouTube melaporkan video ini tidak tersedia"
 
-#: Download_core.py:2160
+#: Download_core.py:2340
+msgid "Download failed: YouTube still asks to confirm you are not a bot. Your cookies may have expired. Export them again in the Anti-blocking settings."
+msgstr "Unduhan gagal: YouTube masih meminta konfirmasi bahwa Anda bukan bot. Kuki Anda mungkin sudah kedaluwarsa. Ekspor kembali di pengaturan Anti-pemblokiran."
+
+#: Download_core.py:2358
 msgid "Download failed: the downloaded JavaScript runtime isn't working. Try deleting the bin folder in your AbsoluteYoutube config directory so it re-downloads."
 msgstr "Unduhan gagal: runtime JavaScript yang diunduh tidak berfungsi. Coba hapus folder bin di direktori konfigurasi AbsoluteYoutube Anda agar diunduh ulang."
 
-#: Download_core.py:2168
+#: Download_core.py:2366
 msgid "Download failed: this may be because yt-dlp is outdated (current {current}, latest {latest}). Try updating yt-dlp in settings."
 msgstr "Unduhan gagal: ini mungkin karena yt-dlp sudah kedaluwarsa (saat ini {current}, terbaru {latest}). Coba perbarui yt-dlp di pengaturan."
 
-#: Download_core.py:2163
+#: Download_core.py:2361
 msgid "Download failed: yt-dlp needs a JavaScript runtime, which this add-on is downloading automatically in the background. Please wait a moment and try again."
 msgstr "Unduhan gagal: yt-dlp memerlukan runtime JavaScript, yang sedang diunduh secara otomatis oleh add-on ini di latar belakang. Harap tunggu sebentar dan coba lagi."
 
@@ -642,22 +637,22 @@ msgstr "Unduhan gagal: yt-dlp memerlukan runtime JavaScript, yang sedang diunduh
 msgid "Download file"
 msgstr "Unduh berkas"
 
-#: search.py:620
+#: search.py:599
 msgid "Download folder does not exist."
 msgstr "Folder unduhan tidak ada."
 
-#: channel_core.py:1621
-#: channel_core.py:1635
-#: playlist.py:467
-#: playlist.py:483
+#: channel_core.py:1626
+#: channel_core.py:1640
+#: playlist.py:474
+#: playlist.py:490
 msgid "Download function not available."
 msgstr "Fungsi unduh tidak tersedia."
 
-#: addonCore.py:648
+#: addonCore.py:700
 msgid "Download list manager"
 msgstr "Pengelola daftar unduh"
 
-#: addonCore.py:452
+#: addonCore.py:476
 msgid "Download or queue video (single tap MP3, double tap MP4, triple tap WAV)"
 msgstr "Unduh atau antrekan video (ketuk sekali MP3, ketuk dua kali MP4, ketuk tiga kali WAV)"
 
@@ -687,7 +682,7 @@ msgid "Downloading..."
 msgstr "Mengunduh..."
 
 #: downloadFail.py:71
-#: search.py:31
+#: search.py:49
 msgid "Duration"
 msgstr "Durasi"
 
@@ -695,19 +690,19 @@ msgstr "Durasi"
 msgid "Edit Channel"
 msgstr "Edit Saluran"
 
-#: channel_core.py:118
+#: channel_core.py:121
 msgid "Edit channel"
 msgstr "Edit saluran"
 
-#: channel_core.py:726
+#: channel_core.py:729
 msgid "Edit channel..."
 msgstr "Edit saluran..."
 
-#: Youtube_settings.py:114
+#: Youtube_settings.py:146
 msgid "Enable &logging"
 msgstr "Aktifkan &pencatatan log"
 
-#: Youtube_settings.py:94
+#: Youtube_settings.py:126
 msgid "Enable &playlist mode by default"
 msgstr "Aktifkan mode &daftar putar secara default"
 
@@ -715,7 +710,7 @@ msgstr "Aktifkan mode &daftar putar secara default"
 msgid "End time:"
 msgstr "Waktu selesai:"
 
-#: search.py:97
+#: search.py:114
 msgid "Enter a search query."
 msgstr "Masukkan kueri pencarian."
 
@@ -727,87 +722,87 @@ msgstr "Galat"
 msgid "Error creating download folder"
 msgstr "Kesalahan saat membuat folder unduhan"
 
-#: channel_core.py:871
+#: channel_core.py:874
 msgid "Error deleting channel."
 msgstr "Kesalahan saat menghapus saluran."
 
-#: addonCore.py:685
+#: addonCore.py:737
 msgid "Error displaying context menu"
 msgstr "Kesalahan saat menampilkan menu konteks"
 
-#: addonCore.py:289
+#: addonCore.py:298
 msgid "Error during auto-update of yt-dlp: {str}"
 msgstr "Kesalahan selama pemutakhiran otomatis yt-dlp: {str}"
 
-#: channel_core.py:1090
+#: channel_core.py:1093
 msgid "Error fetching channel: {str}"
 msgstr "Kesalahan saat mengambil saluran: {str}"
 
-#: addonCore.py:149
+#: addonCore.py:152
 #: downloadFail.py:50
 msgid "Error importing core functions: {str}"
 msgstr "Kesalahan saat mengimpor fungsi inti: {str}"
 
-#: addonCore.py:834
+#: addonCore.py:924
 msgid "Error importing settings panel: {str}"
 msgstr "Kesalahan saat mengimpor panel pengaturan: {str}"
 
-#: addonCore.py:172
-#: addonCore.py:253
+#: addonCore.py:175
+#: addonCore.py:262
 msgid "Error initializing AbsoluteYoutube: {str}"
 msgstr "Kesalahan saat menginisialisasi AbsoluteYoutube: {str}"
 
-#: channel_core.py:905
+#: channel_core.py:908
 msgid "Error loading cache."
 msgstr "Kesalahan saat memuat tembolok."
 
-#: channel_core.py:535
-#: channel_core.py:797
+#: channel_core.py:538
+#: channel_core.py:800
 msgid "Error loading channel data."
 msgstr "Kesalahan saat memuat data saluran."
 
-#: addonCore.py:592
+#: addonCore.py:636
 msgid "Error opening channel dialog"
 msgstr "Galat saat membuka dialog saluran"
 
-#: addonCore.py:880
+#: addonCore.py:970
 msgid "Error opening channel/playlist list: {str}"
 msgstr "Galat saat membuka daftar saluran/daftar putar: {str}"
 
-#: addonCore.py:721
-#: addonCore.py:725
+#: addonCore.py:811
+#: addonCore.py:815
 msgid "Error opening download fail dialog: {str}"
 msgstr "Galat saat membuka dialog unduhan gagal: {str}"
 
-#: addonCore.py:632
+#: addonCore.py:676
 msgid "Error opening download list dialog: {str}"
 msgstr "Galat saat membuka dialog daftar unduhan: {str}"
 
-#: addonCore.py:488
+#: addonCore.py:515
 msgid "Error opening folder"
 msgstr "Galat saat membuka folder"
 
-#: channel_core.py:1555
+#: channel_core.py:1560
 msgid "Error opening playlist."
 msgstr "Galat saat membuka daftar putar."
 
-#: addonCore.py:819
+#: addonCore.py:909
 msgid "Error opening search dialog: {str}"
 msgstr "Galat saat membuka dialog pencarian: {str}"
 
-#: addonCore.py:837
+#: addonCore.py:927
 msgid "Error opening settings dialog: {str}"
 msgstr "Galat saat membuka dialog pengaturan: {str}"
 
-#: addonCore.py:800
+#: addonCore.py:890
 msgid "Error opening trim dialog: {str}"
 msgstr "Galat saat membuka dialog pemotongan: {str}"
 
-#: addonCore.py:749
+#: addonCore.py:839
 msgid "Error opening video history: {str}"
 msgstr "Gagal membuka riwayat video: {str}"
 
-#: Download_core.py:2549
+#: Download_core.py:2746
 msgid "Error processing URL"
 msgstr "Galat saat memproses URL"
 
@@ -815,19 +810,19 @@ msgstr "Galat saat memproses URL"
 msgid "Error starting download"
 msgstr "Galat saat memulai unduhan"
 
-#: channel_core.py:838
+#: channel_core.py:841
 msgid "Error updating channel URL."
 msgstr "Galat saat memperbarui URL saluran."
 
-#: channel_core.py:825
+#: channel_core.py:828
 msgid "Error updating channel."
 msgstr "Galat saat memperbarui saluran."
 
-#: addonCore.py:637
+#: addonCore.py:681
 msgid "Error: Download list module not available"
 msgstr "Galat: Modul daftar unduhan tidak tersedia"
 
-#: addonCore.py:711
+#: addonCore.py:801
 msgid "Error: DownloadFail module not available"
 msgstr "Galat: Modul unduhan gagal tidak tersedia"
 
@@ -839,23 +834,24 @@ msgstr "Galat: Gagal mengambil cuplikan layar."
 msgid "Error: No snapshot file created."
 msgstr "Galat: Tidak ada berkas cuplikan layar yang dibuat."
 
-#: addonCore.py:824
+#: addonCore.py:914
 msgid "Error: Search module not available"
 msgstr "Galat: Modul pencarian tidak tersedia"
 
-#: addonCore.py:780
+#: addonCore.py:870
 msgid "Error: Snapshot module not available"
 msgstr "Galat: Modul cuplikan layar tidak tersedia"
 
-#: addonCore.py:789
+#: addonCore.py:879
 msgid "Error: Trim module not available"
 msgstr "Galat: Modul pemotongan tidak tersedia"
 
-#: addonCore.py:736
+#: addonCore.py:826
 msgid "Error: Video history module not available"
 msgstr "Galat: Modul riwayat video tidak tersedia"
 
-#: Download_core.py:2574
+#: Download_core.py:2771
+#: Download_core.py:2821
 #: Trim.py:326
 msgid "Error: ffmpeg.exe not found."
 msgstr "Kesalahan: ffmpeg.exe tidak ditemukan."
@@ -864,61 +860,57 @@ msgstr "Kesalahan: ffmpeg.exe tidak ditemukan."
 msgid "Error: yt-dlp.exe not found."
 msgstr "Kesalahan: yt-dlp.exe tidak ditemukan."
 
+#: Youtube_settings.py:385
+msgid "Export YouTube Cookies from Firefox (Anti-Block)"
+msgstr "Ekspor Kuki YouTube dari Firefox (Anti-Blokir)"
+
 #: Youtube_settings.py:502
-msgid "Export YouTube Cookies"
-msgstr "Ekspor Cookie YouTube"
+msgid "Exporting cookies from Firefox..."
+msgstr "Mengekspor kuki dari Firefox..."
 
-#: Youtube_settings.py:368
-msgid "Export YouTube Cookies (Anti-Block)"
-msgstr "Ekspor Cookie YouTube (Anti-Blokir)"
-
-#: Youtube_settings.py:533
-msgid "Exporting cookies from {browser}..."
-msgstr "Mengekspor cookie dari {browser}..."
-
-#: Youtube_settings.py:811
+#: Youtube_settings.py:747
 msgid "Failed to create the specified folder. Please select a valid folder."
 msgstr "Gagal membuat folder yang ditentukan. Pilih folder yang valid."
 
-#: addonCore.py:658
+#: addonCore.py:710
 msgid "Favorite channel"
 msgstr "Saluran favorit"
 
-#: channel_core.py:1277
+#: channel_core.py:1282
 msgid "Fetched {count} items total."
 msgstr "Total {count} item diambil."
 
-#: addonCore.py:867
+#: addonCore.py:957
 msgid "Fetching channel information..."
 msgstr "Mengambil informasi saluran..."
 
-#: channel_core.py:1356
+#: channel_core.py:1361
 msgid "Fetching channel items..."
 msgstr "Mengambil item saluran..."
 
-#: channel_core.py:1137
+#: channel_core.py:1140
 msgid "Fetching channel videos..."
 msgstr "Mengambil video saluran..."
 
 #: Trim.py:150
 #: channel_dialogs.py:148
-#: search.py:678
+#: search.py:657
 msgid "File Format"
 msgstr "Format Berkas"
 
-#: Download_core.py:2579
+#: Download_core.py:2776
 msgid "File already exists. Skipping download."
 msgstr "Berkas sudah ada. Lewati unduhan."
 
-#: Download_core.py:2535
+#: Download_core.py:2732
 msgid "File exists"
 msgstr "Berkas sudah ada"
 
-#: Youtube_settings.py:395
+#: Youtube_settings.py:412
 msgid "Force I&Pv4"
 msgstr "Paksa I&Pv4"
 
-#: Youtube_settings.py:400
+#: Youtube_settings.py:417
 msgid "Force I&Pv6"
 msgstr "Paksa I&Pv6"
 
@@ -928,7 +920,7 @@ msgstr "Paksa I&Pv6"
 msgid "Format"
 msgstr "Format"
 
-#: Download_core.py:1244
+#: Download_core.py:1407
 msgid ""
 "Found {count} interrupted downloads\n"
 "Resume all?"
@@ -936,15 +928,15 @@ msgstr ""
 "Ditemukan {count} unduhan yang terputus\n"
 "Lanjutkan semua?"
 
-#: search.py:471
+#: search.py:451
 msgid "Found {count} videos for '{query}'."
 msgstr "Ditemukan {count} video untuk '{query}'."
 
-#: search.py:387
+#: search.py:368
 msgid "Found {} videos..."
 msgstr "Ditemukan {} video..."
 
-#: Youtube_settings.py:259
+#: Youtube_settings.py:291
 msgid "Fragment &retries:"
 msgstr "&Percobaan ulang fragmen:"
 
@@ -952,26 +944,21 @@ msgstr "&Percobaan ulang fragmen:"
 msgid "Full-size snapshot complete"
 msgstr "Snapshot ukuran penuh selesai"
 
-#: channel_core.py:176
-#: search.py:134
+#: channel_core.py:179
+#: search.py:151
 msgid "Go"
 msgstr "Pergi"
 
-#: channel_core.py:376
-#: search.py:189
+#: channel_core.py:379
+#: search.py:206
 msgid "Go to page of {}:"
 msgstr "Buka halaman {}:"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Google Chrome"
-msgstr "Google Chrome"
-
-#: Youtube_settings.py:464
+#: Youtube_settings.py:481
 msgid ""
 "How to get YouTube cookies:\n"
 "\n"
-"Option 1 (automatic): Use the 'Export YouTube Cookies (Anti-Block)' button below. Close your browser first, then press it and pick your browser from the list.\n"
+"Option 1 (automatic, Firefox only): Use the 'Export YouTube Cookies from Firefox (Anti-Block)' button below. Log in to YouTube in Mozilla Firefox first, then press it. Only Firefox is supported, because yt-dlp cannot read the cookies of Chrome, Edge, Brave or Opera.\n"
 "\n"
 "Option 2 (manual):\n"
 "1. Install 'Get cookies.txt' extension in Chrome or Firefox\n"
@@ -981,31 +968,31 @@ msgid ""
 "\n"
 "Using cookies helps avoid blocks because YouTube sees you as a logged-in user."
 msgstr ""
-"Cara mendapatkan koin YouTube:\n"
+"Cara mendapatkan kuki YouTube:\n"
 "\n"
-"Opsi 1 (otomatis): Gunakan tombol 'Ekspor Koin YouTube (Anti-Blokir)' di bawah ini. Tutup peramban Anda terlebih dahulu, lalu tekan dan pilih peramban Anda dari daftar.\n"
+"Opsi 1 (otomatis, khusus Firefox): Gunakan tombol 'Ekspor Kuki YouTube dari Firefox (Anti-Blokir)' di bawah ini. Masuk ke YouTube di Mozilla Firefox terlebih dahulu, lalu tekan tombol tersebut. Hanya Firefox yang didukung, karena yt-dlp tidak dapat membaca kuki dari Chrome, Edge, Brave, atau Opera.\n"
 "\n"
 "Opsi 2 (manual):\n"
-"1. Pasang ekstensi 'Get cookies.txt' di Chrome atau Firefox\n"
+"1. Instal ekstensi 'Get cookies.txt' di Chrome atau Firefox\n"
 "2. Masuk ke YouTube di peramban Anda\n"
-"3. Klik ikon ekstensi dan ekspor koin\n"
+"3. Klik ikon ekstensi dan ekspor kuki\n"
 "4. Simpan sebagai cookies.txt dan pilih di sini\n"
 "\n"
-"Menggunakan koin membantu menghindari pemblokiran karena YouTube melihat Anda sebagai pengguna yang masuk."
+"Menggunakan kuki membantu menghindari blokir karena YouTube menganggap Anda sebagai pengguna yang sudah masuk."
 
-#: Youtube_settings.py:476
+#: Youtube_settings.py:494
 msgid "How to get cookies"
 msgstr "Cara mendapatkan cookie"
 
-#: Youtube_settings.py:343
+#: Youtube_settings.py:375
 msgid "How to get cookies?"
 msgstr "Cara mendapatkan cookie?"
 
-#: addonCore.py:576
+#: addonCore.py:620
 msgid "Immediate download mode disabled"
 msgstr "Mode unduh langsung dinonaktifkan"
 
-#: addonCore.py:574
+#: addonCore.py:618
 msgid "Immediate download mode enabled"
 msgstr "Mode unduh langsung diaktifkan"
 
@@ -1017,11 +1004,11 @@ msgstr "URL atau waktu mulai tidak valid"
 msgid "Invalid YouTube video URL"
 msgstr "URL video YouTube tidak valid"
 
-#: addonCore.py:580
+#: addonCore.py:624
 msgid "Invalid channel URL"
 msgstr "URL saluran tidak valid"
 
-#: addonCore.py:490
+#: addonCore.py:517
 msgid "Invalid download folder"
 msgstr "Folder unduhan tidak valid"
 
@@ -1034,29 +1021,29 @@ msgstr "Item dihapus"
 msgid "Item removed"
 msgstr "Item dihapus"
 
-#: channel_core.py:1660
-#: search.py:558
+#: channel_core.py:1665
+#: search.py:537
 msgid "Item removed."
 msgstr "Item disingkirkan."
 
-#: Youtube_settings.py:435
+#: Youtube_settings.py:452
 msgid "JavaScript Runtime (Deno)"
 msgstr "Runtime JavaScript (Deno)"
 
-#: channel_core.py:67
+#: channel_core.py:70
 msgid "Live"
 msgstr "Langsung"
 
-#: channel_core.py:899
+#: channel_core.py:902
 msgid "Loaded {count} videos from cache."
 msgstr "Memuat {count} video dari singgahan."
 
-#: channel_core.py:520
-#: channel_core.py:1121
+#: channel_core.py:523
+#: channel_core.py:1124
 msgid "Loaded {count} videos from {name}."
 msgstr "Memuat {count} video dari {name}."
 
-#: playlist.py:226
+#: playlist.py:233
 msgid "Loaded {count} videos."
 msgstr "Memuat {count} video."
 
@@ -1064,40 +1051,34 @@ msgstr "Memuat {count} video."
 msgid "Loading playlist videos..."
 msgstr "Memuat video daftar putar..."
 
-#: Youtube_settings.py:140
+#: Youtube_settings.py:172
 msgid "MP3 &quality (kbps):"
 msgstr "MP3 &kualitas (kbps):"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Microsoft Edge"
-msgstr "Microsoft Edge"
-
-#: channel_core.py:721
+#: channel_core.py:724
 msgid "Move Down"
 msgstr "Pindah ke Bawah"
 
-#: channel_core.py:717
+#: channel_core.py:720
 msgid "Move Up"
 msgstr "Pindah ke Atas"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Mozilla Firefox"
-msgstr "Mozilla Firefox"
-
-#: channel_core.py:167
+#: channel_core.py:170
 #: playlist.py:79
-#: search.py:125
+#: search.py:142
 msgid "NextPage"
 msgstr "HalamanBerikutnya"
 
-#: addonCore.py:397
-#: addonCore.py:690
+#: addonCore.py:408
+#: addonCore.py:742
 msgid "No YouTube URL found"
 msgstr "URL YouTube tidak ditemukan"
 
-#: channel_core.py:247
+#: Youtube_settings.py:587
+msgid "No YouTube login was found in Firefox. Log in to YouTube in Firefox, then export again, or use the Get cookies.txt extension and choose the file with the Browse button."
+msgstr "Tidak ditemukan sesi masuk YouTube di Firefox. Masuk ke YouTube di Firefox, lalu ekspor kembali, atau gunakan ekstensi Get cookies.txt dan pilih berkasnya dengan tombol Telusuri."
+
+#: channel_core.py:250
 msgid "No channel selected."
 msgstr "Tidak ada saluran yang dipilih."
 
@@ -1106,7 +1087,7 @@ msgstr "Tidak ada saluran yang dipilih."
 msgid "No downloads could be started"
 msgstr "Tidak ada unduhan yang dapat dimulai"
 
-#: addonCore.py:707
+#: addonCore.py:797
 msgid "No failed downloads"
 msgstr "Tidak ada unduhan yang gagal"
 
@@ -1122,11 +1103,11 @@ msgstr "Tidak ada unduhan gagal untuk diproses"
 msgid "No history to clear"
 msgstr "Tidak ada riwayat untuk dibersihkan"
 
-#: channel_core.py:1086
+#: channel_core.py:1089
 msgid "No items found for this URL."
 msgstr "Tidak ada item yang ditemukan untuk URL ini."
 
-#: channel_core.py:1281
+#: channel_core.py:1286
 msgid "No items found."
 msgstr "Tidak ada item yang ditemukan."
 
@@ -1150,45 +1131,45 @@ msgstr "Tidak ada unduhan tertunda"
 msgid "No pending downloads to clear"
 msgstr "Tidak ada unduhan tertunda untuk dibersihkan"
 
-#: search.py:468
+#: search.py:448
 msgid "No results found for '{query}'."
 msgstr "Tidak ada hasil yang ditemukan untuk '{query}'."
 
-#: search.py:469
+#: search.py:449
 msgid "No results found."
 msgstr "Tidak ada hasil yang ditemukan."
 
-#: channel_core.py:87
+#: channel_core.py:90
 msgid "No saved data for this channel."
 msgstr "Tidak ada data tersimpan untuk saluran ini."
 
-#: channel_core.py:229
+#: channel_core.py:232
 msgid "No saved data for this content type yet."
 msgstr "Belum ada data tersimpan untuk jenis konten ini."
 
-#: adSkip.py:491
+#: adSkip.py:519
 msgid "No skip button found."
 msgstr "Tombol lewati tidak ditemukan."
 
-#: Download_core.py:2582
+#: Download_core.py:2779
 msgid "No valid multimedia link found."
 msgstr "Tidak ditemukan tautan multimedia yang valid."
 
-#: addonCore.py:739
+#: addonCore.py:829
 msgid "No video history yet"
 msgstr "Belum ada riwayat video"
 
-#: channel_core.py:273
-#: playlist.py:471
-#: search.py:562
+#: channel_core.py:276
+#: playlist.py:478
+#: search.py:541
 msgid "No videos to download."
 msgstr "Tidak ada video untuk diunduh."
 
-#: addonCore.py:693
+#: addonCore.py:745
 msgid "Not a YouTube URL"
 msgstr "Bukan URL YouTube"
 
-#: Download_core.py:2615
+#: Download_core.py:2812
 msgid "Not a YouTube video or valid multimedia link"
 msgstr "Bukan video YouTube atau tautan multimedia yang valid"
 
@@ -1196,35 +1177,30 @@ msgstr "Bukan video YouTube atau tautan multimedia yang valid"
 msgid "Open URL"
 msgstr "Buka URL"
 
-#: addonCore.py:465
+#: addonCore.py:492
 msgid "Open context menu (single tap), open download folder (double tap), open search dialog (triple tap)"
 msgstr "Buka menu konteks (ketuk sekali), buka folder unduhan (ketuk dua kali), buka dialog pencarian (ketuk tiga kali)"
 
-#: addonCore.py:530
+#: addonCore.py:574
 msgid "Open download list (single tap), download fail manager (double tap), video history report (triple tap)"
 msgstr "Buka daftar unduhan (ketuk sekali), pengelola kegagalan unduhan (ketuk dua kali), laporan riwayat video (ketuk tiga kali)"
 
-#: channel_core.py:1576
+#: channel_core.py:1581
 msgid "Open in browser"
 msgstr "Buka di peramban"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Opera"
-msgstr "Opera"
-
-#: channel_core.py:267
-#: search.py:226
+#: channel_core.py:270
+#: search.py:243
 msgid "Page number out of range (1-{})."
 msgstr "Nomor halaman di luar rentang (1-{})."
 
-#: channel_core.py:372
+#: channel_core.py:375
 #: playlist.py:123
-#: search.py:185
+#: search.py:202
 msgid "Page {}/{}"
 msgstr "Halaman {}/{}"
 
-#: channel_core.py:713
+#: channel_core.py:716
 #: video_history.py:122
 msgid "Pin"
 msgstr "Sematkan"
@@ -1239,17 +1215,17 @@ msgstr "Status sematan diubah untuk {count} item"
 msgid "Pinned"
 msgstr "Disematkan"
 
-#: playlist.py:418
-#: search.py:507
+#: playlist.py:425
+#: search.py:486
 msgid "Play on YouTube"
 msgstr "Putar di YouTube"
 
-#: addonCore.py:378
+#: addonCore.py:387
 msgid "Playlist"
 msgstr "Daftar putar"
 
-#: channel_core.py:1619
-#: playlist.py:481
+#: channel_core.py:1624
+#: playlist.py:488
 msgid "Playlist download started."
 msgstr "Unduhan daftar putar dimulai."
 
@@ -1257,15 +1233,15 @@ msgstr "Unduhan daftar putar dimulai."
 msgid "Playlist download started: {title}"
 msgstr "Unduhan daftar putar dimulai: {title}"
 
-#: addonCore.py:905
+#: addonCore.py:995
 msgid "Playlist mode disabled"
 msgstr "Mode daftar putar dinonaktifkan"
 
-#: addonCore.py:905
+#: addonCore.py:995
 msgid "Playlist mode enabled"
 msgstr "Mode daftar putar diaktifkan"
 
-#: channel_core.py:69
+#: channel_core.py:72
 msgid "Playlists"
 msgstr "Daftar putar"
 
@@ -1279,16 +1255,16 @@ msgstr "Harap masukkan URL saluran."
 msgid "Please enter a channel name."
 msgstr "Silakan masukkan nama saluran."
 
-#: search.py:231
+#: search.py:248
 msgid "Please enter a search term."
 msgstr "Silakan masukkan kata kunci pencarian."
 
-#: channel_core.py:261
-#: search.py:220
+#: channel_core.py:264
+#: search.py:237
 msgid "Please enter a valid number."
 msgstr "Silakan masukkan angka yang valid."
 
-#: channel_core.py:68
+#: channel_core.py:71
 msgid "Podcasts"
 msgstr "Podcast"
 
@@ -1296,9 +1272,9 @@ msgstr "Podcast"
 msgid "Preview start"
 msgstr "Mulai pratinjau"
 
-#: channel_core.py:163
+#: channel_core.py:166
 #: playlist.py:75
-#: search.py:121
+#: search.py:138
 msgid "PreviousPage"
 msgstr "Halaman Sebelumnya"
 
@@ -1306,15 +1282,15 @@ msgstr "Halaman Sebelumnya"
 msgid "Processing snapshot..."
 msgstr "Memproses cuplikan..."
 
-#: Youtube_settings.py:389
+#: Youtube_settings.py:406
 msgid "Proxy &URL:"
 msgstr "&URL Proxy:"
 
-#: Youtube_settings.py:135
+#: Youtube_settings.py:167
 msgid "Read YouTube subtitles automatically (Chrome, Edge, Firefox)"
 msgstr "Baca subtitle YouTube secara otomatis (Chrome, Edge, Firefox)"
 
-#: channel_core.py:144
+#: channel_core.py:147
 msgid "Ready"
 msgstr "Siap"
 
@@ -1326,106 +1302,98 @@ msgstr "Hapus"
 msgid "Remove all items from the video history?"
 msgstr "Hapus semua item dari riwayat video?"
 
-#: channel_core.py:1595
-#: search.py:520
+#: channel_core.py:1600
+#: search.py:499
 msgid "Remove from list"
 msgstr "Hapus dari daftar"
 
-#: Youtube_settings.py:409
+#: Youtube_settings.py:426
 msgid "Reset to &safe settings (recommended if blocked)"
 msgstr "Reset ke pengaturan &aman (disarankan jika diblokir)"
 
-#: Youtube_settings.py:694
+#: Youtube_settings.py:630
 msgid "Reset to safe settings. Remember to use cookies for best results."
 msgstr "Reset ke pengaturan aman. Ingat untuk menggunakan kuki untuk hasil terbaik."
 
-#: Download_core.py:1206
+#: Download_core.py:1369
 msgid "Resume downloads"
 msgstr "Lanjutkan unduhan"
 
-#: Youtube_settings.py:109
+#: Youtube_settings.py:141
 msgid "Resume interrupted downloads on restart"
 msgstr "Lanjutkan unduhan yang terganggu saat dimulai ulang"
 
-#: addonCore.py:885
+#: addonCore.py:975
 msgid "Save description (single tap), save subtitles (double tap), read YouTube subtitles automatically (triple tap): toggle each option"
 msgstr "Simpan deskripsi (ketuk sekali), simpan subtitle (ketuk dua kali), baca subtitle YouTube secara otomatis (ketuk tiga kali): alihkan setiap opsi"
 
-#: addonCore.py:891
+#: addonCore.py:981
 msgid "Save description disabled"
 msgstr "Simpan deskripsi dinonaktifkan"
 
-#: addonCore.py:891
+#: addonCore.py:981
 msgid "Save description enabled"
 msgstr "Simpan deskripsi diaktifkan"
 
-#: Youtube_settings.py:124
+#: Youtube_settings.py:156
 msgid "Save subtitles as a text file"
 msgstr "Simpan subtitle sebagai file teks"
 
-#: addonCore.py:893
+#: addonCore.py:983
 msgid "Save subtitles disabled"
 msgstr "Simpan subtitle dinonaktifkan"
 
-#: addonCore.py:893
+#: addonCore.py:983
 msgid "Save subtitles enabled"
 msgstr "Simpan subtitle diaktifkan"
 
-#: Youtube_settings.py:119
+#: Youtube_settings.py:151
 msgid "Save video description as a text file"
 msgstr "Simpan deskripsi video sebagai file teks"
 
-#: search.py:88
+#: search.py:105
 msgid "Search"
 msgstr "Cari"
 
-#: search.py:54
+#: search.py:72
 msgid "Search YouTube"
 msgstr "Cari YouTube"
 
-#: search.py:85
+#: search.py:102
 msgid "Search YouTube:"
 msgstr "Cari YouTube:"
 
-#: addonCore.py:664
+#: addonCore.py:716
 msgid "Search Youtube"
 msgstr "Cari Youtube"
 
-#: search.py:238
+#: search.py:255
 msgid "Search already in progress."
 msgstr "Pencarian sudah sedang berjalan."
 
-#: search.py:473
+#: search.py:453
 msgid "Search completed."
 msgstr "Pencarian selesai."
 
-#: search.py:482
+#: search.py:461
 msgid "Search failed."
 msgstr "Pencarian gagal."
 
-#: search.py:481
+#: search.py:460
 msgid "Search failed: {error}"
 msgstr "Pencarian gagal: {error}"
 
-#: channel_core.py:137
+#: channel_core.py:140
 msgid "Search:"
 msgstr "Cari:"
 
-#: search.py:267
+#: search.py:279
 msgid "Searching..."
 msgstr "Mencari..."
 
-#: Youtube_settings.py:70
+#: Youtube_settings.py:102
 msgid "Select a directory"
 msgstr "Pilih direktori"
-
-#: Youtube_settings.py:497
-msgid ""
-"Select the browser you are currently logged into YouTube with.\n"
-"Close that browser first if possible -- yt-dlp usually cannot read its cookie database while the browser is still running."
-msgstr ""
-"Pilih peramban yang saat ini Anda gunakan untuk masuk ke YouTube.\n"
-"Tutup peramban tersebut terlebih dahulu jika memungkinkan -- yt-dlp biasanya tidak dapat membaca basis data kuki saat peramban masih berjalan."
 
 #: download_list.py:216
 msgid "Selected item(s) already downloading"
@@ -1444,44 +1412,44 @@ msgstr "Item yang dipilih dipindahkan ke antrean unduhan terdepan"
 msgid "Selected items removed"
 msgstr "Item yang dipilih dihapus"
 
-#: addonCore.py:698
-#: channel_core.py:1608
-#: playlist.py:453
-#: search.py:531
+#: addonCore.py:750
+#: channel_core.py:1613
+#: playlist.py:460
+#: search.py:510
 msgid "Short URL copied to clipboard"
 msgstr "URL pendek disalin ke papan klip"
 
-#: channel_core.py:66
+#: channel_core.py:69
 msgid "Shorts"
 msgstr "Video Pendek"
 
-#: channel_core.py:155
+#: channel_core.py:158
 #: playlist.py:67
-#: search.py:112
+#: search.py:129
 msgid "Show items:"
 msgstr "Tampilkan item:"
 
-#: Youtube_settings.py:266
+#: Youtube_settings.py:298
 msgid "Skip &unavailable fragments"
 msgstr "Lewati fragmen yang &tidak tersedia"
 
-#: Youtube_settings.py:169
+#: Youtube_settings.py:201
 msgid "Skip YouTube a&ds automatically (Z skips the ad that is playing)"
 msgstr "Lewati ikla&n YouTube secara otomatis (Z untuk melewati iklan yang sedang diputar)"
 
-#: Youtube_settings.py:182
+#: Youtube_settings.py:214
 msgid "Skip button te&xt for other YouTube languages, comma separated (for example {example}):"
 msgstr "Teks tombol le&wati untuk bahasa YouTube lainnya, dipisahkan dengan koma (misalnya {example}):"
 
-#: Youtube_settings.py:104
+#: Youtube_settings.py:136
 msgid "Skip existing files"
 msgstr "Lewati berkas yang sudah ada"
 
-#: addonCore.py:563
+#: addonCore.py:607
 msgid "Skip the YouTube ad that is playing (Z by default on YouTube pages)"
 msgstr "Lewati iklan YouTube yang sedang diputar (secara default Z di halaman YouTube)"
 
-#: addonCore.py:661
+#: addonCore.py:713
 msgid "Snapshot"
 msgstr "Tangkapan layar"
 
@@ -1489,21 +1457,21 @@ msgstr "Tangkapan layar"
 msgid "Snapshot file already exists"
 msgstr "Berkas tangkapan layar sudah ada"
 
-#: Youtube_settings.py:273
+#: Youtube_settings.py:305
 msgid "Sound && Status Announcements"
 msgstr "Suara && Pengumuman Status"
 
-#: Youtube_settings.py:197
+#: Youtube_settings.py:229
 msgid "Speed && Connections"
 msgstr "Kecepatan && Koneksi"
 
 #: Trim.py:173
 #: channel_dialogs.py:167
-#: search.py:689
+#: search.py:668
 msgid "Start download"
 msgstr "Mulai unduhan"
 
-#: Youtube_settings.py:89
+#: Youtube_settings.py:121
 msgid "Start download immediately (NVDA+Y)"
 msgstr "Mulai unduhan segera (NVDA+Y)"
 
@@ -1520,7 +1488,11 @@ msgstr "Waktu mulai:"
 msgid "Started {count} download(s)"
 msgstr "Memulai {count} unduhan"
 
-#: addonCore.py:426
+#: addonCore.py:783
+msgid "Starting download from {time}: {format}"
+msgstr "Memulai unduhan dari {time}: {format}"
+
+#: addonCore.py:437
 msgid "Starting download: {format} - {title}"
 msgstr "Memulai unduhan: {format} - {title}"
 
@@ -1528,7 +1500,7 @@ msgstr "Memulai unduhan: {format} - {title}"
 msgid "Starting download: {title}"
 msgstr "Memulai unduhan: {title}"
 
-#: Download_core.py:1643
+#: Download_core.py:1828
 msgid "Starting next download from queue: {title}"
 msgstr "Memulai unduhan berikutnya dari antrean: {title}"
 
@@ -1541,7 +1513,7 @@ msgstr "Memulai {count} unduhan yang tertunda"
 msgid "Status"
 msgstr "Status"
 
-#: Youtube_settings.py:129
+#: Youtube_settings.py:161
 msgid "Subtitle languages, comma separated (for example th,en):"
 msgstr "Bahasa subtitle, dipisahkan dengan koma (misalnya th,en):"
 
@@ -1553,11 +1525,11 @@ msgstr "Item ini tidak memiliki alamat web"
 msgid "This item is already downloading"
 msgstr "Item ini sudah diunduh"
 
-#: Download_core.py:2145
+#: Download_core.py:2336
 msgid "This livestream hasn't started yet. It starts in {time}."
 msgstr "Siaran langsung ini belum dimulai. Dimulai dalam {time}."
 
-#: Download_core.py:2143
+#: Download_core.py:2334
 msgid "This video hasn't premiered yet. It starts in {time}."
 msgstr "Video ini belum ditayangkan perdana. Dimulai dalam {time}."
 
@@ -1565,29 +1537,29 @@ msgstr "Video ini belum ditayangkan perdana. Dimulai dalam {time}."
 msgid "Title"
 msgstr "Judul"
 
-#: channel_core.py:1649
-#: playlist.py:443
+#: channel_core.py:1654
+#: playlist.py:450
 msgid "Title correction completed and locked."
 msgstr "Koreksi judul selesai dan dikunci."
 
-#: channel_core.py:580
+#: channel_core.py:583
 msgid "Title correction completed for {count} videos."
 msgstr "Koreksi judul selesai untuk {count} video."
 
-#: channel_core.py:1651
-#: playlist.py:445
+#: channel_core.py:1656
+#: playlist.py:452
 msgid "Title correction failed."
 msgstr "Koreksi judul gagal."
 
-#: addonCore.py:568
+#: addonCore.py:612
 msgid "Toggle download immediately"
 msgstr "Alihkan unduhan segera"
 
-#: addonCore.py:900
+#: addonCore.py:990
 msgid "Toggle playlist mode"
 msgstr "Alihkan mode daftar putar"
 
-#: addonCore.py:662
+#: addonCore.py:714
 msgid "Trim setting"
 msgstr "Pengaturan pemotongan"
 
@@ -1601,7 +1573,7 @@ msgstr "Memotong dan mengunduh {format}..."
 msgid "URL"
 msgstr "URL"
 
-#: channel_core.py:1611
+#: channel_core.py:1616
 msgid "URL copied to clipboard"
 msgstr "URL disalin ke papan klip"
 
@@ -1609,12 +1581,12 @@ msgstr "URL disalin ke papan klip"
 msgid "URL is required"
 msgstr "URL wajib diisi"
 
-#: Download_core.py:2520
+#: Download_core.py:2717
 msgid "URL not found"
 msgstr "URL tidak ditemukan"
 
-#: Download_core.py:1498
-#: addonCore.py:420
+#: Download_core.py:1683
+#: addonCore.py:431
 #: downloadFail.py:110
 #: downloadFail.py:111
 #: downloadFail.py:112
@@ -1623,7 +1595,7 @@ msgstr "URL tidak ditemukan"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: channel_core.py:713
+#: channel_core.py:716
 #: video_history.py:122
 msgid "Unpin"
 msgstr "Lepas Sematan"
@@ -1632,70 +1604,70 @@ msgstr "Lepas Sematan"
 msgid "Unpinned"
 msgstr "Sematan dilepas"
 
-#: Youtube_settings.py:440
+#: Youtube_settings.py:457
 msgid "Update Deno now"
 msgstr "Perbarui Deno sekarang"
 
-#: Youtube_settings.py:776
-#: Youtube_settings.py:791
-#: addonCore.py:298
+#: Youtube_settings.py:712
+#: Youtube_settings.py:727
+#: addonCore.py:307
 msgid "Update failed: {str}"
 msgstr "Pembaruan gagal: {str}"
 
-#: Youtube_settings.py:429
-#: Youtube_settings.py:444
+#: Youtube_settings.py:446
+#: Youtube_settings.py:461
 msgid "Update status: Idle"
 msgstr "Status pembaruan: Siaga"
 
-#: Youtube_settings.py:775
-#: Youtube_settings.py:790
+#: Youtube_settings.py:711
+#: Youtube_settings.py:726
 msgid "Update status: Update failed: {str}"
 msgstr "Status pembaruan: Pembaruan gagal: {str}"
 
-#: Youtube_settings.py:771
-#: Youtube_settings.py:786
+#: Youtube_settings.py:707
+#: Youtube_settings.py:722
 msgid "Update status: Update successful"
 msgstr "Status pembaruan: Pembaruan berhasil"
 
-#: Youtube_settings.py:760
-#: Youtube_settings.py:783
+#: Youtube_settings.py:696
+#: Youtube_settings.py:719
 msgid "Update status: Updating..."
 msgstr "Status pembaruan: Memperbarui..."
 
-#: Youtube_settings.py:425
+#: Youtube_settings.py:442
 msgid "Update yt-dlp now"
 msgstr "Perbarui yt-dlp sekarang"
 
-#: Youtube_settings.py:784
+#: Youtube_settings.py:720
 msgid "Updating Deno..."
 msgstr "Memperbarui Deno..."
 
-#: Youtube_settings.py:761
-#: addonCore.py:293
+#: Youtube_settings.py:697
+#: addonCore.py:302
 msgid "Updating yt-dlp..."
 msgstr "Memperbarui yt-dlp..."
 
-#: Youtube_settings.py:330
+#: Youtube_settings.py:362
 msgid "Use &cookies (recommended to avoid block)"
 msgstr "Gunakan &cookie (disarankan untuk menghindari blokir)"
 
-#: Youtube_settings.py:373
+#: Youtube_settings.py:390
 msgid "Use &custom user agent"
 msgstr "Gunakan agen pengguna &kustom"
 
-#: Youtube_settings.py:384
+#: Youtube_settings.py:401
 msgid "Use &proxy"
 msgstr "Gunakan &proksi"
 
-#: Youtube_settings.py:202
+#: Youtube_settings.py:234
 msgid "Use download section"
 msgstr "Gunakan bagian unduhan"
 
-#: Youtube_settings.py:378
+#: Youtube_settings.py:395
 msgid "User &agent:"
 msgstr "&Agen pengguna:"
 
-#: addonCore.py:656
+#: addonCore.py:708
 msgid "Video History Report"
 msgstr "Laporan Riwayat Video"
 
@@ -1705,10 +1677,14 @@ msgstr "Laporan Riwayat Video - YouTube Absolut"
 
 #: downloadFail.py:70
 #: download_list.py:69
-#: search.py:30
+#: search.py:48
 #: video_history.py:39
 msgid "Video Title"
 msgstr "Judul video"
+
+#: addonCore.py:777
+msgid "Video URL at the current time copied to clipboard"
+msgstr "URL video pada waktu saat ini disalin ke papan klip"
 
 #: Trim.py:143
 msgid "Video duration: unknown; Overall period: 0 seconds"
@@ -1722,7 +1698,7 @@ msgstr "Durasi video: {duration}; Total waktu: {period} detik"
 msgid "Video history cleared"
 msgstr "Riwayat video dibersihkan"
 
-#: channel_core.py:65
+#: channel_core.py:68
 msgid "Videos"
 msgstr "Video"
 
@@ -1734,16 +1710,16 @@ msgstr "Video di {title}"
 msgid "Waiting"
 msgstr "Menunggu"
 
-#: addonCore.py:772
-#: addonCore.py:785
+#: addonCore.py:862
+#: addonCore.py:875
 msgid "You must be on a YouTube page to use this feature"
 msgstr "Anda harus berada di halaman YouTube untuk menggunakan fitur ini"
 
-#: Youtube_settings.py:164
+#: Youtube_settings.py:196
 msgid "YouTube ad skipping"
 msgstr "Penomatan iklan YouTube"
 
-#: channel_core.py:32
+#: channel_core.py:35
 msgid "Your favorite channel"
 msgstr "Saluran favorit Anda"
 
@@ -1755,7 +1731,7 @@ msgstr "tidak valid"
 msgid "invalid (negative)"
 msgstr "tidak valid (negatif)"
 
-#: search.py:48
+#: search.py:66
 msgid "loading..."
 msgstr "memuat..."
 
@@ -1763,49 +1739,36 @@ msgstr "memuat..."
 msgid "unknown"
 msgstr "tidak diketahui"
 
-#: Youtube_settings.py:631
-msgid "unknown error"
-msgstr "galat tidak diketahui"
-
-#: Youtube_settings.py:415
+#: Youtube_settings.py:432
 msgid "yt-dlp Update"
 msgstr "Pembaruan yt-dlp"
 
-#: Youtube_settings.py:772
-#: addonCore.py:295
+#: Youtube_settings.py:708
+#: addonCore.py:304
 msgid "yt-dlp updated successfully"
 msgstr "yt-dlp berhasil diperbarui"
 
-#: Download_core.py:2552
-#: Youtube_settings.py:513
+#: Download_core.py:2749
+#: Download_core.py:2818
+#: Youtube_settings.py:498
 msgid "yt-dlp.exe missing"
 msgstr "yt-dlp.exe tidak ada"
 
-#: channel_core.py:994
-#: search.py:242
+#: channel_core.py:997
+#: search.py:259
 msgid "yt-dlp.exe not found."
 msgstr "yt-dlp.exe tidak ditemukan."
 
-#: Youtube_settings.py:519
-msgid ""
-"{browser} appears to still be running. The cookie database is usually locked while the browser is open, so the export will likely fail with a database error.\n"
-"\n"
-"Close {browser} completely, then click OK to continue anyway or Cancel to stop and close it first."
-msgstr ""
-"{browser} tampaknya masih berjalan. Basis data kuki biasanya terkunci saat peramban terbuka, sehingga ekspor kemungkinan besar akan gagal karena galat basis data.\n"
-"\n"
-"Tutup {browser} sepenuhnya, lalu klik OK untuk tetap melanjutkan atau Batal untuk menghentikan dan menutupnya terlebih dahulu."
-
-#: channel_core.py:334
-#: search.py:609
+#: channel_core.py:337
+#: search.py:588
 msgid "{count} downloads queued."
 msgstr "{count} unduhan dalam antrean."
 
-#: channel_core.py:1279
+#: channel_core.py:1284
 msgid "{count} new items updated."
 msgstr "{count} item baru diperbarui."
 
-#: Download_core.py:1860
+#: Download_core.py:2049
 msgid "{mb} MB downloaded"
 msgstr "{mb} MB diunduh"
 
@@ -1821,16 +1784,16 @@ msgstr ""
 "{name} {new} tersedia (terpasang: {old}).\n"
 "Perbarui sekarang?"
 
-#: Download_core.py:1845
+#: Download_core.py:2034
 msgid "{percent}%"
 msgstr "{percent}%"
 
-#: addonCore.py:919
+#: addonCore.py:1009
 msgid "{quality} kbps"
 msgstr "{quality} kbps"
 
-#: channel_core.py:373
+#: channel_core.py:376
 #: playlist.py:124
-#: search.py:186
+#: search.py:203
 msgid "{}, showing {} of {} videos"
 msgstr "{}, menampilkan {} dari {} video"

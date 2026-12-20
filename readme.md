@@ -1,6 +1,8 @@
+![NVDA Logo](https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico)
+
 # Absolute YouTube
 
-Download, search and manage YouTube audio and video with a single keystroke, hear subtitles read aloud, and skip ads with one key.
+Search, download, and manage YouTube from your keyboard. Grab any video, audio track, clip, or thumbnail with a single key press, without waiting for a page to load.
 
 **author:** chai chaimee
 
@@ -8,311 +10,355 @@ Download, search and manage YouTube audio and video with a single keystroke, hea
 
 ## Introduction
 
-Absolute YouTube turns NVDA into a complete YouTube companion. While you browse YouTube, you can save any video or playlist as MP3, MP4 or WAV with one keystroke, search YouTube without leaving the keyboard, keep a personal library of favorite channels, cut a clip out of a video, capture a video's thumbnail as a picture, save a video's description and subtitles as text files, have the subtitles read aloud while the video plays, and skip an ad with the Z key.
+Absolute YouTube turns NVDA into a complete YouTube companion. Instead of opening a video page just to download it, you point at a video link and press one key. The add-on downloads the video as **MP3**, **MP4**, or **WAV**, tells you what is happening through speech and sounds, and keeps everything organized for you.
 
-Every download is tracked for you. Waiting downloads sit in a download list, failed downloads can be retried with one press, and everything you have ever sent to the add-on is kept in a video history. All of this is presented in simple, fully accessible dialogs, with spoken messages and sounds that tell you what is happening while a download runs.
+Beyond downloading, it lets you trim a clip, start a download from the exact moment you are watching, save a video's thumbnail, search YouTube without leaving NVDA, keep a list of favorite channels, queue many downloads, review your download history, retry failed downloads, save descriptions and subtitles as text files, hear YouTube's on-screen subtitles read aloud, and skip ads with a single key.
 
-The tools the add-on needs (yt-dlp, Deno, aria2c and ffmpeg) are prepared automatically, so there is nothing extra to install. An internet connection is needed the first time they are fetched.
+It also includes tools that help you keep downloading when YouTube asks you to prove you are not a robot, such as a one-button cookie export. A complete step-by-step guide for that is included in the Features section below.
 
 ## Hot Keys
 
-> **NVDA+Y**  
-> Single Tap : Download as MP3  
-> Double Tap : Download as MP4  
-> Triple Tap : Download as WAV  
+**NVDA+Y**
 
-> **Ctrl+Shift+Y**  
-> Single Tap : Open the Absolute YouTube context menu  
-> Double Tap : Open the download folder  
-> Triple Tap : Open the Search YouTube dialog  
+- Single Tap : Download MP3
+- Double Tap : Download MP4
+- Triple Tap : Download WAV
 
-> **NVDA+Ctrl+Y**  
-> Single Tap : Open the Download List Manager  
-> Double Tap : Open the Download Fail Manager  
-> Triple Tap : Open the Video History Report  
+**Shift+Windows+Y** (Current Time Actions)
 
-> **NVDA+Shift+Y**  
-> Single Tap : Turn Save description on or off  
-> Double Tap : Turn Save subtitles on or off  
-> Triple Tap : Turn Read YouTube subtitles automatically on or off  
+- Single Tap : Download MP3 from the current time
+- Double Tap : Download MP4 from the current time
+- Triple Tap : Download WAV from the current time
+- Quadruple Tap : Copy video URL at the current time
 
-> **Alt+Windows+Y**  
-> Single Tap : Cycle the MP3 quality (128, 192, 256 and 320 kbps)  
-> Double Tap : Turn Download Immediately on or off  
-> Triple Tap : Turn Playlist Mode on or off  
+**Ctrl+Shift+Y**
 
-> **Z** (on YouTube pages in a browser)  
-> Skip the ad that is playing  
+- Single Tap : Open Context Menu
+- Double Tap : Open Destination Folder
+- Triple Tap : Search Video
 
-> **Commands without a key:** "Toggle download immediately", "Toggle playlist mode" and "Cycle MP3 quality settings" are also available as separate commands. They have no key assigned by default. You can give them a key in NVDA's Input Gestures dialog, under the Absolute YouTube category. The Z key for skipping ads is listed there too, as "Skip the YouTube ad that is playing".
+**NVDA+Ctrl+Y**
+
+- Single Tap : Download List
+- Double Tap : Download Fail
+- Triple Tap : Video History Report
+
+**NVDA+Shift+Y**
+
+- Single Tap : Save Description (turn on or off)
+- Double Tap : Save Subtitles (turn on or off)
+- Triple Tap : Read YouTube Subtitles Automatically (turn on or off)
+
+**Alt+Windows+Y**
+
+- Single Tap : Cycle MP3 quality
+- Double Tap : Toggle immediate download mode
+- Triple Tap : Toggle playlist mode
+
+**Z** (on YouTube pages)
+
+- Skip the ad that is playing
 
 ## Features
 
-### Download a Video or Playlist
+### Instant Download With Focus and Fetch
 
-Press NVDA+Y on a YouTube video link, on a video page, or inside one of the add-on's own lists (search results, channel videos, playlist videos or video history). The add-on finds the video you are on and downloads it in the format that matches your tap count. MP3 uses the quality chosen in settings, MP4 gives a ready-to-play video file, and WAV gives uncompressed audio.
+Press **NVDA+Y** and the add-on downloads the video you are pointing at. If your cursor is on a video link, such as a result in a search list, a channel page, or the recommended videos, that link is downloaded directly. You do not need to open the page first. If no link is under your cursor, the add-on uses the YouTube video page you are currently on.
 
-**How to download a video:**
+Single Tap saves MP3, Double Tap saves MP4, and Triple Tap saves WAV. The MP3 bitrate comes from your MP3 quality setting, which is 320 kbps by default.
 
-1. Open a YouTube page in your browser.
-2. Move to the video you want, or stay on the video's own page.
-3. Press NVDA+Y: one tap for MP3, two taps for MP4, three taps for WAV.
-4. If Download Immediately is on, you hear a start sound and the message "Starting download", followed by the format and title. If it is off, you hear "Added to download list" instead.
-5. While the file is being prepared, you hear progress beeps. When it finishes you hear a completion sound and, if enabled, "Download complete".
-6. Press Ctrl+Shift+Y twice to open the folder that holds your files.
+**Example: downloading a video from search results**
 
-**Immediate and queued downloads.** With Download Immediately on, a download starts at once when nothing else is downloading. If another download is already running, the new one joins the queue ("Added to download queue") and starts when its turn comes. With Download Immediately off, every request is only added to the Download List Manager, and you decide when to start it. Whenever a download finishes, the next waiting item starts automatically. If the same video and format is already waiting, you hear "Already in download list" or "Already in download queue".
+1. In your browser, open a YouTube page that lists videos, such as search results.
+2. Move to the link of the video you want. Do not open it.
+3. Press NVDA+Y once for MP3, twice for MP4, or three times for WAV.
+4. You hear the start announcement, for example "Starting download: MP3" followed by the video title, and a start sound.
+5. While the file is converting, you hear progress beeps. When it finishes you hear a completion sound and "Download complete".
 
-**Playlist Mode.** When Playlist Mode is on and you are on a playlist link or a playlist page, the whole playlist is downloaded instead of a single video. The files are placed in a folder named after the playlist inside your download folder. If "Add item numbers to file names in playlist mode" is on (it is by default), each file starts with its position in the playlist, for example 01 and 02, so the files keep the playlist order. With Playlist Mode off, only the single video is downloaded.
+The same NVDA+Y key also works on the selected video inside the Search, Favorite Channel, playlist, and Video History windows described below.
 
-**Skip existing files.** When this setting is on, a single video whose file already exists is not downloaded again, and you hear "File exists".
+Note: If you press NVDA+Y on the YouTube home page itself, or on the subscriptions or trending feed pages without a video selected, the add-on asks you to choose a specific video. If a file with the same name already exists and Skip existing files is turned on, you hear "File exists" and nothing is downloaded again.
 
-**Pages that cannot be downloaded.** The YouTube home page and the subscriptions and trending feeds are refused with a spoken explanation. Move to a specific video or playlist first. If no YouTube address can be found at all, you hear "No YouTube URL found".
+### Immediate Download and the Download Queue
 
-### Context Menu
+Immediate download mode decides what NVDA+Y does with a new request. Toggle it with a Double Tap on **Alt+Windows+Y**. You hear "Immediate download mode enabled" or "Immediate download mode disabled".
 
-Press Ctrl+Shift+Y once to open a small menu. Use the Up and Down arrows and press Enter to choose an item, or press Escape to close it. The menu contains:
+**When it is on (the default):** the download starts right away. If another download is already running, the new one waits in the queue ("Added to download queue") and starts automatically when the current one finishes.
 
-- Copy video Shorten URL (shown when a YouTube link is under focus)
-- Download list manager
-- Download fail manager (shown as "no failed" when the list is empty)
-- Video History Report
-- Favorite channel
-- Snapshot (only on a video page)
-- Trim setting (only on a video page)
-- Search Youtube
-- Absolute YouTube setting
+**When it is off:** nothing starts by itself. The video is added to the download list ("Added to download list") and waits until you start it from the Download List Manager.
 
-**Copy video Shorten URL** places a short youtu.be address for the video on the clipboard. If the link belongs to a playlist, the playlist part is kept.
+Waiting items are started one after another as running downloads finish. How many downloads may run at the same time is set with Max concurrent downloads in the settings, from 1 to 4.
 
-### Download List Manager
+### Playlist Mode
 
-This is where waiting and running downloads are listed. Each row shows the video title, the format, the status (Waiting or Downloading) and the time it was added. Press NVDA+Ctrl+Y once to open it.
+Playlist mode lets one key press download an entire playlist.
 
-Buttons: Delete Selected, Download Selected, Download All, Clear All and OK. You can select several rows at once. Download Selected moves the chosen items to the front of the queue and starts them. Download All starts the queue from the top. Pressing Delete removes the selected rows, and Escape closes the dialog. A right-click or Applications key menu offers the same actions for the selected rows.
+**How to download a whole playlist**
 
-If NVDA is restarted while downloads are unfinished and "Resume interrupted downloads on restart" is on, the add-on tells you how many interrupted downloads it found and asks whether to resume them all, so you can continue or discard them.
+1. Triple Tap **Alt+Windows+Y**. You hear "Playlist mode enabled".
+2. Open a YouTube playlist page, or move to a playlist link.
+3. Press NVDA+Y once for MP3, twice for MP4, or three times for WAV.
+4. Every video of the playlist is downloaded into its own folder, named after the playlist, inside your destination folder.
 
-### Download Fail Manager
+When "Add item numbers to file names in playlist mode" is turned on (the default), each file begins with its position in the playlist, such as 01, 02, and 03, so the files stay in order.
 
-When a download cannot be completed, it is saved in the Download Fail Manager instead of being lost. Press NVDA+Ctrl+Y twice to open it. If there are no failures you hear "No failed downloads".
+Playlist mode can also be switched on permanently with "Enable playlist mode by default" in the settings.
 
-Each row shows the title, the video length and the address. The buttons are Delete Selected, Download Selected, Download All, Clear All, OK and Cancel. Retrying an item adds it to the queue again using your current settings and removes it from the failed list.
+Note: With playlist mode off, a video that belongs to a playlist is downloaded as a single video. A link to a playlist page itself is not downloaded, and you hear an error sound.
 
-The add-on also explains many failures in plain words, for example: the video has not premiered yet or the live stream has not started (with the time remaining), YouTube blocked the request (try exporting cookies), the video is unavailable, or yt-dlp is out of date (with the current and latest versions). Temporary network problems are retried automatically before a download is declared failed.
+### MP3 Quality
 
-**How to retry failed downloads:**
+A Single Tap on **Alt+Windows+Y** moves through the MP3 qualities in this order: 128, 192, 256, 320, and then back to 128. Each press announces the new value, for example "192 kbps". You can also choose the quality in the settings: 320, 256, 192, or 128 kbps.
 
-1. Press NVDA+Ctrl+Y twice to open the Download Fail Manager.
-2. Select one or more items, or choose Download All to retry everything.
-3. Press Download Selected or Download All. You hear how many downloads were started.
-4. If failures continue, open settings and use Update yt-dlp now or export fresh cookies, then try again.
+### Download From the Current Time
 
-### Video History Report
+Use **Shift+Windows+Y** to download only the part of a video that comes after the point you have reached, or to share a link that starts at that point. It works on a YouTube video page in your browser, and not on Shorts.
 
-Every video you send to the add-on is recorded in the Video History Report, up to 500 entries. Press NVDA+Ctrl+Y three times to open it. Each row shows the title, format, date, whether it is pinned, and the address.
+**How to download from the current time**
 
-Buttons: Download, Open URL, Pin or unpin, Remove, Clear all and Close. Pinned items stay at the top of the list and are the last to be removed when the history is full. Pressing Delete removes the selected item, and Clear all asks for confirmation first. While the history is in focus, NVDA+Y downloads the selected entry.
+1. Open a YouTube video page and play the video until you reach the moment where you want to start.
+2. Press Shift+Windows+Y once for MP3, twice for MP4, or three times for WAV.
+3. The add-on reads the current position from the video player and announces it, for example "Starting download from 00:01:30: MP3".
+4. The video is downloaded from that position to the end. The file name ends with the start time, for example "from 00-01-30".
 
-### Favorite Channel
+**Copy a link that starts at the current time:** press Shift+Windows+Y four times. A short youtu.be link with the time included is copied to the clipboard, and you hear "Video URL at the current time copied to clipboard".
 
-Favorite Channel is your personal library of YouTube channels. Choose "Favorite channel" from the context menu (Ctrl+Shift+Y). If you are on a channel or playlist page, that page is loaded for you. The list of videos is saved on your computer, so it opens instantly, and the add-on then quietly checks for new videos and announces how many were added.
+If the player position cannot be found, you hear "Could not read the current video time".
 
-The dialog contains a channel list, Add new channel and Edit channel buttons, a Content type list (Videos, Shorts, Live, Podcasts, Playlists), a Search box that filters the list as you type, the list of items, paging controls, and the buttons Download All, Source and Close. Titles are corrected in the background so that the list shows the real video names. The other saved channels are also refreshed in the background while the dialog is open.
+### The Context Menu
 
-**How to add a favorite channel:**
+A Single Tap on **Ctrl+Shift+Y** opens a menu with everything the add-on can do for the page or link you are on. Use the arrow keys and Enter to choose. The entries are:
 
-1. Open a channel page on YouTube in your browser.
-2. Press Ctrl+Shift+Y and choose "Favorite channel".
-3. Press Add new channel. The name and address of the channel are filled in for you; change them if you wish and press OK.
-4. Wait while the items are fetched. You hear "Channel added successfully" when the channel is saved.
-5. Next time, open Favorite channel from anywhere and pick the channel from the Channel list.
+1. **Copy video Shorten URL** : copies a short youtu.be link of the video or link you are on (shown only when a YouTube address is found).
+2. **Copy video URL at current time** : shown only on a YouTube video page, and not on Shorts.
+3. **Download list manager**
+4. **Download fail manager** : labeled "(no failed)" when there are no failed downloads.
+5. **Video History Report**
+6. **Favorite channel**
+7. **Snapshot** : shown only on a YouTube video page.
+8. **Trim setting** : shown only on a YouTube video page.
+9. **Search Youtube**
+10. **Absolute YouTube setting** : opens the add-on's settings.
 
-**Working with the list.** Press Enter on a video to open it in your browser. Press Enter on a playlist to see the videos inside it. A right-click or Applications key menu on a video offers Copy URL, Open in browser, Correct title now, Download MP3, Download MP4, Download WAV and Remove from list. On a playlist it offers Download entire playlist instead of the three formats. Download All asks which format you want and queues every video in the list (playlist entries are skipped). The Source button opens the folder where your channel data is stored.
+### Destination Folder
 
-**Managing channels.** Open the menu on the Channel list to Pin or Unpin a channel, Move Up or Move Down a pinned channel, Edit the channel name and address, or Delete the saved channel. Pinned channels are shown first, in the order you choose.
-
-**Paging.** Choose how many items to show per page (10, 20, 40, 50, 100, 150, 200, 250 or 300), move with PreviousPage and NextPage, or type a page number and press Go.
-
-### Playlist Videos
-
-When you press Enter on a playlist inside Favorite Channel, a dialog lists all the videos in that playlist with their lengths. You can show 10, 20, 40, 50 or 100 items per page. Press Enter on a video to open it in the browser. The menu on a video offers Copy video Shorten URL, Play on YouTube, Correct title now, Download MP3, Download MP4 and Download WAV. The button "Download All Videos in Playlist" asks for confirmation and then downloads the whole playlist as MP3.
+A Double Tap on **Ctrl+Shift+Y** opens the folder where your downloads are saved. By default this is a folder named AbsoluteYoutube inside your Roaming AppData folder. You can change it at any time with the Browse button in the settings. If the folder does not exist, you hear "Invalid download folder".
 
 ### Search YouTube
 
-Search YouTube lets you find videos without opening a web page. Press Ctrl+Shift+Y three times, or choose "Search Youtube" from the context menu.
+Triple Tap **Ctrl+Shift+Y**, or choose Search Youtube from the context menu, to search YouTube without opening a browser.
 
-**How to search and download:**
+**How to search and download**
 
-1. Type what you are looking for in the Search YouTube box and press Enter.
-2. Results appear as they are found, and the length of each video fills in a moment later.
-3. Use the Up and Down arrows to move through the results. Choose how many items to show per page (10 to 300, or All), and use PreviousPage, NextPage or Go to move between pages.
-4. Press NVDA+Y on a result to download it, or open the menu on it and choose Download MP3, Download MP4 or Download WAV.
-5. To save everything found, press Download All and choose MP3, MP4 or WAV.
+1. In the "Search YouTube" field, type what you are looking for and press Enter, or activate the Search button.
+2. Results appear in a list as they are found, showing the video title and its duration. The status line tells you how many videos were found. Up to 1000 results can be collected.
+3. Choose how many items to show per page (10, 20, 40, 50, 100, 150, 200, 250, 300, or All). Use the PreviousPage and NextPage buttons, or type a page number and activate Go.
+4. Select a video and press NVDA+Y to download it, or open its menu to choose what to do (see below).
 
-The menu on a result also offers Copy video Shorten URL, Play on YouTube and Remove from list. Press Enter on a result to play it in the browser. The Download folder button opens your download folder, and Escape closes the dialog and stops the search.
+Press Enter on a result to play it on YouTube. The menu of a result offers: Copy video Shorten URL, Play on YouTube, Download MP3, Download MP4, Download WAV, and Remove from list.
+
+The **Download All** button asks for a format and puts every video in the list into the download queue. The **Download folder** button opens your destination folder. Press Escape to stop the search and close the window.
+
+### Download List Manager
+
+Press **NVDA+Ctrl+Y** once to see everything that is waiting to download. The list shows the video title, format, status (Waiting or Downloading...), and the time it was added.
+
+The buttons are: **Delete Selected**, **Download Selected**, **Download All**, **Clear All**, and **OK**. Pressing the Delete key removes the selected item. Each item also has a menu with Delete, Download, Delete selected, Download selected, Download all, and Clear all.
+
+**How to start a waiting item first**
+
+1. Open the list with NVDA+Ctrl+Y.
+2. Select one or more items.
+3. Activate Download Selected. The items move to the front of the queue, and the first one starts if nothing else is downloading.
+
+Download All simply lets the whole waiting list start, one item after another. Clear All empties the whole waiting list at once, without asking for confirmation, so use it with care.
+
+### Download Fail Manager
+
+When a download fails, the add-on remembers it. A Double Tap on **NVDA+Ctrl+Y** opens the Download Fail Manager, which lists each failed video with its title, duration, and address. If nothing has failed, you hear "No failed downloads".
+
+Choose **Download Selected** or **Download All** to try again, **Delete Selected** to forget an item, or **Clear All** to empty the list. A retry uses exactly the same settings as a normal download, including your cookies, proxy, and speed options, so a video that failed only because it needed those options has a real chance to succeed the second time. A video that downloads successfully is removed from the failed list automatically.
+
+### Helpful Messages When a Download Fails
+
+Instead of a bare "Download failed", the add-on tells you what to do next:
+
+- **YouTube asks to confirm you are not a bot** : set up cookies as described in the cookie guide below. If cookies were already in use, they may have expired and should be exported again.
+- **YouTube blocked this request** : try exporting cookies from your browser in the Anti-blocking settings.
+- **yt-dlp may be outdated** : the message shows your current version and the latest one. Use Update yt-dlp now in the settings.
+- **A JavaScript runtime is needed** : the add-on is fetching it automatically in the background. Wait a moment and try again.
+- **This video hasn't premiered yet**, or **This livestream hasn't started yet** : you hear when it starts.
+- **Download failed due to timeout** or **due to an error** : the item is placed in the Download Fail Manager so you can retry it.
+
+### Video History Report
+
+A Triple Tap on **NVDA+Ctrl+Y** opens a report of the videos you have downloaded or queued. If nothing has been recorded yet, you hear "No video history yet". Clips made with Trim and downloads started from the current time are not recorded.
+
+Each row shows the video title, format, date, whether it is pinned, and its address. Pinned items are always shown first and are kept even when the history is full. The history holds up to 500 items.
+
+The buttons are **Download** (download the item again in its recorded format), **Open URL** (open it in your browser), **Pin or unpin**, **Remove**, **Clear all** (asks for confirmation), and **Close**. You can select several items at once. Pressing the Delete key removes the selected items, and NVDA+Y downloads the selected video.
+
+### Favorite Channels
+
+Choose Favorite channel from the context menu to open "Your favorite channel", a personal library of channels whose video lists are saved on your computer. It opens quickly from the saved list and then checks YouTube in the background for new videos, so the list stays up to date. You hear how many new items were added.
+
+**How to save a channel**
+
+1. Open the YouTube channel page in your browser. This step is optional, but it fills in the name and address for you.
+2. Press Ctrl+Shift+Y once and choose Favorite channel.
+3. Activate **Add new channel**.
+4. Check the "Channel name" and "Channel URL" fields, or type them yourself, and activate OK. If a channel with that name already exists, you are asked whether to overwrite it.
+5. Wait while the videos are collected. You hear "Fetching channel items..." and then "Channel added successfully."
+
+**Using the window**
+
+- **Channel** : choose a saved channel. Pinned channels are listed first, followed by the others in alphabetical order. Open the menu on this field to Pin or Unpin, Move Up, Move Down (for pinned channels), Edit channel, or Delete (after confirmation).
+- **Edit channel** : change the saved name or address.
+- **Content type** : Videos, Shorts, Live, Podcasts, or Playlists.
+- **Search** : type to filter the list instantly.
+- **Show items**, **PreviousPage**, **NextPage**, and **Go** : move through long lists page by page.
+- **Download All** : asks for MP3, MP4, or WAV and queues every video in the list.
+- **Source** : opens the folder where your saved channel lists are kept.
+
+Press Enter on a video to open it in your browser. Press Enter on a playlist to open a window listing its videos, where "Download All Videos in Playlist" downloads them after you confirm. The menu of an item offers Copy URL, Open in browser, Correct title now, Download MP3, Download MP4, Download WAV, and Remove from list. For a playlist item it offers Download entire playlist instead of the three formats. NVDA+Y downloads the selected video.
+
+### Trim a Clip
+
+Trim saves only a section of a video, from a start time to an end time, in MP3, MP4, or WAV.
+
+**How to trim a clip**
+
+1. Open a YouTube video page in your browser.
+2. Press Ctrl+Shift+Y once and choose **Trim setting**. The "Absolute YouTube Trim" window opens with the video address filled in.
+3. In "Start time", type where the clip begins, in the form hours:minutes:seconds, for example 00:01:30. In "End time", type where it ends. If the end time is empty, the add-on fills in the full length of the video once it is known.
+4. The status line shows the video duration and the length of your selection in seconds. It warns you if the selection is invalid.
+5. Activate **Preview start** if you want to open the video in your browser at your start time to check it.
+6. Choose the file format: MP3, MP4, or WAV. The Audio Quality list (320, 256, 192, or 128 kbps) is available only for MP3.
+7. Activate **Start download**. The window closes and the clip is added to the download queue.
+
+Clips are named "Trimmed Clip 1", "Trimmed Clip 2", and so on in your destination folder, continuing from the highest number already there. The window remembers your last format, quality, and times. The start time must be less than the end time, or you hear "Start time must be less than end time".
 
 ### Snapshot
 
-While you are on a YouTube video page, choose "Snapshot" from the context menu (Ctrl+Shift+Y). The add-on downloads the full-size thumbnail of the video and saves it as a JPG picture in your download folder. Files are numbered one after another, for example Snapshot 1.jpg and Snapshot 2.jpg. You hear "Capturing full-size snapshot..." and, when it is saved, "Full-size snapshot complete". If you are not on a video page you hear "You must be on a YouTube page to use this feature".
+On a YouTube video page, choose **Snapshot** from the context menu to save the video's full-size thumbnail as a picture. Files are named "Snapshot 1.jpg", "Snapshot 2.jpg", and so on in your destination folder. You hear "Capturing full-size snapshot..." and, when it is ready, "Full-size snapshot complete".
 
-### Trim
+### Save Description and Subtitles as Text Files
 
-Trim cuts a section out of a video and saves only that part. It is available from the context menu while you are on a YouTube video page, as "Trim setting".
+The add-on can save two extra text files for every video you download.
 
-**How to cut a clip:**
+- **Description** : the video's description, saved as a .txt file in a subfolder named Descriptions.
+- **Subtitles** : the subtitles, including automatic ones, saved as clean plain text without timing codes in a subfolder named Subtitles.
 
-1. Open the YouTube video page, press Ctrl+Shift+Y and choose "Trim setting".
-2. The video address is already filled in. The dialog shows the video's length and the length of the period you have selected.
-3. Type the Start time and the End time in the form hours:minutes:seconds, for example 00:01:30. If the End time is empty, it is filled with the full length of the video.
-4. Press Preview start to open the video in your browser at the start time and check the position.
-5. Choose the file format: MP3, MP4 or WAV. The Audio Quality list (320, 256, 192 or 128 kbps) is available only for MP3.
-6. Press Start download. The clip is saved in your download folder as "Trimmed Clip 1", "Trimmed Clip 2" and so on.
-
-The start time must be earlier than the end time, otherwise you hear "Start time must be less than end time". The dialog remembers your last format, quality and times. Press Escape to close it without downloading.
-
-### Save Description and Subtitles as Text
-
-Absolute YouTube can save the description and the subtitles of every video you download as plain text files, so you can read them with any text editor. Both options are off by default.
-
-**How to turn them on:**
-
-1. Press NVDA+Shift+Y once to turn Save description on or off. You hear "Save description enabled" or "Save description disabled".
-2. Press NVDA+Shift+Y twice to turn Save subtitles on or off. You hear "Save subtitles enabled" or "Save subtitles disabled".
-3. Download a video as usual with NVDA+Y. The text files are created together with the audio or video file.
-
-You can also turn both options on or off in the settings, with the checkboxes "Save video description as a text file" and "Save subtitles as a text file". Pressing the key and changing the checkbox do the same thing.
-
-**Where the files go.** Descriptions are saved in a folder named Descriptions and subtitles in a folder named Subtitles, both inside your download folder. For a playlist, these folders are inside the playlist's own folder. Each text file has the same name as the video it belongs to.
-
-**Subtitle languages.** Type the languages you want in the setting "Subtitle languages, comma separated", for example th,en. The default is th,en. Both subtitles written by the video's author and automatic subtitles are requested. Use only letters, digits, commas, dots, hyphens, underscores and asterisks; if the entry is not valid, th,en is used. If a video has no subtitles in your languages, no subtitle file is created and the download itself is not affected.
-
-**Clean text.** Subtitles are saved as readable text only. The numbers, the time codes and the formatting marks are removed, and a line that is repeated straight after itself is written once.
-
-These options also apply to downloads started from the Download List Manager, from the Download Fail Manager and from Favorite Channel, Search YouTube and Video History.
+Turn them on or off with NVDA+Shift+Y: Single Tap for the description, Double Tap for the subtitles. You hear "Save description enabled" or "Save description disabled", and the same for subtitles. In the settings, type the subtitle languages separated by commas, for example th,en. The default is th,en.
 
 ### Read YouTube Subtitles Automatically
 
-While a YouTube video plays in your browser, NVDA can speak the subtitles for you as they appear, so you can follow a video in any language that has captions, including Thai. The option is off by default.
+When this option is on, NVDA speaks the subtitles that YouTube shows on the video as they appear, in Chrome, Edge, Firefox, and Brave. They are also sent to your braille display.
 
-**How to use it:**
+The add-on speaks only the new words, so a sentence is not repeated each time YouTube updates it. Long subtitle lines are read slightly faster so that you do not fall behind the video.
 
-1. Press NVDA+Shift+Y three times. You hear "Automatic subtitle reading enabled". Press the same keys again to turn it off.
-2. Open a YouTube video page in Chrome, Edge, Firefox or Brave.
-3. Turn on the captions in the YouTube player.
-4. Play the video. Each new subtitle is spoken, and it is also shown on your braille display.
+Toggle it with a Triple Tap on **NVDA+Shift+Y**. You hear "Automatic subtitle reading enabled" or "Automatic subtitle reading disabled". It can also be switched in the settings.
 
-You can also use the setting "Read YouTube subtitles automatically (Chrome, Edge, Firefox)".
+### Automatic Ad Skipping
 
-**How it reads.** The add-on reads the caption text that YouTube shows on the page and speaks only the words that are new, so a sentence is not repeated when YouTube rewrites it. Captions that grow word by word are spoken once the text has settled. Sound descriptions in brackets, such as [Music], and music symbols are left out. When a subtitle is long, it is spoken a little faster, up to 1.6 times the normal rate, so that the speech keeps up with the video. A very long subtitle is cut short and ends with "truncated".
+YouTube ads no longer have to interrupt you. When ad skipping is on (the default), the add-on watches each YouTube video page you open in your browser and presses the Skip button for you as soon as it appears. It keeps watching, so a second ad in a row is skipped as well.
 
-**Good to know.** It works on video pages and Shorts, and only in a browser. The captions must be switched on in the player, because the add-on reads what the page displays. It does not run while NVDA is on a secure screen.
+You can also take control yourself: press **Z** on a YouTube page to skip the ad that is playing right now. You hear "Ad skipped" on success, "No skip button found." if there was nothing to skip, or "Could not click the skip button." if the button could not be pressed.
 
-### Skip YouTube Ads
+Note: The Z key is taken over only while a browser shows a YouTube page. When you are typing in an edit field, or when ad skipping is turned off, Z is typed normally, so it never interferes with other programs or text boxes.
 
-When an ad plays before or during a video, press Z to skip it. The add-on finds the Skip button on the page and activates it for you. You hear "Ad skipped".
+**Settings for ad skipping**
 
-**How to skip an ad:**
+- **Skip YouTube ads automatically** : turns the whole feature on or off.
+- **Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped** : on by default. When you turn it off, the add-on holds back unrelated NVDA announcements for a short time while a video page loads and while an ad is being skipped, so the video and the ad play quietly.
+- **Skip button text for other YouTube languages** : the add-on recognizes the English word "skip". If your YouTube is in another language, type the word shown on the Skip button, separated by commas if there are several.
 
-1. Open a YouTube video page in your browser.
-2. When an ad starts and the Skip button appears, press Z.
-3. You hear "Ad skipped" and the video continues.
-4. If you hear "No skip button found.", the ad cannot be skipped yet. Wait a moment and press Z again.
+### Cookies: Getting Past the YouTube Bot Check
 
-**Automatic skipping.** You do not always need to press Z. When you open a video, Shorts or live page, the add-on watches the page for one minute and presses the Skip button as soon as it appears. After each skip it keeps looking for another 30 seconds, so two ads in a row are both handled. It never skips more than six times in one go.
+Sometimes YouTube refuses a download and asks you to confirm that you are not a bot. Cookies solve this because they let YouTube see you as the signed-in person you really are. The add-on keeps "Use cookies (recommended to avoid block)" turned on by default and can create the cookie file for you with one button.
 
-**Z stays Z everywhere else.** The key is taken over only while a browser (Chrome, Edge, Firefox, Brave, Opera, Vivaldi or Thorium) shows a YouTube page. In any other program, Z types a normal letter. On YouTube, Z also types normally when you are in a text box such as the search field, and a text field that happens to contain the word skip is never clicked. If the add-on cannot click the button, you hear "Could not click the skip button."
+Note: **Use Mozilla Firefox.** Firefox is the stable choice and reliably creates the cookies.txt file. Chrome, Edge, Brave, and Opera protect their cookies with encryption that the add-on cannot read, even when the browser is closed, so an export from them often fails.
 
-**Settings.** In the YouTube ad skipping group, the checkbox "Skip YouTube ads automatically (Z skips the ad that is playing)" turns the whole feature on or off. It is on by default. When it is off, both the automatic skipping and the Z key are disabled, and Z goes to the page as usual. The setting "Skip button text for other YouTube languages, comma separated" is for people whose YouTube is not in English. The button named Skip is always recognized. Type the words your YouTube uses on its Skip button, for example ข้าม for Thai. Separate several words with commas. The text must match the whole button name, capital letters do not matter, and up to 20 words are kept.
+**Part 1: Sign in to YouTube in Firefox**
+
+1. Open Mozilla Firefox.
+2. Go to youtube.com.
+3. Sign in to the Google account you use for YouTube, and make sure you stay signed in. Open any video to check that YouTube recognizes your account.
+
+**Part 2: Close every browser**
+
+4. Close Firefox completely, including all of its windows.
+5. Close every other browser that is open, such as Chrome, Edge, Brave, and Opera. A browser locks its cookie database while it is running, so the export usually fails if any browser is still open.
+
+**Part 3: Export the cookies from the settings**
+
+6. Open the Absolute YouTube settings. Press Ctrl+Shift+Y once and choose "Absolute YouTube setting", or open NVDA's settings with NVDA+Ctrl+G and select the "Absolute YouTube" category.
+7. Move to the group named "Anti-blocking settings".
+8. Make sure the "Use cookies (recommended to avoid block)" check box is checked.
+9. In "Browser for automatic cookies", choose "Mozilla Firefox". This also makes Firefox the pre-selected browser in the next step.
+10. Activate the button **Export YouTube Cookies (Anti-Block)**.
+11. A window named "Export YouTube Cookies" asks you to select the browser you are currently logged into YouTube with. Choose "Mozilla Firefox" and press OK.
+12. If the add-on finds that the chosen browser is still running, a "Browser still running" warning appears. Press Cancel, close that browser completely, and start again from step 10. Pressing OK would continue anyway, but the export will likely fail.
+13. Wait for the export. You hear "Exporting cookies from firefox..." and a start sound. Keep the settings window open. Each attempt can take up to a minute.
+14. If Firefox cannot be read, the add-on automatically tries the other browsers, one by one, in this order: Edge, Brave, Opera, and Chrome. You hear "Trying" followed by the browser name.
+15. On success you hear "Cookies exported successfully", followed by the location of the new cookies.txt file. The add-on has already turned on Use cookies and filled in the "Cookies file" field for you, and it saves this at once, even if you leave the settings window another way.
+16. Press OK to close the settings. From now on, every download uses your cookies.
+
+The cookies.txt file is stored in the ChaiChaimee\AbsoluteYoutube folder inside your NVDA user configuration folder.
+
+Note: If every browser fails, you hear that cookies could not be exported automatically. The message tells you to log in to YouTube in Firefox and export again, or to use the manual method below.
+
+**Manual method: use the Get cookies.txt extension**
+
+Activate the **How to get cookies?** button next to the Cookies file field at any time to read these instructions in a message window. The Cookies file field and this button are available while "Use cookies" is checked.
+
+1. Install the "Get cookies.txt" extension in Chrome or Firefox.
+2. Log in to YouTube in that browser.
+3. Click the extension icon and export the cookies.
+4. Save the file as cookies.txt.
+5. In the Absolute YouTube settings, check "Use cookies", activate the Browse button of the "Cookies file" field, and select your cookies.txt file.
+6. Press OK to save.
+
+**When the cookies stop working**
+
+Cookies do not last forever. If a download fails and the message says that your cookies may have expired, repeat the steps in Parts 1 to 3 to export fresh ones.
+
+If cookies are turned on but no cookies file has been chosen, the add-on tries to read cookies directly from the browser selected in "Browser for automatic cookies". If that fails, because the browser is open or protects its cookies, the download is retried without them, and the add-on does not try the browser again for a while. A cookies.txt file made from Firefox is the dependable way to avoid this.
+
+### More Anti-Blocking Options
+
+The "Anti-blocking settings" group also contains these options:
+
+- **Use custom user agent** and **User agent** : choose how the add-on identifies itself to YouTube.
+- **Use proxy** and **Proxy URL** : send downloads through a proxy server.
+- **Force IPv4** and **Force IPv6** : choose the type of internet connection used.
+- **Mark as watched** : on by default. Downloaded videos are marked as watched in your YouTube history.
+- **Reset to safe settings (recommended if blocked)** : sets a gentle profile in the settings window: one download at a time, download section off, one connection, a speed limit of 100 KB/s, a 10-second pause between requests, 3 retries, and 10 fragment retries. You hear "Reset to safe settings. Remember to use cookies for best results." Press OK to keep the new values.
 
 ### Settings
 
-Open NVDA's Settings and choose the Absolute YouTube category, or choose "Absolute YouTube setting" from the context menu. Changes are saved when you press OK.
+Open NVDA's settings (NVDA+Ctrl+G) and choose **Absolute YouTube**, or choose "Absolute YouTube setting" from the context menu. The panel is organized in groups:
 
-**Destination folder.** The folder where all downloads, snapshots and clips are saved. If you leave it empty, a folder named AbsoluteYoutube in your Roaming AppData folder is used.
+- **Destination folder** : where downloads are saved, with a Browse button.
+- **Download Behavior** : start download immediately, playlist mode by default, item numbers in playlist file names, skip existing files, resume interrupted downloads on restart, logging, save description, save subtitles, subtitle languages, read YouTube subtitles automatically, MP3 quality, and the maximum number of concurrent downloads (1 to 4).
+- **YouTube ad skipping** : the three options described in the ad skipping section.
+- **Speed and Connections** : "Use download section" with a Number of connections choice (1 to 16) for faster multi-connection downloads, a Throttle rate in KB/s (0 means unlimited), the Sleep between requests (0 to 60 seconds), Retry count, Fragment retries, and Skip unavailable fragments.
+- **Sound and Status Announcements** : Beep while converting, Beep volume, Beep every (seconds), Say download complete, and Announce download progress, which speaks percentages or megabytes downloaded.
+- **Anti-blocking settings** : cookies and the other options described above.
+- **yt-dlp Update** : "Auto-update yt-dlp on startup" and an "Update yt-dlp now" button with a status line.
+- **JavaScript Runtime (Deno)** : an "Update Deno now" button with a status line.
 
-**Download Behavior**
+### Automatic Tools and Updates
 
-- Start download immediately (NVDA+Y)
-- Enable playlist mode by default
-- Add item numbers to file names in playlist mode
-- Skip existing files
-- Resume interrupted downloads on restart
-- Enable logging
-- Save video description as a text file
-- Save subtitles as a text file
-- Subtitle languages, comma separated (for example th,en)
-- Read YouTube subtitles automatically (Chrome, Edge, Firefox)
-- MP3 quality (320, 256, 192 or 128 kbps)
-- Max concurrent downloads (1 to 4)
+Absolute YouTube relies on a few helper programs: yt-dlp, which fetches the videos, ffmpeg, which converts them, Deno, a JavaScript runtime that YouTube downloads now require, and aria2c, which speeds up downloads with several connections. The add-on prepares them for you in the background, so there is nothing to install by hand.
 
-**YouTube ad skipping**
+When automatic yt-dlp updates are off, the add-on checks for a newer version about once a day and tells you when one is available. When they are on, it updates yt-dlp for you at startup.
 
-- Skip YouTube ads automatically (Z skips the ad that is playing)
-- Skip button text for other YouTube languages, comma separated, available when the option above is on
+The add-on also checks for a new release of itself once a day. When one is available, a dialog asks whether to update. Choose "Update now" to download and install it, or "Later" to postpone it.
 
-**Speed & Connections**
+### Resume Interrupted Downloads
 
-- Use download section: splits a download into several parts to make it faster
-- Number of connections (1 to 16), available when the option above is on
-- Throttle rate in KB/s: 0 means unlimited, and each step changes the value by 5
-- Sleep between requests (0 to 60 seconds)
-- Retry count (1 to 20)
-- Fragment retries (1 to 50)
-- Skip unavailable fragments
-
-When several downloads run at the same time, or when your connection is slow, the add-on automatically lowers the number of connections so that the download stays reliable.
-
-**Sound & Status Announcements**
-
-- Beep while converting
-- Beep volume in percent (0 to 100, in steps of 5), shown only when the beep is on
-- Beep every (1 to 120 seconds), shown only when the beep is on
-- Say download complete
-- Announce download progress: speaks the percentage while downloading and "Converting" while the file is being converted
-
-**Anti-blocking settings**
-
-- Use cookies (recommended to avoid block, on by default)
-- Cookies file, with a "How to get cookies?" button that explains the manual method
-- Browser for automatic cookies (Google Chrome, Microsoft Edge, Mozilla Firefox, Brave or Opera), used when the cookies file is off
-- Export YouTube Cookies (Anti-Block)
-- Use custom user agent, with a text box for the user agent
-- Use proxy, with a text box for the proxy address
-- Force IPv4
-- Force IPv6
-- Mark as watched
-- Reset to safe settings (recommended if blocked)
-
-**yt-dlp Update.** Choose "Auto-update yt-dlp on startup" to keep the downloader current automatically, or press "Update yt-dlp now" at any time. If auto-update is off, the add-on tells you when a newer version is available.
-
-**JavaScript Runtime (Deno).** Press "Update Deno now" to refresh the component that YouTube downloads depend on.
-
-**How to export your YouTube cookies (if YouTube blocks downloads):**
-
-1. Log in to YouTube in your browser, then close the browser completely.
-2. Open the Absolute YouTube settings and press "Export YouTube Cookies (Anti-Block)".
-3. Choose the browser you are logged in with and press OK. If the browser is still running, you are warned and can close it first.
-4. Wait for the message "Cookies exported successfully". Cookies are switched on and the new cookies file is selected for you.
-5. If the export fails, press "Update yt-dlp now" and try again, try Firefox, or use the manual method described under "How to get cookies?".
-
-**How to use Reset to safe settings:**
-
-1. Open the Absolute YouTube settings.
-2. Press "Reset to safe settings (recommended if blocked)". This sets one download at a time, turns off download sections, uses one connection, limits the speed to 100 KB/s, waits 10 seconds between requests, uses 3 retries and 10 fragment retries.
-3. Make sure cookies are on, then press OK to save.
-
-### Automatic Update Check
-
-About half a minute after NVDA starts, and at most once a day, Absolute YouTube quietly checks whether a newer version has been released on its GitHub page. If there is one, a dialog tells you which version is available and which one you have, and asks "Update now?" with the buttons Update now and Later. Escape does the same as Later.
-
-Choose Update now to download the new version. You hear "Downloading" followed by the add-on name and version, and then NVDA's own add-on installer takes over, asking for your confirmation and offering to restart NVDA. The download is checked against its checksum when one is published. If the download fails, you hear "Could not download the update. Opening the releases page." and the page opens in your browser so you can get the file yourself.
-
-If the add-on was installed from the NVDA Add-on Store, this check is not used, because the Add-on Store looks after updates. If there is no internet connection, the check tries again a few times and then waits until the next day.
-
-### Sounds and Spoken Feedback
-
-You always know what the add-on is doing. A start sound plays when a download begins, regular beeps tell you the download is still working, a higher beep marks completion, and a low beep marks failure. You can switch the beeps off, change their volume and interval, and choose whether progress percentages are spoken, all in the settings.
+If NVDA was closed while downloads were running, the add-on notices at the next start. You hear "Checking interrupted downloads..." and a dialog appears saying how many interrupted downloads were found, with the question "Resume all?". Choose Yes to continue them where they stopped, or No to cancel them. This behavior can be turned off with "Resume interrupted downloads on restart" in the settings.
 
 ## Support Me
 
@@ -322,6 +368,4 @@ If this tool has made your life easier, consider fueling the next update with a 
 
 Your support means the world. Let's build something great together
 
----
-
-© 2026 Chai Chaimee NVDA Add-on Released under GNU GPL
+© 2027 Chai Chaimee NVDA Add-on Released under GNU GPL

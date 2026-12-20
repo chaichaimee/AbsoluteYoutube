@@ -28,9 +28,11 @@ import psutil
 import sys
 import urllib.request
 import zipfile
+import hashlib
 from queue import Queue, Empty
 
 from .netUtils import openUrl
+from .utils import formatClockTime
 
 addonHandler.initTranslation()
 
@@ -128,6 +130,13 @@ DenoEXE = os.path.join(DenoDir, 'deno.exe')
 DenoReleaseAPI = "https://api.github.com/repos/denoland/deno/releases/latest"
 YouTubeEXE = os.path.join(SharedBinDir, "yt-dlp.exe")
 YtDlpReleaseAPI = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest"
+# The folder build of yt-dlp (yt-dlp.exe plus an _internal folder beside it)
+# starts without unpacking itself into a temp folder on every launch, which
+# the single-file build does. Both live in the shared hub, so every add-on
+# that reads bin\yt-dlp.exe keeps the same path and shares one copy.
+YtDlpFolderZipURL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_win.zip"
+YtDlpSumsURL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS"
+YtDlpInternalDir = os.path.join(SharedBinDir, "_internal")
 # ffmpeg now follows the same "shared bin\ hub is the real home" model as
 # yt-dlp/Deno/aria2c, but seeded from the bundled 58MB copy instead of a
 # fresh download -- current upstream ffmpeg builds have grown to roughly
@@ -135,44 +144,121 @@ YtDlpReleaseAPI = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest"
 # the smaller, already-bundled build does the job just as well.
 BundledConverterEXE = os.path.join(ToolsPath, "ffmpeg.exe")
 SharedConverterEXE = os.path.join(SharedBinDir, "ffmpeg.exe")
+# ffprobe.exe travels with ffmpeg.exe: yt-dlp looks for it in the same folder
+# as the ffmpeg location it is given, so both must end up in bin\ together.
+BundledProbeEXE = os.path.join(ToolsPath, "ffprobe.exe")
+SharedProbeEXE = os.path.join(SharedBinDir, "ffprobe.exe")
 
-def _migrate_bundled_ffmpeg_to_shared_bin():
-	# Runs once, synchronously, at module import -- unlike the yt-dlp/
-	# Deno/aria2c fetches, this never touches the network (it only moves
-	# or deletes a file already sitting on local disk), so there is no
-	# watchdog/blocking concern (Section 5.1) that would require deferring
-	# it to a background thread.
-	#
-	# Uses api.log directly rather than this module's own log() helper:
-	# log() (and the getINI()/makePrintable() it depends on) is defined
-	# much further down in this file, and this function runs at import
-	# time before that definition is reached -- calling log() here would
-	# raise NameError on the very first run.
-	#
-	# Two cases:
-	# 1. First run / first update after this migration existed: bin\ has
-	#    no ffmpeg.exe yet, but lib\ (this add-on's own bundled copy)
-	#    does -- move it into the shared hub and use that from now on, so
-	#    every "ChaiChaimee"-namespaced add-on that also needs ffmpeg can
-	#    point at the same shared copy instead of bundling its own.
-	# 2. A later add-on update re-bundles ffmpeg.exe into lib\ again (as
-	#    part of the installed package) while bin\ already has one from
-	#    a previous run -- delete the freshly-reinstalled lib\ copy so
-	#    ffmpeg.exe doesn't end up existing in both places at once, with
-	#    bin\ remaining the single source of truth either way.
+def _fileSha256(filePath):
+	digest = hashlib.sha256()
+	with open(filePath, "rb") as fileHandle:
+		for chunk in iter(lambda: fileHandle.read(1024 * 1024), b""):
+			digest.update(chunk)
+	return digest.hexdigest()
+
+def _readToolVersion(exePath):
+	# First output line is "ffmpeg version 7.1.1-essentials_build-..." for a
+	# release or "ffmpeg version N-118000-g..." for a git build.
 	try:
-		if not os.path.exists(SharedBinDir):
-			os.makedirs(SharedBinDir, exist_ok=True)
-		if not os.path.exists(SharedConverterEXE) and os.path.exists(BundledConverterEXE):
-			shutil.move(BundledConverterEXE, SharedConverterEXE)
-			api.log.info(f"AbsoluteYoutube: Migrated bundled ffmpeg.exe to shared bin: {SharedConverterEXE}")
-		elif os.path.exists(SharedConverterEXE) and os.path.exists(BundledConverterEXE):
-			os.remove(BundledConverterEXE)
-			api.log.info(f"AbsoluteYoutube: Removed duplicate bundled ffmpeg.exe from {BundledConverterEXE} (already present in shared bin)")
-	except Exception as e:
-		api.log.error(f"AbsoluteYoutube: Error migrating ffmpeg.exe to shared bin: {e}")
+		versionOutput = subprocess.run(
+			[exePath, "-version"], capture_output=True, timeout=15, check=False,
+			creationflags=subprocess.CREATE_NO_WINDOW
+		).stdout
+		firstLine = versionOutput.decode("utf-8", "replace").splitlines()[0]
+	except Exception:
+		return None
+	match = re.search(r"version\s+(\S+)", firstLine)
+	if not match:
+		return None
+	versionToken = match.group(1)
+	release = re.match(r"(\d+(?:\.\d+)*)", versionToken)
+	if release:
+		return ("release", tuple(int(part) for part in release.group(1).split(".")))
+	build = re.match(r"N-(\d+)", versionToken)
+	if build:
+		return ("build", (int(build.group(1)),))
+	return None
 
-_migrate_bundled_ffmpeg_to_shared_bin()
+def _isBundledToolNewer(bundledPath, sharedPath):
+	bundledVersion = _readToolVersion(bundledPath)
+	sharedVersion = _readToolVersion(sharedPath)
+	if bundledVersion and sharedVersion and bundledVersion[0] == sharedVersion[0]:
+		return bundledVersion[1] > sharedVersion[1]
+	# A release against a git build, or an unreadable version, cannot be
+	# ranked by number: the more recent file time decides.
+	return os.path.getmtime(bundledPath) > os.path.getmtime(sharedPath)
+
+def _replaceSharedTool(bundledPath, sharedPath):
+	# Staged next to the target so the swap is one atomic replace and a
+	# failure (file in use) leaves the old bin\ copy untouched.
+	stagedPath = sharedPath + ".new"
+	try:
+		shutil.copy2(bundledPath, stagedPath)
+		os.replace(stagedPath, sharedPath)
+	finally:
+		if os.path.exists(stagedPath):
+			os.remove(stagedPath)
+	os.remove(bundledPath)
+
+def _reconcileBundledTool(bundledPath, sharedPath, moveOnly):
+	# Never touches the network. Uses api.log directly: this can run at
+	# import time, before the module's own log() helper exists.
+	#
+	# 1. bin\ has no copy yet but lib\ (the bundled copy) does -- move it
+	#    into the shared hub.
+	# 2. Both exist (fresh install or add-on update re-bundled the file):
+	#    identical hash -> delete the lib\ copy; different and the bundled
+	#    one is newer -> replace the bin\ copy with it; otherwise keep the
+	#    bin\ copy and delete the lib\ one. A failure (for example the
+	#    bin\ file is in use) keeps the lib\ copy and retries next load.
+	toolName = os.path.basename(sharedPath)
+	try:
+		if not os.path.exists(bundledPath):
+			return
+		if not os.path.exists(sharedPath):
+			shutil.move(bundledPath, sharedPath)
+			api.log.info(f"AbsoluteYoutube: Migrated bundled {toolName} to shared bin: {sharedPath}")
+			return
+		if moveOnly:
+			return
+		if _fileSha256(bundledPath) == _fileSha256(sharedPath):
+			os.remove(bundledPath)
+			api.log.info(f"AbsoluteYoutube: Removed duplicate bundled {toolName} from {bundledPath} (identical copy in shared bin)")
+			return
+		if not _isBundledToolNewer(bundledPath, sharedPath):
+			os.remove(bundledPath)
+			api.log.info(f"AbsoluteYoutube: Kept shared bin {toolName} (bundled copy is not newer), removed {bundledPath}")
+			return
+		_replaceSharedTool(bundledPath, sharedPath)
+		api.log.info(f"AbsoluteYoutube: Replaced shared bin {toolName} with the newer bundled copy")
+	except Exception as e:
+		api.log.error(f"AbsoluteYoutube: Error updating {toolName} in shared bin: {e}")
+
+def _reconcilePendingTools(toolPairs):
+	for bundledPath, sharedPath in toolPairs:
+		_reconcileBundledTool(bundledPath, sharedPath, False)
+
+def _migrate_bundled_converter_tools_to_shared_bin():
+	try:
+		os.makedirs(SharedBinDir, exist_ok=True)
+	except Exception as e:
+		api.log.error(f"AbsoluteYoutube: Cannot create shared bin folder {SharedBinDir}: {e}")
+		return
+	toolPairs = (
+		(BundledConverterEXE, SharedConverterEXE),
+		(BundledProbeEXE, SharedProbeEXE),
+	)
+	# The quick move into an empty bin\ runs now so ConverterEXE exists
+	# before the first download; hashing and version checks (slow) run in a
+	# background thread so NVDA start-up is never blocked.
+	for bundledPath, sharedPath in toolPairs:
+		_reconcileBundledTool(bundledPath, sharedPath, True)
+	pendingPairs = [pair for pair in toolPairs if os.path.exists(pair[0])]
+	if not pendingPairs:
+		return
+	threading.Thread(target=_reconcilePendingTools, args=(pendingPairs,), name="AbsoluteYoutubeToolCheck", daemon=True).start()
+
+_migrate_bundled_converter_tools_to_shared_bin()
 # bin\ is the path used from here on regardless of which branch above ran
 # (or whether neither did, e.g. on a system where nothing was ever
 # bundled and nothing has been fetched into the shared hub either --
@@ -385,7 +471,6 @@ _SETTING_DEFAULTS = {
 	"LastYtDlpCheckTime": 0,
 	"UseCookies": True,
 	"CookiesFile": "",
-	"AutoCookiesBrowser": "chrome",
 	"UseCustomUserAgent": False,
 	"CustomUserAgent": "",
 	"ThrottleRate": 0,
@@ -582,6 +667,78 @@ def PlayWave(filename, force=False):
 	except Exception as e:
 		log(f"Error playing sound: {e}")
 
+_ytDlpInstallLock = threading.Lock()
+
+def isYtDlpFolderBuild():
+	# The folder build is recognised by its _internal folder; the exe size is
+	# not checked, so another add-on that drops the single-file exe into the
+	# hub never makes this one download the folder build again on every load.
+	return os.path.isfile(YouTubeEXE) and os.path.isfile(os.path.join(YtDlpInternalDir, "base_library.zip"))
+
+def _verifyYtDlpZipHash(zipPath):
+	try:
+		sumsRequest = urllib.request.Request(YtDlpSumsURL, headers={'User-Agent': 'Mozilla/5.0'})
+		with openUrl(sumsRequest, timeout=15) as response:
+			sumsText = response.read().decode('utf-8', errors='replace')
+	except Exception as e:
+		log(f"yt-dlp checksum list unavailable, skipping hash check: {e}")
+		return
+	expectedHash = None
+	for line in sumsText.splitlines():
+		parts = line.split()
+		if len(parts) == 2 and parts[1].lstrip('*') == "yt-dlp_win.zip":
+			expectedHash = parts[0].lower()
+			break
+	if not expectedHash:
+		log("yt-dlp checksum list has no entry for yt-dlp_win.zip, skipping hash check")
+		return
+	digest = hashlib.sha256()
+	with open(zipPath, 'rb') as f:
+		for chunk in iter(lambda: f.read(1024 * 1024), b''):
+			digest.update(chunk)
+	if digest.hexdigest() != expectedHash:
+		raise RuntimeError("yt-dlp archive hash does not match the published checksum")
+
+def _installYtDlpFolderBuild(zipPath):
+	stageDir = os.path.join(SharedBinDir, "yt-dlp_stage")
+	oldInternalDir = YtDlpInternalDir + ".old"
+	# Startup can reach this from the first-run fetch and the auto-update at
+	# the same moment; they share one staging folder, so they take turns.
+	_ytDlpInstallLock.acquire()
+	try:
+		shutil.rmtree(stageDir, ignore_errors=True)
+		os.makedirs(stageDir, exist_ok=True)
+		stageRoot = os.path.realpath(stageDir)
+		with zipfile.ZipFile(zipPath, 'r') as archive:
+			for memberName in archive.namelist():
+				targetPath = os.path.realpath(os.path.join(stageDir, memberName))
+				if targetPath != stageRoot and not targetPath.startswith(stageRoot + os.sep):
+					raise RuntimeError(f"unsafe path in yt-dlp archive: {memberName}")
+			archive.extractall(stageDir)
+		newExe = os.path.join(stageDir, "yt-dlp.exe")
+		newInternalDir = os.path.join(stageDir, "_internal")
+		if not (os.path.isfile(newExe) and os.path.getsize(newExe) > 1000000
+				and os.path.isfile(os.path.join(newInternalDir, "base_library.zip"))):
+			raise RuntimeError("yt-dlp archive is missing yt-dlp.exe or its _internal folder")
+		shutil.rmtree(oldInternalDir, ignore_errors=True)
+		hadOldInternal = os.path.isdir(YtDlpInternalDir)
+		if hadOldInternal:
+			# Fails while a download is still running from the old folder; the
+			# caller's retry or the next load tries again.
+			os.replace(YtDlpInternalDir, oldInternalDir)
+		try:
+			os.replace(newInternalDir, YtDlpInternalDir)
+			os.replace(newExe, YouTubeEXE)
+		except Exception:
+			shutil.rmtree(YtDlpInternalDir, ignore_errors=True)
+			if hadOldInternal and os.path.isdir(oldInternalDir):
+				os.replace(oldInternalDir, YtDlpInternalDir)
+			raise
+		shutil.rmtree(oldInternalDir, ignore_errors=True)
+	finally:
+		shutil.rmtree(stageDir, ignore_errors=True)
+		_ytDlpInstallLock.release()
+
 def download_and_replace_yt_dlp_binary():
 	# Single source of truth for the actual "fetch latest yt-dlp.exe and put
 	# it in place" work. This used to be implemented twice -- once in
@@ -594,14 +751,20 @@ def download_and_replace_yt_dlp_binary():
 	# ensure_yt_dlp_available() below (the first-run fetch into the shared
 	# bin\ hub), all call this and only handle their own UI/speech/retry
 	# feedback around it.
-	req = urllib.request.Request(
-		"https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
-		headers={'User-Agent': 'Mozilla/5.0'}
-	)
-	temp_file = os.path.join(tempfile.gettempdir(), f"yt-dlp_{uuid.uuid4().hex}.exe")
-	with openUrl(req) as response, open(temp_file, 'wb') as out_file:
-		out_file.write(response.read())
-	shutil.move(temp_file, YouTubeEXE)
+	os.makedirs(SharedBinDir, exist_ok=True)
+	zipRequest = urllib.request.Request(YtDlpFolderZipURL, headers={'User-Agent': 'Mozilla/5.0'})
+	tempZip = os.path.join(tempfile.gettempdir(), f"yt-dlp_win_{uuid.uuid4().hex}.zip")
+	try:
+		with openUrl(zipRequest, timeout=120) as response, open(tempZip, 'wb') as outFile:
+			shutil.copyfileobj(response, outFile)
+		_verifyYtDlpZipHash(tempZip)
+		_installYtDlpFolderBuild(tempZip)
+	finally:
+		try:
+			if os.path.exists(tempZip):
+				os.remove(tempZip)
+		except OSError as e:
+			log(f"Could not remove temporary yt-dlp archive: {e}")
 	# yt-dlp caches per-player-version extraction results (signature and
 	# n-parameter decryption functions, PO token data) in its own cache
 	# directory, entirely separate from yt-dlp.exe itself. Replacing the
@@ -651,7 +814,7 @@ def ensure_yt_dlp_available(statusCallback=None):
 	# already got right by living under the add-on's config directory
 	# instead. This also means a fresh install now fetches yt-dlp.exe on
 	# first load rather than shipping it in the package at all.
-	if os.path.exists(YouTubeEXE):
+	if isYtDlpFolderBuild():
 		if statusCallback:
 			wx.CallAfter(statusCallback, True)
 		return
@@ -661,7 +824,7 @@ def ensure_yt_dlp_available(statusCallback=None):
 		for attempt in range(1, maxRetries + 1):
 			try:
 				download_and_replace_yt_dlp_binary()
-				log(f"yt-dlp.exe downloaded successfully to {YouTubeEXE}")
+				log(f"yt-dlp (folder build) installed in {SharedBinDir}")
 				if statusCallback:
 					wx.CallAfter(statusCallback, True)
 				return
@@ -1280,10 +1443,26 @@ def _cleanup_temp_files(save_path, title, file_format, check_count=2):
 							pass
 	threading.Thread(target=_worker, daemon=True).start()
 
+BROWSER_COOKIE_RETRY_SECONDS = 600
+_browserCookieState = {"failedAt": 0.0}
+
+def buildCookieArgs():
+	if getINI("UseCookies"):
+		cookiesFile = getINI("CookiesFile")
+		if cookiesFile and os.path.exists(cookiesFile):
+			return ["--cookies", cookiesFile]
+	if time.time() - _browserCookieState["failedAt"] < BROWSER_COOKIE_RETRY_SECONDS:
+		return []
+	if getINI("UseCookies"):
+		log("Cookies are enabled but no usable cookies file is set; falling back to browser cookies")
+	# Only Firefox cookies can be read by yt-dlp; the other browsers encrypt
+	# them in a way it cannot decrypt, so a stored older choice is ignored.
+	return ["--cookies-from-browser", "firefox"]
+
 def get_video_duration(url):
 	try:
-		cmd = [YouTubeEXE, "--get-duration", "--no-playlist", "--quiet"] + js_runtime_args() + [url]
-		result = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', creationflags=subprocess.CREATE_NO_WINDOW, timeout=60)
+		cmd = [YouTubeEXE, "--get-duration", "--no-playlist", "--quiet"] + js_runtime_args() + buildCookieArgs() + [url]
+		result = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=subprocess.CREATE_NO_WINDOW, timeout=60)
 		if result.returncode == 0:
 			duration_str = result.stdout.strip()
 			if duration_str:
@@ -1309,7 +1488,10 @@ def _playlistFolderName(rawTitle):
 def fetchPlaylistTitle(playlistUrl):
 	cmd = [
 		YouTubeEXE, "--yes-playlist", "--flat-playlist", "--playlist-items", "1", "--skip-download",
-		"--no-warnings", "--print", "%(playlist_title)s"
+		"--no-warnings",
+		# The j conversion prints the title as ASCII-escaped JSON, so a Thai title
+		# survives whatever code page the piped console output uses.
+		"--print", "%(playlist_title)j"
 	] + js_runtime_args() + [playlistUrl]
 	try:
 		result = subprocess.run(
@@ -1323,9 +1505,12 @@ def fetchPlaylistTitle(playlistUrl):
 		log(f"Playlist title lookup returned exit code {result.returncode}")
 		return None
 	for line in result.stdout.splitlines():
-		name = line.strip()
-		if name and name not in ("NA", "None"):
-			return name
+		try:
+			name = json.loads(line.strip())
+		except ValueError:
+			continue
+		if isinstance(name, str) and name.strip() and name not in ("NA", "None"):
+			return name.strip()
 	return None
 
 def _retargetPlaylistFolder(cmd, playlistUrl):
@@ -1783,6 +1968,10 @@ def _looks_like_downloader_error(stderr_text):
 	lowered = (stderr_text or "").lower()
 	return any(marker in lowered for marker in _DOWNLOADER_ERROR_MARKERS)
 
+def _looks_like_bot_check(stderr_text):
+	lowered = (stderr_text or "").lower()
+	return "sign in to confirm" in lowered and "not a bot" in lowered
+
 def _looks_like_cookie_extract_failure(stderr_text):
 	lowered = (stderr_text or "").lower()
 	if "cookie database" in lowered and "could not copy" in lowered:
@@ -1910,8 +2099,8 @@ def get_estimated_filesize(url, file_format):
 			cmd += ["-f", "bestaudio/best"]
 		else:
 			cmd += ["-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"]
-		cmd += ["--print", "filesize,filesize_approx"] + js_runtime_args() + [url]
-		result = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8',
+		cmd += ["--print", "filesize,filesize_approx"] + js_runtime_args() + buildCookieArgs() + [url]
+		result = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace',
 								creationflags=subprocess.CREATE_NO_WINDOW, timeout=60)
 		if result.returncode == 0:
 			for line in result.stdout.strip().splitlines():
@@ -2102,7 +2291,8 @@ def run_download(item):
 						stderr_excerpt = stderr_text
 					log(f"yt-dlp exited with code {return_code} for '{title}': {stderr_excerpt}")
 					retry_count = item.get("_multipart_retry_count", 0)
-					is_retryable_error = _looks_like_downloader_error(stderr_text)
+					is_bot_check = _looks_like_bot_check(stderr_text)
+					is_retryable_error = _looks_like_downloader_error(stderr_text) and not is_bot_check
 					aria2c_itself_failed = "aria2c" in stderr_text.lower()
 					cookie_extract_failed = _looks_like_cookie_extract_failure(stderr_text) and "--cookies-from-browser" in item["cmd"]
 					if cookie_extract_failed:
@@ -2110,6 +2300,7 @@ def run_download(item):
 						# running; retry once without browser cookies so the
 						# download does not fail outright.
 						log(f"Browser cookie extraction failed for '{title}', retrying without browser cookies")
+						_browserCookieState["failedAt"] = time.time()
 						item["cmd"] = _strip_browser_cookies(item["cmd"])
 						updateDownloadStatusInQueue(download_id, "queued")
 						_download_queue.put(item)
@@ -2143,6 +2334,13 @@ def run_download(item):
 							core.callLater(0, ui.message, _("This video hasn't premiered yet. It starts in {time}.").format(time=premiere_match.group(1).strip()))
 						elif live_match:
 							core.callLater(0, ui.message, _("This livestream hasn't started yet. It starts in {time}.").format(time=live_match.group(1).strip()))
+						elif is_bot_check:
+							if "--cookies" in item["cmd"] or "--cookies-from-browser" in item["cmd"]:
+								log(f"YouTube bot check for '{title}' even with cookies in the command; the cookies may be expired")
+								core.callLater(0, ui.message, _("Download failed: YouTube still asks to confirm you are not a bot. Your cookies may have expired. Export them again in the Anti-blocking settings."))
+							else:
+								log(f"YouTube bot check for '{title}' and no cookies were available in the command")
+								core.callLater(0, ui.message, _("Download failed: YouTube asks to confirm you are not a bot. Set a cookies file in the Anti-blocking settings. If you use Chrome, close it first or export the cookies from Firefox."))
 						elif is_forbidden:
 							core.callLater(0, ui.message, _("Download failed: YouTube blocked this request. Try exporting cookies from your browser in the Anti-blocking settings."))
 						elif is_extractor_unavailable and is_missing_js_runtime:
@@ -2171,7 +2369,7 @@ def run_download(item):
 						else:
 							core.callLater(0, ui.message, _("Download failed"))
 						updateDownloadStatusInQueue(download_id, "failed")
-						duration = get_video_duration(url)
+						duration = None if is_bot_check else get_video_duration(url)
 						add_failed_download(url, title, file_format, duration)
 			except subprocess.TimeoutExpired:
 				if process:
@@ -2320,7 +2518,7 @@ def _finalizeSidecars(cmd, startedAt=None):
 		count += _convertSidecarFolder(baseDir, ".srt", _srtToPlainText, startedAt)
 		log(f"Subtitle files converted to text: {count}")
 
-def build_ytdlp_command(targetUrl, savePath, mpFormat, isPlaylist=False, title=None):
+def build_ytdlp_command(targetUrl, savePath, mpFormat, isPlaylist=False, title=None, startSeconds=None):
 	# Single source of truth for yt-dlp command construction. convertToMP()
 	# below and the Download Fail Manager's retry path (downloadFail.py)
 	# both call this now instead of each building their own command --
@@ -2358,12 +2556,13 @@ def build_ytdlp_command(targetUrl, savePath, mpFormat, isPlaylist=False, title=N
 		directoryLength = len(savePath)
 		numberPrefix = ""
 	maxTitleLength = max(40, min(200, 240 - directoryLength - 10))
-	fileNameTemplate = f"{numberPrefix}%(title).{maxTitleLength}s.%(ext)s"
+	clipSuffix = "" if startSeconds is None else " from " + formatClockTime(startSeconds, "-")
+	fileNameTemplate = f"{numberPrefix}%(title).{maxTitleLength - len(clipSuffix)}s{clipSuffix}.%(ext)s"
 	if isPlaylist:
 		output_template = os.path.join(savePath, safe_playlist_folder, fileNameTemplate)
 	else:
 		output_template = os.path.join(savePath, fileNameTemplate)
-	use_multipart = getINI("UseMultiPart") and os.path.exists(Aria2cEXE)
+	use_multipart = getINI("UseMultiPart") and os.path.exists(Aria2cEXE) and startSeconds is None
 	connections = getINI("MultiPartConnections")
 	base_cmd = [
 		YouTubeEXE, "--yes-playlist" if isPlaylist else "--no-playlist",
@@ -2417,14 +2616,7 @@ def build_ytdlp_command(targetUrl, savePath, mpFormat, isPlaylist=False, title=N
 	# yet, in which case yt-dlp just falls back to its no-runtime behavior
 	# exactly as before -- never worse than the pre-Deno baseline.
 	base_cmd.extend(js_runtime_args())
-	use_auto_cookies = not getINI("UseCookies")
-	if use_auto_cookies:
-		autoCookiesBrowser = getINI("AutoCookiesBrowser") or "chrome"
-		base_cmd.extend(["--cookies-from-browser", autoCookiesBrowser])
-	if getINI("UseCookies") and getINI("CookiesFile"):
-		cookies_file = getINI("CookiesFile")
-		if os.path.exists(cookies_file):
-			base_cmd.extend(["--cookies", cookies_file])
+	base_cmd.extend(buildCookieArgs())
 	if getINI("UseCustomUserAgent") and getINI("CustomUserAgent"):
 		base_cmd.extend(["--user-agent", getINI("CustomUserAgent")])
 	if getINI("UseProxy") and getINI("ProxyURL"):
@@ -2461,6 +2653,8 @@ def build_ytdlp_command(targetUrl, savePath, mpFormat, isPlaylist=False, title=N
 			"--sleep-subtitles", "2", "--write-subs", "--write-auto-subs", "--sub-langs", _cleanSubtitleLanguages(getINI("SubtitleLanguages")),
 			"--convert-subs", "srt", "-o", "subtitle:" + os.path.join(sidecarDir, "Subtitles", fileNameTemplate),
 		])
+	if startSeconds is not None:
+		base_cmd.extend(["--download-sections", "*" + formatClockTime(startSeconds) + "-inf"])
 	safe_connections = min(connections, 16)
 	if mpFormat == "mp3":
 		cmd = base_cmd + [
@@ -2485,6 +2679,9 @@ def build_ytdlp_command(targetUrl, savePath, mpFormat, isPlaylist=False, title=N
 	else:
 		cmd = base_cmd + [
 			"-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b",
+			# Joined straight into mp4 when video and audio come separately;
+			# --remux-video then only acts on a single-file result that is not mp4.
+			"--merge-output-format", "mp4",
 			"--remux-video", "mp4",
 			"--ffmpeg-location", ConverterEXE,
 			"-o", output_template, targetUrl
@@ -2613,6 +2810,32 @@ def convertToMP(mpFormat, savePath, isPlaylist=False, url=None, title=None):
 			_download_queue.put(download_obj)
 		else:
 			core.callLater(0, ui.message, _("Not a YouTube video or valid multimedia link"))
+
+def convertToMPFromTime(mpFormat, savePath, url, title, startSeconds):
+	if not createFolder(savePath):
+		return
+	if not url or not os.path.exists(YouTubeEXE):
+		core.callLater(0, ui.message, _("yt-dlp.exe missing"))
+		return
+	if not os.path.exists(ConverterEXE):
+		core.callLater(0, ui.message, _("Error: ffmpeg.exe not found."))
+		return
+	videoUrl = clean_youtube_url(url, False)
+	parsedUrl = urllib.parse.urlparse(videoUrl)
+	queryParams = urllib.parse.parse_qs(parsedUrl.query)
+	queryParams.pop("list", None)
+	queryParams.pop("t", None)
+	videoUrl = urllib.parse.urlunparse(parsedUrl._replace(query=urllib.parse.urlencode(queryParams, doseq=True)))
+	sanitizedTitle = validFilename(title if title else getWebSiteTitle())
+	cmd, useMultipart, requestedConnections = build_ytdlp_command(
+		videoUrl, savePath, mpFormat, False, sanitizedTitle, startSeconds
+	)
+	downloadObj = {
+		"url": videoUrl, "title": sanitizedTitle + " from " + formatClockTime(startSeconds, "-"),
+		"format": mpFormat, "path": savePath, "cmd": cmd, "is_playlist": False, "trimming": True
+	}
+	addDownloadToQueue(downloadObj)
+	_download_queue.put(downloadObj)
 
 def setSpeed(sp):
 	speech.setSpeechOption("rate", sp)

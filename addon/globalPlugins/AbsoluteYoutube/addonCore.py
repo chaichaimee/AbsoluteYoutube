@@ -31,15 +31,16 @@ from .utils import (
 	getLinkURL, getLinkName, is_youtube_url, is_youtube_video_url,
 	is_channel_or_playlist_url, get_focused_youtube_link, remove_playlist_params,
 	extract_video_id_from_url, is_youtube_homepage, is_real_playlist_url,
-	get_youtube_list_id, has_duration_text
+	get_youtube_list_id, has_duration_text, formatClockTime
 )
 from .channel_core import ChannelPlaylistDialog
-from .channel_utils import ensure_channel_dir
+from .channel_utils import ensure_channel_dir, warm_video_cache
 from . import search
 from . import update
 from .Download_core import getINI, setINI
 from .subtitleWatcher import SubtitleWatcher
 from .adSkip import AdSkipper
+from .videoTime import SeekTimeReader
 from .menu import showAbsoluteYoutubeMenu
 
 addonHandler.initTranslation()
@@ -70,6 +71,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				initialize_folders,
 				resumeInterruptedDownloads,
 				convertToMP,
+				convertToMPFromTime,
 				getCurrentDocumentURL,
 				getCurrentAppName,
 				DownloadPath,
@@ -110,6 +112,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				'initialize_folders': initialize_folders,
 				'resumeInterruptedDownloads': resumeInterruptedDownloads,
 				'convertToMP': convertToMP,
+				'convertToMPFromTime': convertToMPFromTime,
 				'getCurrentDocumentURL': getCurrentDocumentURL,
 				'getCurrentAppName': getCurrentAppName,
 				'DownloadPath': DownloadPath,
@@ -191,12 +194,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._tap_count = 0
 		self._last_tap_time = 0
 		self._tap_timer = None
+		self._downloadTarget = None
 		self._multiTapState = {}
 		self.channel_dialog = None
 		self.search_dialog = None
 		self.playlist_dialog = None
 		self.history_dialog = None
 		self.download_list_dialog = None
+		self._seekReader = None
 
 		self._subtitleWatcher = SubtitleWatcher()
 		self._subtitleWatcher.start()
@@ -218,6 +223,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def terminate(self):
 		update.stop()
+		if self._seekReader is not None:
+			self._seekReader.cancel()
+			self._seekReader = None
 		self._subtitleWatcher.stop()
 		self._adSkipper.stop()
 		for tapState in self._multiTapState.values():
@@ -245,6 +253,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if 'initialize_folders' in self.core_functions:
 				self.core_functions['initialize_folders']()
 			ensure_channel_dir()
+			threading.Thread(target=warm_video_cache, daemon=True).start()
 			if 'resumeInterruptedDownloads' in self.core_functions:
 				self.core_functions['resumeInterruptedDownloads']()
 			if 'start_worker_threads' in self.core_functions:
@@ -392,8 +401,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def _execute_tap_action(self):
 		try:
-			url, title, is_playlist = self._get_url_for_download()
+			pinned = self._downloadTarget
+			url, title, is_playlist = pinned if pinned and pinned[0] else self._get_url_for_download()
 			if not url:
+				self._logUnresolvedTarget()
 				wx.CallAfter(ui.message, _("No YouTube URL found"))
 				return
 
@@ -448,14 +459,30 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self.core_functions['log'](f"Error in tap action: {e}")
 		finally:
 			self._tap_count = 0
+			self._downloadTarget = None
+
+	def _logUnresolvedTarget(self):
+		try:
+			focusObj = api.getFocusObject()
+			navObj = api.getNavigatorObject()
+			docUrl = self.core_functions.get('getCurrentDocumentURL', lambda: None)()
+			self.core_functions['log'](
+				"No download target: focusRole=%s navRole=%s navValue=%r docUrl=%r" % (
+					getattr(focusObj, "role", None), getattr(navObj, "role", None),
+					getattr(navObj, "value", None), docUrl))
+		except Exception as e:
+			self.core_functions['log'](f"Could not describe unresolved target: {e}")
 
 	@script(description=_("Download or queue video (single tap MP3, double tap MP4, triple tap WAV)"), gesture="kb:NVDA+y")
 	def script_downloadMP3OrMP4OrWAV(self, gesture):
 		current_time = time.time()
 		if current_time - self._last_tap_time > 0.6:
 			self._tap_count = 0
+			self._downloadTarget = None
 			if self._tap_timer and self._tap_timer.IsRunning():
 				self._tap_timer.Stop()
+		if self._tap_count == 0:
+			self._downloadTarget = self._get_url_for_download()
 		self._tap_count += 1
 		self._last_tap_time = current_time
 		if self._tap_timer and self._tap_timer.IsRunning():
@@ -526,6 +553,23 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self.script_toggleImmediateDownload(None)
 		else:
 			self.script_togglePlaylistMode(None)
+
+	@script(description=_("Current time actions: download MP3 (single tap), MP4 (double tap), WAV (triple tap), copy video URL at current time (four taps)"), gesture="kb:shift+windows+y")
+	def script_currentTimeActions(self, gesture):
+		self._registerTap("currentTimeActions", self._runCurrentTimeActions)
+
+	def _runCurrentTimeActions(self, tapCount):
+		pageUrl = self.core_functions.get('getCurrentDocumentURL', lambda: None)()
+		treeInterceptor = getattr(api.getFocusObject(), "treeInterceptor", None)
+		if not pageUrl or treeInterceptor is None:
+			return
+		if not is_youtube_video_url(pageUrl) or "/shorts/" in pageUrl:
+			return
+		if tapCount >= 4:
+			self._copy_url_at_current_time(pageUrl, treeInterceptor)
+			return
+		formatType = {1: "mp3", 2: "mp4"}.get(tapCount, "wav")
+		self._download_from_current_time(formatType, pageUrl, treeInterceptor)
 
 	@script(description=_("Open download list (single tap), download fail manager (double tap), video history report (triple tap)"), gesture="kb:NVDA+control+y")
 	def script_openManagers(self, gesture):
@@ -645,6 +689,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if url_for_copy and is_youtube_url(url_for_copy):
 			menu_items.append((_("Copy video Shorten URL"), lambda: self._copy_specific_short_url(url_for_copy)))
 
+		pageUrl = self.core_functions.get('getCurrentDocumentURL', lambda: None)()
+		pageTreeInt = getattr(api.getFocusObject(), "treeInterceptor", None)
+		if pageUrl and pageTreeInt is not None and is_youtube_video_url(pageUrl) and "/shorts/" not in pageUrl:
+			menu_items.append((
+				_("Copy video URL at current time"),
+				lambda: self._copy_url_at_current_time(pageUrl, pageTreeInt)
+			))
+
 		menu_items.append((_("Download list manager"), lambda: self._open_download_list_dialog(None)))
 
 		failed_downloads = self.core_functions.get('load_failed_downloads', lambda: [])()
@@ -698,6 +750,44 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			ui.message(_("Short URL copied to clipboard"))
 		else:
 			ui.message(_("Could not create shortened URL"))
+
+	def _readVideoTime(self, treeInterceptor, onSeconds):
+		if self._seekReader is not None:
+			self._seekReader.cancel()
+
+		def onTimeRead(seconds):
+			self._seekReader = None
+			if seconds is None:
+				ui.message(_("Could not read the current video time"))
+				return
+			onSeconds(seconds)
+
+		self._seekReader = SeekTimeReader(treeInterceptor, onTimeRead)
+		self._seekReader.start()
+
+	def _copy_url_at_current_time(self, pageUrl, treeInterceptor):
+		baseUrl = self._create_short_youtube_url(pageUrl)
+		if not baseUrl:
+			ui.message(_("Could not create shortened URL"))
+			return
+
+		def copyTimedUrl(seconds):
+			separator = "&" if "?" in baseUrl else "?"
+			api.copyToClip(f"{baseUrl}{separator}t={seconds}")
+			ui.message(_("Video URL at the current time copied to clipboard"))
+
+		self._readVideoTime(treeInterceptor, copyTimedUrl)
+
+	def _download_from_current_time(self, formatType, pageUrl, treeInterceptor):
+		def startDownload(seconds):
+			ui.message(_("Starting download from {time}: {format}").format(
+				time=formatClockTime(seconds), format=formatType.upper()
+			))
+			self.core_functions['convertToMPFromTime'](
+				formatType, self._get_current_download_path(), pageUrl, self._get_page_title(), seconds
+			)
+
+		self._readVideoTime(treeInterceptor, startDownload)
 
 	def _open_download_fail_dialog(self, menuInstance):
 		if menuInstance:

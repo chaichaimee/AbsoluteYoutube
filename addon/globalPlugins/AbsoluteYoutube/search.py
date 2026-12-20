@@ -20,6 +20,24 @@ from gui import guiHelper
 from .Download_core import log, getINI, DownloadPath, PlayWave, YouTubeEXE, convertToMP
 from .channel_utils import create_short_youtube_url
 
+# A search is capped so results arrive quickly instead of paging through
+# the whole result list.
+SEARCH_MAX_RESULTS = 500
+
+def _formatDuration(totalSeconds):
+	try:
+		totalSeconds = int(totalSeconds)
+	except (TypeError, ValueError):
+		return ""
+	if totalSeconds <= 0:
+		return ""
+	hours = totalSeconds // 3600
+	minutes = (totalSeconds % 3600) // 60
+	seconds = totalSeconds % 60
+	if hours > 0:
+		return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+	return f"{minutes:02d}:{seconds:02d}"
+
 addonHandler.initTranslation()
 
 
@@ -62,7 +80,6 @@ class SearchDialog(wx.Dialog):
 		self._fetch_semaphore = threading.BoundedSemaphore(5)
 
 		self._process1 = None
-		self._process2 = None
 
 		self.page_size = 50
 		self.current_page = 0
@@ -250,11 +267,6 @@ class SearchDialog(wx.Dialog):
 				self._process1.terminate()
 			except Exception:
 				pass
-		if self._process2:
-			try:
-				self._process2.terminate()
-			except Exception:
-				pass
 
 		self.videos = []
 		self.list_ctrl.SetItemCount(0)
@@ -268,7 +280,7 @@ class SearchDialog(wx.Dialog):
 
 		def search_worker():
 			try:
-				cmd1 = [
+				searchCommand = [
 					YouTubeEXE,
 					"--flat-playlist",
 					"--dump-json",
@@ -276,13 +288,12 @@ class SearchDialog(wx.Dialog):
 					"--no-warnings",
 					"--quiet",
 					"--extractor-args", "youtubetab:lang=th,youtube:lang=th",
-					"--playlist-items", "1-50",
-					f"ytsearch1000:{query}"
+					f"ytsearch{SEARCH_MAX_RESULTS}:{query}"
 				]
-				log(f"Process1 command: {cmd1}")
+				log(f"Search command: {searchCommand}")
 
 				self._process1 = subprocess.Popen(
-					cmd1,
+					searchCommand,
 					stdout=subprocess.PIPE,
 					stderr=subprocess.PIPE,
 					text=True,
@@ -292,70 +303,40 @@ class SearchDialog(wx.Dialog):
 					creationflags=subprocess.CREATE_NO_WINDOW
 				)
 
-				cmd2 = [
-					YouTubeEXE,
-					"--flat-playlist",
-					"--dump-json",
-					"--ignore-errors",
-					"--no-warnings",
-					"--quiet",
-					"--extractor-args", "youtubetab:lang=th,youtube:lang=th",
-					"--playlist-items", "51-1000",
-					f"ytsearch1000:{query}"
-				]
-				log(f"Process2 command: {cmd2}")
-
-				self._process2 = subprocess.Popen(
-					cmd2,
-					stdout=subprocess.PIPE,
-					stderr=subprocess.PIPE,
-					text=True,
-					encoding='utf-8',
-					errors='replace',
-					bufsize=1,
-					creationflags=subprocess.CREATE_NO_WINDOW
-				)
-
-				def read_process(proc, is_first):
-					try:
-						for line in proc.stdout:
-							if self._stop_search:
-								proc.terminate()
-								return
-							if line.strip():
-								try:
-									info = json.loads(line)
-									video_url = info.get('webpage_url')
-									video_id = info.get('id')
-									if not video_url and video_id:
-										video_url = f"https://youtu.be/{video_id}"
-									title = info.get('title', 'Untitled')
-									video = {
-										'url': video_url,
-										'id': video_id,
-										'title': title,
-										'duration': ''
-									}
-									wx.CallAfter(self._append_single_video, video)
-								except json.JSONDecodeError:
-									continue
-					except Exception as e:
-						log(f"Error reading process: {e}")
-					finally:
+				proc = self._process1
+				try:
+					for line in proc.stdout:
+						if self._stop_search:
+							proc.terminate()
+							return
+						if not line.strip():
+							continue
 						try:
-							stderr = proc.stderr.read()
-							if stderr:
-								log(f"Process stderr: {stderr}")
-						except Exception:
-							pass
-
-				t1 = threading.Thread(target=read_process, args=(self._process1, True), daemon=True)
-				t2 = threading.Thread(target=read_process, args=(self._process2, False), daemon=True)
-				t1.start()
-				t2.start()
-
-				t1.join()
-				t2.join()
+							info = json.loads(line)
+						except json.JSONDecodeError:
+							continue
+						video_url = info.get('webpage_url')
+						video_id = info.get('id')
+						if not video_url and video_id:
+							video_url = f"https://youtu.be/{video_id}"
+						video = {
+							'url': video_url,
+							'id': video_id,
+							'title': info.get('title', 'Untitled'),
+							# The search listing already carries the length for most
+							# results; only a result without one is fetched separately.
+							'duration': _formatDuration(info.get('duration'))
+						}
+						wx.CallAfter(self._append_single_video, video)
+				except Exception as e:
+					log(f"Error reading search output: {e}")
+				finally:
+					try:
+						stderr = proc.stderr.read()
+						if stderr:
+							log(f"Search stderr: {stderr}")
+					except Exception:
+						pass
 
 				wx.CallAfter(self._on_search_complete, query)
 
@@ -387,7 +368,7 @@ class SearchDialog(wx.Dialog):
 			self.status_label.SetLabel(_("Found {} videos...").format(count))
 			self._last_status_count = count
 
-		if not self._fetch_stop.is_set():
+		if not video.get('duration') and not self._fetch_stop.is_set():
 			threading.Thread(target=self._fetch_duration, args=(video_index,), daemon=True).start()
 
 	def _fetch_duration(self, video_index):
@@ -462,7 +443,6 @@ class SearchDialog(wx.Dialog):
 			return
 		self._is_searching = False
 		self._process1 = None
-		self._process2 = None
 		self._update_paging()
 		if len(self.videos) == 0:
 			self.status_label.SetLabel(_("No results found for '{query}'.").format(query=query))
@@ -477,7 +457,6 @@ class SearchDialog(wx.Dialog):
 			return
 		self._is_searching = False
 		self._process1 = None
-		self._process2 = None
 		self.status_label.SetLabel(_("Search failed: {error}").format(error=error))
 		ui.message(_("Search failed."))
 
@@ -628,15 +607,17 @@ class SearchDialog(wx.Dialog):
 					self._process1.terminate()
 				except Exception:
 					pass
-			if self._process2:
-				try:
-					self._process2.terminate()
-				except Exception:
-					pass
 			self.Close()
 		event.Skip()
 
 	def _on_close(self, event):
+		# Closed with Escape (via _on_char_hook's self.Close()) or the title
+		# bar's X: either way this dialog is running under ShowModal(), so
+		# EndModal() lets that call return and the opener's own single
+		# Destroy() run afterwards. Calling Destroy() here too destroyed the
+		# wx object twice, and the opener's Destroy() then raised "wrapped
+		# C/C++ object ... has been deleted", shown to the user as
+		# "Error opening search dialog".
 		self._destroyed = True
 		self._stop_search = True
 		self._fetch_stop.set()
@@ -645,12 +626,10 @@ class SearchDialog(wx.Dialog):
 				self._process1.terminate()
 			except Exception:
 				pass
-		if self._process2:
-			try:
-				self._process2.terminate()
-			except Exception:
-				pass
-		self.Destroy()
+		if self.IsModal():
+			self.EndModal(wx.ID_CANCEL)
+		else:
+			self.Destroy()
 
 	def get_selected_video_info(self):
 		selected_idx = self.list_ctrl.GetFirstSelected()

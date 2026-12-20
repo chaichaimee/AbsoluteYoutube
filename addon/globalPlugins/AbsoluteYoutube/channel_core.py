@@ -27,6 +27,9 @@ from .playlist import PlaylistVideosDialog
 addonHandler.initTranslation()
 
 
+
+UPDATE_CHECK_ITEM_LIMIT = 60
+
 class ChannelPlaylistDialog(wx.Dialog):
 	def __init__(self, parent, url=None, plugin=None):
 		super().__init__(parent, title=_("Your favorite channel"), size=(800, 600),
@@ -1186,8 +1189,10 @@ class ChannelPlaylistDialog(wx.Dialog):
 			"--no-warnings",
 			"--quiet",
 			"--extractor-args", f"youtubetab:max_results={max_results},youtubetab:lang=th,youtube:lang=th",
-			fetch_url
 		]
+		if self.videos:
+			cmd += ["--playlist-end", str(UPDATE_CHECK_ITEM_LIMIT)]
+		cmd.append(fetch_url)
 		log(f"Running command: {cmd}")
 
 		CHUNK_SIZE = 20

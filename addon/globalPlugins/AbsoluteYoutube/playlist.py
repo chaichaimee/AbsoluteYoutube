@@ -12,7 +12,7 @@ import ui
 import addonHandler
 import api
 from .Download_core import log, YouTubeEXE, convertToMP, getINI, DownloadPath, PlayWave
-from .channel_utils import create_short_youtube_url, update_video_cache, get_video_from_cache
+from .channel_utils import create_short_youtube_url, update_video_cache, get_video_from_cache, get_cached_listing, store_listing
 from .channel_dialogs import VirtualVideoList
 from .utils import extract_video_id_from_url
 
@@ -153,6 +153,12 @@ class PlaylistVideosDialog(wx.Dialog):
 		thread.start()
 
 	def _fetch_videos(self):
+		cached_videos = get_cached_listing(self.playlist_url)
+		if cached_videos:
+			log(f"Playlist loaded from memory: {self.playlist_url} ({len(cached_videos)} videos)")
+			wx.CallAfter(self._on_fetch_complete, cached_videos)
+			return
+
 		if not os.path.exists(YouTubeEXE):
 			wx.CallAfter(self._show_info_message, f"yt-dlp.exe not found at {YouTubeEXE}")
 			return
@@ -214,6 +220,7 @@ class PlaylistVideosDialog(wx.Dialog):
 			if stderr:
 				log(f"yt-dlp stderr: {stderr}")
 
+			store_listing(self.playlist_url, video_list)
 			wx.CallAfter(self._on_fetch_complete, video_list)
 		except Exception as e:
 			log(f"Error fetching playlist videos: {e}")

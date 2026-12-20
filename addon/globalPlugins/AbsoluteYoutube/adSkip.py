@@ -45,6 +45,7 @@ MAX_BUTTON_TEXT_LENGTH = 60
 ANCESTOR_CHECK_DEPTH = 6
 DEFAULT_SKIP_WORD = "skip"
 MAX_EXTRA_WORDS = 20
+MAX_NEAR_MISS_LOGS = 6
 MAX_WORD_LENGTH = 40
 MOUSE_DOWN_DELAY_MS = 50
 MOUSE_UP_DELAY_MS = 100
@@ -134,6 +135,10 @@ class _SkipRun:
 		self.scanned = 0
 		self.scanLimit = 0
 		self.comErrorStreak = 0
+		self.startedAt = time.monotonic()
+		self.passes = 0
+		self.lastPassScanned = 0
+		self.nearMisses = set()
 
 
 class AdSkipper:
@@ -253,6 +258,8 @@ class AdSkipper:
 		self._chainTimer = core.callLater(delayMs, callback, *args)
 
 	def _cancelRun(self):
+		if self._run is not None:
+			self._logRunSummary(self._run, "replaced or cancelled")
 		if self._chainTimer is not None and self._chainTimer.IsRunning():
 			self._chainTimer.Stop()
 		self._chainTimer = None
@@ -392,6 +399,7 @@ class AdSkipper:
 			log.debug("adSkip: could not start a scan pass: %s", error)
 			self._retryLater(run)
 			return
+		run.passes += 1
 		run.skipWords = buildSkipWordSet(getINI("AdSkipExtraWords"))
 		run.scanLimit = MAX_SCAN_PARAGRAPHS_SHORTCUT if run.isInteractive else MAX_SCAN_PARAGRAPHS_SILENT
 		run.textInfo = info
@@ -409,7 +417,7 @@ class AdSkipper:
 		for step in range(SCAN_PARAGRAPHS_PER_CHUNK):
 			run.scanned += 1
 			try:
-				if self._isSkipParagraph(info, run.skipWords):
+				if self._isSkipParagraph(info, run.skipWords, run):
 					self._later(0, self._clickTarget, run, info.copy())
 					return
 				if run.scanned >= run.scanLimit or info.move(textInfos.UNIT_PARAGRAPH, 1) == 0:
@@ -433,13 +441,25 @@ class AdSkipper:
 					return
 		self._later(0, self._scanChunk, run)
 
-	def _isSkipParagraph(self, info, skipWords):
+	def _isSkipParagraph(self, info, skipWords, run=None):
 		text = _normalizeText(info.text)
 		if not text or len(text) > MAX_BUTTON_TEXT_LENGTH:
 			return False
-		if text.casefold() not in skipWords:
+		foldedText = text.casefold()
+		if foldedText not in skipWords:
+			self._noteNearMiss(run, text, foldedText, skipWords)
 			return False
 		return self._isSafeTarget(info)
+
+	def _noteNearMiss(self, run, text, foldedText, skipWords):
+		# A short paragraph that merely contains a skip word may be a button
+		# whose label differs from the configured words; one line per distinct
+		# text and run shows the next log which label was seen and not clicked.
+		if run is None or len(run.nearMisses) >= MAX_NEAR_MISS_LOGS or foldedText in run.nearMisses:
+			return
+		if any(word in foldedText for word in skipWords):
+			run.nearMisses.add(foldedText)
+			log.debug("adSkip: a paragraph containing a skip word was not clicked: %r", text)
 
 	def _isSafeTarget(self, info):
 		# A text field that happens to contain the word must never be clicked.
@@ -469,6 +489,7 @@ class AdSkipper:
 	def _retryLater(self, run):
 		if run is not self._run:
 			return
+		run.lastPassScanned = run.scanned
 		if time.monotonic() >= run.deadline:
 			self._finishRun(run)
 			return
@@ -476,10 +497,17 @@ class AdSkipper:
 		run.attempt += 1
 		self._later(delay, self._beginPass, run)
 
+	def _logRunSummary(self, run, reason):
+		log.debug(
+			"adSkip: run ended (%s): %.1f s, %d pass(es), %d paragraph(s) in the last pass, %d click(s)",
+			reason, time.monotonic() - run.startedAt, run.passes, run.lastPassScanned, run.clicks
+		)
+
 	def _finishRun(self, run):
 		if run is not self._run:
 			return
 		self._run = None
+		self._logRunSummary(run, "watch window over")
 		log.debug("adSkip: run finished after %d click(s), interactive=%s", run.clicks, run.isInteractive)
 		if run.clicks == 0 or time.monotonic() >= self._holdTailUntil:
 			self._reportHeldSpeech("watch finished")
@@ -494,7 +522,12 @@ class AdSkipper:
 		if run is not self._run:
 			return
 		self._run = None
+		self._logRunSummary(run, "abandoned")
 		log.debug("adSkip: run abandoned, %s", reason)
+		# Without this the page would never be watched again until its address changed.
+		if run.treeInt is self._watchTreeInt:
+			self._watchTreeInt = None
+			self._watchUrl = ""
 		self._reportHeldSpeech("watch abandoned")
 
 	# ------------------------------------------------------------------

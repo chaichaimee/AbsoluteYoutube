@@ -45,6 +45,11 @@ def getLinkName():
 		return obj.name
 	return ""
 
+def formatClockTime(totalSeconds, separator=":"):
+	hours, remainder = divmod(max(0, int(totalSeconds)), 3600)
+	minutes, seconds = divmod(remainder, 60)
+	return separator.join("{:02d}".format(part) for part in (hours, minutes, seconds))
+
 def is_youtube_url(url):
 	if not url:
 		return False
@@ -58,13 +63,6 @@ def is_youtube_video_url(url):
 		return False
 	lower_url = url.lower()
 	return any(x in lower_url for x in ["youtube.com/watch", "youtu.be/", "youtube.com/shorts/"])
-
-def is_youtube_video_list_url(url):
-	if not is_youtube_url(url):
-		return False
-	if is_youtube_video_url(url):
-		return False
-	return "youtube.com/live/" not in url.lower()
 
 def is_youtube_homepage(url):
 	if not url:
@@ -80,29 +78,54 @@ def is_channel_or_playlist_url(url):
 	playlist_pattern = r'(youtube\.com/playlist\?.*list=)'
 	return bool(re.search(channel_pattern, lower_url) or re.search(playlist_pattern, lower_url))
 
+def _isDownloadableLinkUrl(url):
+	if not url:
+		return False
+	lowered = url.lower()
+	if is_youtube_video_url(url) or "/playlist?" in lowered:
+		return True
+	return bool(get_youtube_list_id(url))
+
 def _find_link_in_parents(obj, max_depth=10):
 	current = obj
+	fallback = (None, None)
 	for _ in range(max_depth):
 		if not current:
 			break
 		if current.role == controlTypes.Role.LINK:
 			url = getattr(current, 'value', None)
 			if url and is_youtube_url(url):
-				return url, getattr(current, 'name', None)
+				if _isDownloadableLinkUrl(url):
+					return url, getattr(current, 'name', None)
+				if not fallback[0]:
+					fallback = (url, getattr(current, 'name', None))
 		current = current.parent
-	return None, None
+	return fallback
+
+CHILD_SCAN_NODE_BUDGET = 80
 
 def _find_link_in_children(obj, max_depth=5):
-	if not obj or max_depth == 0:
+	scan = {"left": CHILD_SCAN_NODE_BUDGET, "fallback": (None, None)}
+	best = _scanChildLinks(obj, max_depth, scan)
+	return best if best[0] else scan["fallback"]
+
+def _scanChildLinks(obj, depth, scan):
+	if not obj or depth == 0:
 		return None, None
 	for child in obj.children:
+		if scan["left"] <= 0:
+			return None, None
+		scan["left"] -= 1
 		if child.role == controlTypes.Role.LINK:
 			url = getattr(child, 'value', None)
 			if url and is_youtube_url(url):
-				return url, getattr(child, 'name', None)
-		sub_url, sub_title = _find_link_in_children(child, max_depth-1)
-		if sub_url:
-			return sub_url, sub_title
+				if _isDownloadableLinkUrl(url):
+					return url, getattr(child, 'name', None)
+				if not scan["fallback"][0]:
+					scan["fallback"] = (url, getattr(child, 'name', None))
+		subUrl, subTitle = _scanChildLinks(child, depth - 1, scan)
+		if subUrl:
+			return subUrl, subTitle
 	return None, None
 
 def get_url_from_object(obj):

@@ -38,24 +38,56 @@ AddOnName = "AbsoluteYoutube"
 sectionName = AddOnName
 
 
-def _isProcessRunning(processName):
-	# A quick tasklist filter is simpler and more robust here than
-	# duplicating a CreateToolhelp32Snapshot walk for a single yes/no
-	# check that only runs once per button press.
-	try:
-		result = subprocess.run(
-			["tasklist", "/FI", f"IMAGENAME eq {processName}", "/NH"],
-			stdout=subprocess.PIPE,
-			stderr=subprocess.DEVNULL,
-			creationflags=subprocess.CREATE_NO_WINDOW,
-			timeout=5
-		)
-		output = result.stdout.decode(errors="ignore")
-		return processName.lower() in output.lower()
-	except Exception as e:
-		log(f"Error checking if {processName} is running: {e}")
-		return False
+COOKIE_EXPORT_TIMEOUT_SECONDS = 60
+COOKIE_EXPORT_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+COOKIE_SESSION_NAMES = ("LOGIN_INFO", "SAPISID", "__Secure-3PSID", "SID")
 
+def _isYoutubeCookieDomain(domain):
+	domain = domain.lstrip(".")
+	return domain in ("youtube.com", "google.com") or domain.endswith((".youtube.com", ".google.com"))
+
+def _keepYoutubeCookiesOnly(cookiesPath):
+	# yt-dlp exports every cookie in the Firefox profile; only the YouTube
+	# and Google (login) domains are needed, so every other site's cookies
+	# are dropped before the file is kept.
+	try:
+		with open(cookiesPath, "r", encoding="utf-8", errors="ignore") as f:
+			lines = f.readlines()
+	except OSError as e:
+		log(f"Could not read exported cookies file for filtering: {e}")
+		return
+	keptLines = []
+	for line in lines:
+		stripped = line.rstrip("\r\n")
+		if not stripped or stripped.startswith("#") and not stripped.startswith("#HttpOnly_"):
+			keptLines.append(line)
+			continue
+		fields = stripped.split("\t")
+		if len(fields) < 7:
+			continue
+		domain = fields[0].removeprefix("#HttpOnly_")
+		if _isYoutubeCookieDomain(domain):
+			keptLines.append(line)
+	tmpPath = cookiesPath + f".{os.getpid()}.tmp"
+	with open(tmpPath, "w", encoding="utf-8", newline="") as f:
+		f.writelines(keptLines)
+	os.replace(tmpPath, cookiesPath)
+
+def _cookieFileHasYoutubeSession(cookiesPath):
+	# The export counts as successful only when the file really holds a
+	# logged-in YouTube session, whatever exit code yt-dlp ended with.
+	try:
+		with open(cookiesPath, "r", encoding="utf-8", errors="ignore") as f:
+			for line in f:
+				fields = line.rstrip("\r\n").split("\t")
+				if len(fields) < 7:
+					continue
+				domain = fields[0].removeprefix("#HttpOnly_")
+				if _isYoutubeCookieDomain(domain) and fields[5] in COOKIE_SESSION_NAMES:
+					return True
+	except OSError as e:
+		log(f"Could not read exported cookies file: {e}")
+	return False
 
 class AudioYoutubeDownloadPanel(SettingsPanel):
 	title = AddOnSummary
@@ -350,22 +382,7 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 
 		self.cookiesHelpBtn.Bind(wx.EVT_BUTTON, self.on_cookies_help)
 
-		self._autoCookiesBrowserValues = ["chrome", "edge", "firefox", "brave", "opera"]
-		autoCookiesBrowserLabels = [
-			_("Google Chrome"), _("Microsoft Edge"), _("Mozilla Firefox"), _("Brave"), _("Opera")
-		]
-		self.autoCookiesBrowserChoice = antiBlockHelper.addLabeledControl(
-			_("&Browser for automatic cookies (used when cookies file is off):"),
-			wx.Choice,
-			choices=autoCookiesBrowserLabels
-		)
-		storedAutoCookiesBrowser = getINI("AutoCookiesBrowser") or "chrome"
-		try:
-			self.autoCookiesBrowserChoice.SetSelection(self._autoCookiesBrowserValues.index(storedAutoCookiesBrowser))
-		except ValueError:
-			self.autoCookiesBrowserChoice.SetSelection(0)
-
-		self.exportCookiesBtn = wx.Button(antiBlockBox, label=_("Export YouTube Cookies (Anti-Block)"))
+		self.exportCookiesBtn = wx.Button(antiBlockBox, label=_("Export YouTube Cookies from Firefox (Anti-Block)"))
 		antiBlockHelper.addItem(self.exportCookiesBtn)
 		self.exportCookiesBtn.Bind(wx.EVT_BUTTON, self.on_export_cookies)
 
@@ -463,9 +480,10 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 	def on_cookies_help(self, event):
 		help_text = _(
 			"How to get YouTube cookies:\n\n"
-			"Option 1 (automatic): Use the 'Export YouTube Cookies (Anti-Block)' "
-			"button below. Close your browser first, then press it and pick your "
-			"browser from the list.\n\n"
+			"Option 1 (automatic, Firefox only): Use the 'Export YouTube Cookies from Firefox (Anti-Block)' "
+			"button below. Log in to YouTube in Mozilla Firefox first, then press it. "
+			"Only Firefox is supported, because yt-dlp cannot read the cookies of "
+			"Chrome, Edge, Brave or Opera.\n\n"
 			"Option 2 (manual):\n"
 			"1. Install 'Get cookies.txt' extension in Chrome or Firefox\n"
 			"2. Login to YouTube in your browser\n"
@@ -476,91 +494,36 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 		wx.MessageBox(help_text, _("How to get cookies"), wx.OK | wx.ICON_INFORMATION)
 
 	def on_export_cookies(self, event):
-		browserLabels = [
-			_("Google Chrome"), _("Microsoft Edge"), _("Mozilla Firefox"), _("Brave"), _("Opera")
-		]
-		browserValues = ["chrome", "edge", "firefox", "brave", "opera"]
-		browserProcessNames = {
-			"chrome": "chrome.exe",
-			"edge": "msedge.exe",
-			"firefox": "firefox.exe",
-			"brave": "brave.exe",
-			"opera": "opera.exe",
-		}
-
-		defaultIndex = self.autoCookiesBrowserChoice.GetSelection()
-		if defaultIndex == wx.NOT_FOUND:
-			defaultIndex = 0
-
-		dialog = wx.SingleChoiceDialog(
-			self,
-			_(
-				"Select the browser you are currently logged into YouTube with.\n"
-				"Close that browser first if possible -- yt-dlp usually cannot read "
-				"its cookie database while the browser is still running."
-			),
-			_("Export YouTube Cookies"),
-			browserLabels
-		)
-		dialog.SetSelection(defaultIndex)
-		if dialog.ShowModal() != wx.ID_OK:
-			dialog.Destroy()
-			return
-		selectedBrowser = browserValues[dialog.GetSelection()]
-		dialog.Destroy()
-
 		if not os.path.exists(YouTubeEXE):
 			ui.message(_("yt-dlp.exe missing"))
 			return
 
-		processName = browserProcessNames.get(selectedBrowser)
-		if processName and _isProcessRunning(processName):
-			proceed = wx.MessageBox(
-				_(
-					"{browser} appears to still be running. The cookie database is "
-					"usually locked while the browser is open, so the export will "
-					"likely fail with a database error.\n\n"
-					"Close {browser} completely, then click OK to continue anyway "
-					"or Cancel to stop and close it first."
-				).format(browser=selectedBrowser),
-				_("Browser still running"),
-				wx.OK | wx.CANCEL | wx.ICON_WARNING
-			)
-			if proceed != wx.OK:
-				return
-
 		self.exportCookiesBtn.Enable(False)
-		ui.message(_("Exporting cookies from {browser}...").format(browser=selectedBrowser))
+		ui.message(_("Exporting cookies from Firefox..."))
 
-		def export_thread():
-			# stderr is captured to a temp file rather than subprocess.PIPE,
-			# and process.wait() is used instead of subprocess.run(...,
-			# timeout=X)/communicate(). communicate() hangs on Windows past
-			# its own timeout if yt-dlp's browser-cookie step spawns a
-			# grandchild that inherits the pipe's write handle and outlives
-			# yt-dlp itself -- the reader thread never sees EOF. This is
-			# what left export attempts stuck indefinitely (visible as a
-			# thread still blocked in communicate() minutes later in the
-			# NVDA freeze dump) instead of failing or succeeding promptly.
+		def runCookieExport(outputPath):
+			# stderr goes to a temp file and process.wait() is used instead of
+			# communicate(): communicate() can hang on Windows when a browser
+			# helper process inherits the pipe handle and outlives yt-dlp.
+			# A single short video is read, not the YouTube home page: the home
+			# page is a feed that a logged-in profile makes yt-dlp walk for
+			# minutes, and killing it at the timeout loses the cookies.
 			stderrLogPath = None
 			stderrLogFile = None
 			process = None
 			try:
-				wx.CallAfter(PlayStartBeep)
-				addonConfigDir = os.path.join(getAddonConfigBaseDir(), 'ChaiChaimee', 'AbsoluteYoutube')
-				os.makedirs(addonConfigDir, exist_ok=True)
-				cookiesPath = os.path.join(addonConfigDir, 'cookies.txt')
 				command = [
 					YouTubeEXE,
-					"--cookies-from-browser", selectedBrowser,
-					"--cookies", cookiesPath,
-					"--skip-download",
-					"https://www.youtube.com"
+					"--cookies-from-browser", "firefox",
+					"--cookies", outputPath,
+					"--skip-download", "--simulate", "--no-playlist", "--no-warnings",
+					"--socket-timeout", "15", "--retries", "1",
+					COOKIE_EXPORT_URL
 				]
 				try:
 					stderrFd, stderrLogPath = tempfile.mkstemp(prefix="ytdlp_cookies_stderr_", suffix=".log")
 					stderrLogFile = os.fdopen(stderrFd, "wb")
-				except Exception:
+				except OSError:
 					stderrLogPath = None
 					stderrLogFile = None
 				process = subprocess.Popen(
@@ -572,90 +535,63 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 				)
 				if stderrLogFile:
 					stderrLogFile.close()
-				# 60s was too tight for some browser profiles (Firefox in
-				# particular can take noticeably longer to read/decrypt its
-				# cookie store) and was timing out before the process had
-				# actually finished, now that we correctly bound the wait
-				# instead of hanging forever on it.
-				process.wait(timeout=120)
+				process.wait(timeout=COOKIE_EXPORT_TIMEOUT_SECONDS)
 				errorText = ""
 				if stderrLogPath:
 					try:
 						with open(stderrLogPath, "rb") as f:
 							errorText = f.read().decode(errors="ignore").strip()
-					except Exception:
+					except OSError:
 						errorText = ""
-				if process.returncode == 0 and os.path.exists(cookiesPath):
-					wx.CallAfter(_safeWidgetCall, self._on_cookies_exported, cookiesPath)
-				else:
-					lowerErrorText = errorText.lower()
-					# yt-dlp cannot copy a browser's cookie database while that
-					# browser still holds the file open (see yt-dlp issue #7271),
-					# which is by far the most common failure here -- surfacing
-					# that cause directly saves a confusing round trip through
-					# the raw yt-dlp error text.
-					if "cookie database" in lowerErrorText:
-						friendlyMessage = _(
-							"Could not read the {browser} cookie database. Close {browser} "
-							"completely and try exporting again."
-						).format(browser=selectedBrowser)
-					# A separate failure: newer Chrome-based browsers encrypt
-					# cookies with App-Bound Encryption, which older yt-dlp
-					# builds cannot decrypt via DPAPI (see yt-dlp issue
-					# #10927). Closing the browser does not help here -- an
-					# updated yt-dlp build or the manual export method is
-					# needed instead, so this needs its own message rather
-					# than falling into the generic "close the browser" one.
-					elif "dpapi" in lowerErrorText:
-						# Only Chromium-based browsers (chrome/edge/brave/opera) use
-						# DPAPI/App-Bound Encryption for their cookie store -- Firefox
-						# does not, so it is a genuine working alternative here rather
-						# than a generic suggestion, and worth surfacing directly since
-						# updating yt-dlp does not always resolve this in time.
-						if selectedBrowser != "firefox":
-							friendlyMessage = _(
-								"Could not decrypt {browser}'s cookies (DPAPI decryption failed). "
-								"This usually means yt-dlp needs updating to support this browser's "
-								"newer cookie encryption. Try 'Update yt-dlp now' below, then export "
-								"again, or export from Firefox instead, which does not use this "
-								"encryption. If it still fails, use the manual cookies.txt method."
-							).format(browser=selectedBrowser)
-						else:
-							friendlyMessage = _(
-								"Could not decrypt {browser}'s cookies (DPAPI decryption failed). "
-								"This usually means yt-dlp needs updating. Try 'Update yt-dlp now' "
-								"below, then export again. If it still fails, use the manual "
-								"cookies.txt method instead."
-							).format(browser=selectedBrowser)
-					else:
-						lastLine = errorText.splitlines()[-1] if errorText else _("unknown error")
-						friendlyMessage = _("Cookie export failed: {str}").format(str=lastLine)
-					wx.CallAfter(ui.message, friendlyMessage)
-					log(f"Cookie export failed for browser {selectedBrowser}: {errorText}")
+				if os.path.exists(outputPath):
+					_keepYoutubeCookiesOnly(outputPath)
+				return _cookieFileHasYoutubeSession(outputPath), errorText
 			except subprocess.TimeoutExpired:
 				if process:
 					_kill_process_tree(process.pid)
 					try:
 						process.wait(timeout=5)
-					except Exception:
-						pass
-				wx.CallAfter(ui.message, _("Cookie export timed out"))
-				log(f"Cookie export timed out for browser {selectedBrowser}")
-			except Exception as e:
-				if process:
-					_kill_process_tree(process.pid)
-					try:
-						process.wait(timeout=5)
-					except Exception:
-						pass
-				wx.CallAfter(ui.message, _("Cookie export failed: {str}").format(str=str(e)))
-				log(f"Error exporting cookies from {selectedBrowser}: {e}")
+					except subprocess.TimeoutExpired:
+						log("Cookie export process did not stop after being killed")
+				return False, "timed out"
 			finally:
 				if stderrLogPath:
 					try:
 						os.remove(stderrLogPath)
-					except Exception:
-						pass
+					except OSError as e:
+						log(f"Could not remove cookie export log: {e}")
+
+		def export_thread():
+			try:
+				wx.CallAfter(PlayStartBeep)
+				addonConfigDir = os.path.join(getAddonConfigBaseDir(), 'ChaiChaimee', 'AbsoluteYoutube')
+				os.makedirs(addonConfigDir, exist_ok=True)
+				cookiesPath = os.path.join(addonConfigDir, 'cookies.txt')
+				# Written beside the real file and moved into place only when it
+				# holds a session, so a failed export never destroys a working file.
+				newCookiesPath = cookiesPath + ".new"
+				if os.path.exists(newCookiesPath):
+					os.remove(newCookiesPath)
+				exported, errorText = runCookieExport(newCookiesPath)
+				if exported:
+					os.replace(newCookiesPath, cookiesPath)
+					log("Cookies exported from firefox")
+					wx.CallAfter(_safeWidgetCall, self._on_cookies_exported, cookiesPath)
+					return
+				log(f"Cookie export failed for firefox: {errorText[:600]}")
+				if os.path.exists(newCookiesPath):
+					os.remove(newCookiesPath)
+				if errorText == "timed out":
+					wx.CallAfter(ui.message, _("Cookie export timed out. Close Firefox and try again."))
+				else:
+					wx.CallAfter(ui.message, _(
+						"No YouTube login was found in Firefox. Log in to YouTube in Firefox, then export again, "
+						"or use the Get cookies.txt extension and choose the file with the Browse button."
+					))
+			except Exception as e:
+				wx.CallAfter(ui.message, _("Cookie export failed: {str}").format(str=str(e)))
+				log(f"Error exporting cookies from firefox: {e}")
+			finally:
 				wx.CallAfter(_safeWidgetCall, self.exportCookiesBtn.Enable, True)
 
 		threading.Thread(target=export_thread, daemon=True).start()
@@ -831,9 +767,6 @@ class AudioYoutubeDownloadPanel(SettingsPanel):
 
 		setINI("UseCookies", self.useCookiesChk.GetValue())
 		setINI("CookiesFile", self.cookiesFilePicker.GetPath())
-		autoCookiesIndex = self.autoCookiesBrowserChoice.GetSelection()
-		if autoCookiesIndex != wx.NOT_FOUND:
-			setINI("AutoCookiesBrowser", self._autoCookiesBrowserValues[autoCookiesIndex])
 		setINI("UseCustomUserAgent", self.customUserAgentChk.GetValue())
 		setINI("CustomUserAgent", self.userAgentText.GetValue())
 		setINI("ThrottleRate", self.throttleRateSpin.GetValue())

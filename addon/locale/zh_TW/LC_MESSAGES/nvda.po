@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AbsoluteYoutube 2026.12.1\n"
+"Project-Id-Version: AbsoluteYoutube 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-29 07:59+0700\n"
+"POT-Creation-Date: 2026-12-20 08:19+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -12,21 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: Youtube_settings.py:319
+#: Youtube_settings.py:351
 msgid "&Announce download progress"
 msgstr "朗讀下載進度(&A)"
 
-#: Youtube_settings.py:278
+#: Youtube_settings.py:310
 msgid "&Beep while converting"
 msgstr "轉換時發出嗶聲(&B)"
 
-#: Youtube_settings.py:69
+#: Youtube_settings.py:101
 msgid "&Browse..."
 msgstr "瀏覽...(&B)"
-
-#: Youtube_settings.py:358
-msgid "&Browser for automatic cookies (used when cookies file is off):"
-msgstr "自動 Cookie 瀏覽器 (當未指定 Cookie 檔案時使用)(&B)："
 
 #: channel_dialogs.py:69
 #: channel_dialogs.py:119
@@ -39,9 +35,9 @@ msgstr "取消(&C)"
 msgid "&Clear All"
 msgstr "全部清除(&C)"
 
-#: channel_core.py:191
+#: channel_core.py:194
 #: playlist.py:90
-#: search.py:149
+#: search.py:166
 msgid "&Close"
 msgstr "關閉(&C)"
 
@@ -54,10 +50,10 @@ msgstr "刪除所選(&D)"
 msgid "&Download"
 msgstr "下載(&D)"
 
-#: channel_core.py:183
+#: channel_core.py:186
 #: downloadFail.py:84
 #: download_list.py:84
-#: search.py:141
+#: search.py:158
 msgid "&Download All"
 msgstr "全部下載(&D)"
 
@@ -70,7 +66,7 @@ msgstr "下載播放清單中的所有影片(&D)"
 msgid "&Download Selected"
 msgstr "下載所選(&D)"
 
-#: search.py:145
+#: search.py:162
 msgid "&Download folder"
 msgstr "下載資料夾(&D)"
 
@@ -78,19 +74,19 @@ msgstr "下載資料夾(&D)"
 msgid "&Later"
 msgstr "稍後(&L)"
 
-#: Youtube_settings.py:405
+#: Youtube_settings.py:422
 msgid "&Mark as watched"
 msgstr "標記為已觀看(&M)"
 
-#: Youtube_settings.py:153
+#: Youtube_settings.py:185
 msgid "&Max concurrent downloads (1-4):"
 msgstr "最大同時下載數 (1-4)(&M)："
 
-#: Download_core.py:1213
+#: Download_core.py:1376
 msgid "&No"
 msgstr "否(&N)"
 
-#: Youtube_settings.py:206
+#: Youtube_settings.py:238
 msgid "&Number of connections:"
 msgstr "連線數(&N)："
 
@@ -113,23 +109,23 @@ msgstr "固定或取消固定(&P)"
 msgid "&Remove"
 msgstr "移除(&R)"
 
-#: Youtube_settings.py:252
+#: Youtube_settings.py:284
 msgid "&Retry count:"
 msgstr "重試次數(&R)："
 
-#: Youtube_settings.py:314
+#: Youtube_settings.py:346
 msgid "&Say download complete"
 msgstr "下載完成時語音提示(&S)"
 
-#: Youtube_settings.py:245
+#: Youtube_settings.py:277
 msgid "&Sleep between requests (seconds):"
 msgstr "請求間隔休眠時間 (秒)(&S)："
 
-#: channel_core.py:187
+#: channel_core.py:190
 msgid "&Source"
 msgstr "來源(&S)"
 
-#: Youtube_settings.py:225
+#: Youtube_settings.py:257
 msgid "&Throttle rate (KB/s, 0=unlimited, step of 5):"
 msgstr "頻寬限制 (KB/s, 0=不限, 5為單位)(&T)："
 
@@ -137,30 +133,30 @@ msgstr "頻寬限制 (KB/s, 0=不限, 5為單位)(&T)："
 msgid "&Update now"
 msgstr "立即更新(&U)"
 
-#: Download_core.py:1212
+#: Download_core.py:1375
 msgid "&Yes"
 msgstr "是(&Y)"
 
-#: subtitleWatcher.py:415
-#: subtitleWatcher.py:423
+#: subtitleWatcher.py:408
+#: subtitleWatcher.py:416
 msgid "...truncated"
 msgstr "...已截斷"
 
-#: Download_core.py:2018
+#: Download_core.py:2207
 msgid "0%"
 msgstr "0%"
 
-#: channel_core.py:1348
+#: channel_core.py:1353
 msgid "A channel with this name already exists. Overwrite?"
 msgstr "已存在相同名稱的頻道。是否要覆蓋？"
 
-#: addonCore.py:272
+#: addonCore.py:281
 msgid "A new version of yt-dlp is available: {latest}. Current: {current}. Please update in settings."
 msgstr "yt-dlp 有新版本可用：{latest}。目前版本：{current}。請在設定中更新。"
 
-#: Download_core.py:37
+#: Download_core.py:39
 #: Youtube_settings.py:36
-#: addonCore.py:47
+#: addonCore.py:48
 msgid "Absolute YouTube"
 msgstr "Absolute YouTube"
 
@@ -168,7 +164,7 @@ msgstr "Absolute YouTube"
 msgid "Absolute YouTube Trim"
 msgstr "Absolute YouTube 剪輯"
 
-#: addonCore.py:666
+#: addonCore.py:718
 msgid "Absolute YouTube setting"
 msgstr "Absolute YouTube 設定"
 
@@ -176,7 +172,7 @@ msgstr "Absolute YouTube 設定"
 msgid "Absolute Youtube"
 msgstr "Absolute Youtube"
 
-#: adSkip.py:528
+#: adSkip.py:561
 msgid "Ad skipped"
 msgstr "已略過廣告"
 
@@ -184,15 +180,15 @@ msgstr "已略過廣告"
 msgid "Add New Channel"
 msgstr "新增頻道"
 
-#: Youtube_settings.py:99
+#: Youtube_settings.py:131
 msgid "Add item numbers to file names in playlist mode"
 msgstr "在播放清單模式的檔案名稱中加入項目編號"
 
-#: channel_core.py:114
+#: channel_core.py:117
 msgid "Add new channel"
 msgstr "新增頻道"
 
-#: addonCore.py:154
+#: addonCore.py:157
 msgid "Add-on initialization failed: missing pending file path function. Please restart NVDA."
 msgstr "附加元件初始化失敗：遺失待處理的檔案路徑函式。請重新啟動 NVDA。"
 
@@ -204,32 +200,32 @@ msgstr "附加元件內部錯誤：遺失元件。請重新啟動 NVDA。"
 msgid "Added Time"
 msgstr "新增時間"
 
-#: addonCore.py:443
+#: addonCore.py:454
 msgid "Added to download list: {format} - {title}"
 msgstr "已新增至下載清單：{format} - {title}"
 
-#: addonCore.py:437
+#: addonCore.py:448
 msgid "Added to download queue: {format} - {title}"
 msgstr "已新增至下載佇列：{format} - {title}"
 
-#: Download_core.py:2604
+#: Download_core.py:2801
 msgid "Adding link as {format} to download queue"
 msgstr "正在將連結以 {format} 格式新增至下載佇列"
 
-#: channel_core.py:300
-#: search.py:571
+#: channel_core.py:303
+#: search.py:550
 msgid "Adding {count} videos to download queue..."
 msgstr "正在將 {count} 部影片新增至下載佇列..."
 
-#: channel_core.py:1633
-#: playlist.py:465
-#: search.py:550
-#: search.py:553
+#: channel_core.py:1638
+#: playlist.py:472
+#: search.py:529
+#: search.py:532
 msgid "Adding {title} to download queue."
 msgstr "正在將 {title} 新增至下載佇列。"
 
-#: search.py:115
-#: search.py:193
+#: search.py:132
+#: search.py:210
 msgid "All"
 msgstr "全部"
 
@@ -241,11 +237,11 @@ msgstr "已清除所有失敗的下載"
 msgid "All pending downloads cleared"
 msgstr "已清除所有待下載項目"
 
-#: addonCore.py:445
+#: addonCore.py:456
 msgid "Already in download list"
 msgstr "已經在下載清單中"
 
-#: addonCore.py:439
+#: addonCore.py:450
 msgid "Already in download queue"
 msgstr "已經在下載佇列中"
 
@@ -253,15 +249,15 @@ msgstr "已經在下載佇列中"
 msgid "An unexpected error occurred."
 msgstr "發生未預期的錯誤。"
 
-#: Youtube_settings.py:325
+#: Youtube_settings.py:357
 msgid "Anti-blocking settings"
 msgstr "防封鎖設定"
 
-#: channel_core.py:853
+#: channel_core.py:856
 msgid "Are you sure you want to delete saved data for '{name}'?"
 msgstr "確定要刪除「{name}」的儲存資料嗎？"
 
-#: Youtube_settings.py:234
+#: Youtube_settings.py:266
 msgid "At the maximum (10,000 KB/s = 10 MB/s), this limit essentially never binds -- YouTube's own per-connection serving speed and most home connections stay well under that, so the maximum behaves almost identically to leaving it at 0 (unlimited)."
 msgstr "在最大值（10,000 KB/s = 10 MB/s）下，此限制基本上不會生效——YouTube 本身的每個連線傳輸速度以及多數家用網路都遠低於此值，因此設定為最大值的行為幾乎與設為 0（不限速）完全相同。"
 
@@ -270,34 +266,25 @@ msgstr "在最大值（10,000 KB/s = 10 MB/s）下，此限制基本上不會生
 msgid "Audio Quality"
 msgstr "音訊品質"
 
-#: Youtube_settings.py:420
+#: Youtube_settings.py:437
 msgid "Auto-update yt-dlp on startup"
 msgstr "啟動時自動更新 yt-dlp"
 
-#: addonCore.py:895
+#: addonCore.py:985
 msgid "Automatic subtitle reading disabled"
 msgstr "已停用自動朗讀字幕"
 
-#: addonCore.py:895
+#: addonCore.py:985
 msgid "Automatic subtitle reading enabled"
 msgstr "已啟用自動朗讀字幕"
 
-#: Youtube_settings.py:288
+#: Youtube_settings.py:320
 msgid "Beep &volume (%):"
 msgstr "提示音與音量（%）："
 
-#: Youtube_settings.py:304
+#: Youtube_settings.py:336
 msgid "Beep e&very (seconds):"
 msgstr "提示音間隔（秒）："
-
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Brave"
-msgstr "Brave"
-
-#: Youtube_settings.py:526
-msgid "Browser still running"
-msgstr "瀏覽器仍在執行中"
 
 #: video_history.py:57
 msgid "C&lose"
@@ -305,7 +292,7 @@ msgstr "關閉(&L)"
 
 #: Trim.py:176
 #: channel_dialogs.py:169
-#: search.py:690
+#: search.py:669
 msgid "Cancel"
 msgstr "取消"
 
@@ -313,31 +300,31 @@ msgstr "取消"
 msgid "Cannot create download folder"
 msgstr "無法建立下載資料夾"
 
-#: channel_core.py:287
+#: channel_core.py:290
 msgid "Cannot create download folder."
 msgstr "無法建立下載資料夾。"
 
-#: Download_core.py:1125
+#: Download_core.py:1288
 msgid "Cannot create folder"
 msgstr "無法建立資料夾"
 
-#: search.py:541
+#: search.py:520
 msgid "Cannot determine URL for this video."
 msgstr "無法判定此影片的網址。"
 
-#: addonCore.py:401
+#: addonCore.py:412
 msgid "Cannot download from YouTube homepage. Please navigate to a video or playlist."
 msgstr "無法從 YouTube 首頁下載。請前往某個影片或播放清單。"
 
-#: addonCore.py:404
+#: addonCore.py:415
 msgid "Cannot download from this YouTube page. Please select a specific video."
 msgstr "無法從此 YouTube 頁面下載。請選取特定影片。"
 
-#: search.py:618
+#: search.py:597
 msgid "Cannot open download folder."
 msgstr "無法開啟下載資料夾。"
 
-#: channel_core.py:343
+#: channel_core.py:346
 msgid "Cannot open source folder."
 msgstr "無法開啟來源資料夾。"
 
@@ -345,7 +332,7 @@ msgstr "無法開啟來源資料夾。"
 msgid "Capturing full-size snapshot..."
 msgstr "正在擷取完整大小的快照..."
 
-#: channel_core.py:835
+#: channel_core.py:838
 msgid "Channel URL updated."
 msgstr "頻道網址已更新。"
 
@@ -354,12 +341,12 @@ msgstr "頻道網址已更新。"
 msgid "Channel URL:"
 msgstr "頻道網址："
 
-#: channel_core.py:1084
+#: channel_core.py:1087
 msgid "Channel added successfully."
 msgstr "頻道新增成功。"
 
-#: channel_core.py:865
 #: channel_core.py:868
+#: channel_core.py:871
 msgid "Channel deleted."
 msgstr "頻道已刪除。"
 
@@ -368,31 +355,31 @@ msgstr "頻道已刪除。"
 msgid "Channel name:"
 msgstr "頻道名稱："
 
-#: channel_core.py:755
+#: channel_core.py:758
 msgid "Channel pinned."
 msgstr "頻道已釘選。"
 
-#: channel_core.py:1369
+#: channel_core.py:1374
 msgid "Channel saved."
 msgstr "頻道已儲存。"
 
-#: channel_core.py:752
+#: channel_core.py:755
 msgid "Channel unpinned."
 msgstr "頻道已取消釘選。"
 
-#: channel_core.py:822
+#: channel_core.py:825
 msgid "Channel updated."
 msgstr "頻道已更新。"
 
-#: channel_core.py:102
+#: channel_core.py:105
 msgid "Channel:"
 msgstr "頻道："
 
-#: channel_core.py:1137
+#: channel_core.py:1140
 msgid "Checking for new videos..."
 msgstr "正在檢查新影片..."
 
-#: Download_core.py:1391
+#: Download_core.py:1576
 msgid "Checking interrupted downloads..."
 msgstr "正在檢查中斷的下載..."
 
@@ -407,84 +394,80 @@ msgstr "全部清除(&A)"
 msgid "Clear all"
 msgstr "清除全部"
 
-#: channel_core.py:854
+#: channel_core.py:857
 msgid "Confirm Delete"
 msgstr "確認刪除"
 
-#: playlist.py:475
+#: playlist.py:482
 msgid "Confirm Download"
 msgstr "確認下載"
 
-#: channel_core.py:1349
+#: channel_core.py:1354
 msgid "Confirm Overwrite"
 msgstr "確認覆蓋"
 
-#: channel_core.py:127
+#: channel_core.py:130
 msgid "Content type:"
 msgstr "內容類型："
 
-#: Download_core.py:1830
-#: Download_core.py:1852
+#: Download_core.py:2019
+#: Download_core.py:2041
 msgid "Converting"
 msgstr "正在轉換"
 
-#: Youtube_settings.py:632
-#: Youtube_settings.py:651
+#: Youtube_settings.py:592
 msgid "Cookie export failed: {str}"
 msgstr "Cookie 匯出失敗：{str}"
 
-#: Youtube_settings.py:642
-msgid "Cookie export timed out"
-msgstr "Cookie 匯出逾時"
+#: Youtube_settings.py:585
+msgid "Cookie export timed out. Close Firefox and try again."
+msgstr "Cookie 匯出逾時。請關閉 Firefox 後重試。"
 
-#: Youtube_settings.py:335
+#: Youtube_settings.py:367
 msgid "Cookies &file:"
 msgstr "Cookie(&F)："
 
-#: Youtube_settings.py:674
+#: Youtube_settings.py:610
 msgid "Cookies exported successfully to {path}. Anti-blocking is now active."
 msgstr "Cookie 已成功匯出至 {path}。防封鎖功能現已啟用。"
 
-#: channel_core.py:1573
+#: channel_core.py:1578
 msgid "Copy URL"
 msgstr "複製網址"
 
-#: addonCore.py:646
-#: playlist.py:415
-#: search.py:504
+#: addonCore.py:690
+#: playlist.py:422
+#: search.py:483
 msgid "Copy video Shorten URL"
 msgstr "複製縮短的影片網址"
 
-#: channel_core.py:1583
-#: playlist.py:421
+#: addonCore.py:696
+msgid "Copy video URL at current time"
+msgstr "複製目前時間的影片網址"
+
+#: channel_core.py:1588
+#: playlist.py:428
 msgid "Correct title now"
 msgstr "立即修正標題"
 
-#: channel_core.py:1641
-#: playlist.py:438
+#: channel_core.py:1646
+#: playlist.py:445
 msgid "Correcting title for selected video..."
 msgstr "正在修正所選影片的標題..."
 
-#: adSkip.py:489
+#: adSkip.py:517
 msgid "Could not click the skip button."
 msgstr "無法按一下略過按鈕。"
 
-#: playlist.py:455
-#: search.py:533
+#: playlist.py:462
+#: search.py:512
 msgid "Could not create short URL"
 msgstr "無法建立短網址"
 
-#: addonCore.py:700
+#: addonCore.py:752
+#: addonCore.py:771
 msgid "Could not create shortened URL"
 msgstr "無法建立縮短的網址"
-
-#: Youtube_settings.py:616
-msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating to support this browser's newer cookie encryption. Try 'Update yt-dlp now' below, then export again, or export from Firefox instead, which does not use this encryption. If it still fails, use the manual cookies.txt method."
-msgstr "無法解密 {browser} 的 Cookie (DPAPI 解密失敗)。這通常表示 yt-dlp 需要更新以支援此瀏覽器的較新 Cookie 加密。請嘗試下方「立即更新 yt-dlp」後再次匯出，或改從未使用此加密的 Firefox 匯出。如果仍然失敗，請使用手動 cookies.txt 方法。"
-
-#: Youtube_settings.py:624
-msgid "Could not decrypt {browser}'s cookies (DPAPI decryption failed). This usually means yt-dlp needs updating. Try 'Update yt-dlp now' below, then export again. If it still fails, use the manual cookies.txt method instead."
-msgstr "無法解密 {browser} 的 Cookie (DPAPI 解密失敗)。這通常表示 yt-dlp 需要更新。請嘗試下方「立即更新 yt-dlp」後再次匯出。如果仍然失敗，請改用手動 cookies.txt 方法。"
 
 #: update.py:257
 msgid "Could not download the update. Opening the releases page."
@@ -498,15 +481,19 @@ msgstr "無法開啟預覽網址"
 msgid "Could not open the URL"
 msgstr "無法開啟網址"
 
-#: Youtube_settings.py:598
-msgid "Could not read the {browser} cookie database. Close {browser} completely and try exporting again."
-msgstr "無法讀取 {browser} Cookie 資料庫。請完全關閉 {browser} 後再試一次匯出。"
+#: addonCore.py:761
+msgid "Could not read the current video time"
+msgstr "無法讀取目前的影片時間"
 
-#: addonCore.py:518
+#: addonCore.py:557
+msgid "Current time actions: download MP3 (single tap), MP4 (double tap), WAV (triple tap), copy video URL at current time (four taps)"
+msgstr "目前時間動作：下載 MP3 (按一下)、MP4 (按兩下)、WAV (按三下)、複製目前時間的影片網址 (按四下)"
+
+#: addonCore.py:545
 msgid "Cycle MP3 quality (single tap), toggle download immediately (double tap), toggle playlist mode (triple tap)"
 msgstr "循環切換 MP3 品質（單擊），立即切換下載（雙擊），切換播放清單模式（三擊）"
 
-#: addonCore.py:907
+#: addonCore.py:997
 msgid "Cycle MP3 quality settings"
 msgstr "切換 MP3 品質設定"
 
@@ -514,7 +501,7 @@ msgstr "切換 MP3 品質設定"
 msgid "Date"
 msgstr "日期"
 
-#: channel_core.py:729
+#: channel_core.py:732
 #: downloadFail.py:137
 #: download_list.py:125
 msgid "Delete"
@@ -525,15 +512,15 @@ msgstr "刪除"
 msgid "Delete selected"
 msgstr "刪除所選"
 
-#: Youtube_settings.py:787
+#: Youtube_settings.py:723
 msgid "Deno updated successfully"
 msgstr "Deno 已成功更新"
 
-#: Youtube_settings.py:66
+#: Youtube_settings.py:98
 msgid "Destination folder"
 msgstr "目標資料夾"
 
-#: Youtube_settings.py:175
+#: Youtube_settings.py:207
 msgid "Do not silence NVDA announcements while a YouTube video page loads or an ad is skipped"
 msgstr "YouTube 影片頁面載入或略過廣告時，不要使 NVDA 語音靜音"
 
@@ -543,11 +530,11 @@ msgid "Download"
 msgstr "下載"
 
 #: channel_dialogs.py:141
-#: search.py:672
+#: search.py:651
 msgid "Download All Videos"
 msgstr "下載所有影片"
 
-#: Youtube_settings.py:84
+#: Youtube_settings.py:116
 msgid "Download Behavior"
 msgstr "下載行為"
 
@@ -559,21 +546,21 @@ msgstr "下載失敗管理員 - Absolute YouTube"
 msgid "Download List Manager - Absolute YouTube"
 msgstr "下載清單管理員 - Absolute YouTube"
 
-#: channel_core.py:1586
-#: playlist.py:424
-#: search.py:510
+#: channel_core.py:1591
+#: playlist.py:431
+#: search.py:489
 msgid "Download MP3"
 msgstr "下載 MP3"
 
-#: channel_core.py:1589
-#: playlist.py:427
-#: search.py:513
+#: channel_core.py:1594
+#: playlist.py:434
+#: search.py:492
 msgid "Download MP4"
 msgstr "下載 MP4"
 
-#: channel_core.py:1592
-#: playlist.py:430
-#: search.py:516
+#: channel_core.py:1597
+#: playlist.py:437
+#: search.py:495
 msgid "Download WAV"
 msgstr "下載 WAV"
 
@@ -582,59 +569,67 @@ msgstr "下載 WAV"
 msgid "Download all"
 msgstr "全部下載"
 
-#: playlist.py:474
+#: playlist.py:481
 msgid "Download all {count} videos in this playlist?"
 msgstr "是否下載此播放清單中的所有 {count} 個影片？"
 
-#: Download_core.py:2062
+#: Download_core.py:2251
 msgid "Download complete"
 msgstr "下載完成"
 
-#: channel_core.py:1580
+#: channel_core.py:1585
 msgid "Download entire playlist"
 msgstr "下載整個播放清單"
 
-#: addonCore.py:652
+#: addonCore.py:704
 msgid "Download fail manager"
 msgstr "失敗下載管理員"
 
-#: addonCore.py:654
+#: addonCore.py:706
 msgid "Download fail manager (no failed)"
 msgstr "失敗下載管理員（無失敗項目）"
 
-#: Download_core.py:2172
+#: Download_core.py:2370
 msgid "Download failed"
 msgstr "下載失敗"
 
-#: Download_core.py:2196
+#: Download_core.py:2394
 msgid "Download failed due to an error"
 msgstr "發生錯誤，下載失敗"
 
-#: Download_core.py:2184
+#: Download_core.py:2382
 msgid "Download failed due to timeout"
 msgstr "逾時，下載失敗"
 
-#: Download_core.py:2230
+#: Download_core.py:2428
 msgid "Download failed to start"
 msgstr "下載啟動失敗"
 
-#: Download_core.py:2147
+#: Download_core.py:2343
+msgid "Download failed: YouTube asks to confirm you are not a bot. Set a cookies file in the Anti-blocking settings. If you use Chrome, close it first or export the cookies from Firefox."
+msgstr "下載失敗：YouTube 要求確認您不是機器人。請在「防阻擋設定」中設定 Cookie 檔案。如果您使用 Chrome，請先將其關閉或從 Firefox 匯出 Cookie。"
+
+#: Download_core.py:2345
 msgid "Download failed: YouTube blocked this request. Try exporting cookies from your browser in the Anti-blocking settings."
 msgstr "下載失敗：YouTube 已封鎖此要求。請嘗試在防封鎖設定中從瀏覽器匯出 Cookie。"
 
-#: Download_core.py:2170
+#: Download_core.py:2368
 msgid "Download failed: YouTube reports this video is unavailable"
 msgstr "下載失敗：YouTube 回報此影片無法使用"
 
-#: Download_core.py:2160
+#: Download_core.py:2340
+msgid "Download failed: YouTube still asks to confirm you are not a bot. Your cookies may have expired. Export them again in the Anti-blocking settings."
+msgstr "下載失敗：YouTube 仍然要求確認您不是機器人。您的 Cookie 可能已過期。請在「防阻擋設定」中重新匯出。"
+
+#: Download_core.py:2358
 msgid "Download failed: the downloaded JavaScript runtime isn't working. Try deleting the bin folder in your AbsoluteYoutube config directory so it re-downloads."
 msgstr "下載失敗：已下載的 JavaScript 執行階段無法運作。請嘗試刪除 AbsoluteYoutube 設定目錄中的 bin 資料夾，以便重新下載。"
 
-#: Download_core.py:2168
+#: Download_core.py:2366
 msgid "Download failed: this may be because yt-dlp is outdated (current {current}, latest {latest}). Try updating yt-dlp in settings."
 msgstr "下載失敗：可能是因為 yt-dlp 已過時（目前 {current}，最新 {latest}）。請嘗試在設定中更新 yt-dlp。"
 
-#: Download_core.py:2163
+#: Download_core.py:2361
 msgid "Download failed: yt-dlp needs a JavaScript runtime, which this add-on is downloading automatically in the background. Please wait a moment and try again."
 msgstr "下載失敗：yt-dlp 需要 JavaScript 執行環境，本附加元件正在背景自動下載。請稍候再試。"
 
@@ -642,22 +637,22 @@ msgstr "下載失敗：yt-dlp 需要 JavaScript 執行環境，本附加元件�
 msgid "Download file"
 msgstr "下載檔案"
 
-#: search.py:620
+#: search.py:599
 msgid "Download folder does not exist."
 msgstr "下載資料夾不存在。"
 
-#: channel_core.py:1621
-#: channel_core.py:1635
-#: playlist.py:467
-#: playlist.py:483
+#: channel_core.py:1626
+#: channel_core.py:1640
+#: playlist.py:474
+#: playlist.py:490
 msgid "Download function not available."
 msgstr "下載功能無法使用。"
 
-#: addonCore.py:648
+#: addonCore.py:700
 msgid "Download list manager"
 msgstr "下載清單管理員"
 
-#: addonCore.py:452
+#: addonCore.py:476
 msgid "Download or queue video (single tap MP3, double tap MP4, triple tap WAV)"
 msgstr "下載或將影片加入佇列（單擊 MP3，雙擊 MP4，三擊 WAV）"
 
@@ -687,7 +682,7 @@ msgid "Downloading..."
 msgstr "正在下載..."
 
 #: downloadFail.py:71
-#: search.py:31
+#: search.py:49
 msgid "Duration"
 msgstr "長度"
 
@@ -695,19 +690,19 @@ msgstr "長度"
 msgid "Edit Channel"
 msgstr "編輯頻道"
 
-#: channel_core.py:118
+#: channel_core.py:121
 msgid "Edit channel"
 msgstr "編輯頻道"
 
-#: channel_core.py:726
+#: channel_core.py:729
 msgid "Edit channel..."
 msgstr "編輯頻道..."
 
-#: Youtube_settings.py:114
+#: Youtube_settings.py:146
 msgid "Enable &logging"
 msgstr "啟用記錄(&L)"
 
-#: Youtube_settings.py:94
+#: Youtube_settings.py:126
 msgid "Enable &playlist mode by default"
 msgstr "預設啟用播放清單模式(&P)"
 
@@ -715,7 +710,7 @@ msgstr "預設啟用播放清單模式(&P)"
 msgid "End time:"
 msgstr "結束時間："
 
-#: search.py:97
+#: search.py:114
 msgid "Enter a search query."
 msgstr "輸入搜尋查詢。"
 
@@ -727,87 +722,87 @@ msgstr "錯誤"
 msgid "Error creating download folder"
 msgstr "建立下載資料夾時發生錯誤"
 
-#: channel_core.py:871
+#: channel_core.py:874
 msgid "Error deleting channel."
 msgstr "刪除頻道時發生錯誤。"
 
-#: addonCore.py:685
+#: addonCore.py:737
 msgid "Error displaying context menu"
 msgstr "顯示內容功能表時發生錯誤"
 
-#: addonCore.py:289
+#: addonCore.py:298
 msgid "Error during auto-update of yt-dlp: {str}"
 msgstr "自動更新 yt-dlp 時發生錯誤：{str}"
 
-#: channel_core.py:1090
+#: channel_core.py:1093
 msgid "Error fetching channel: {str}"
 msgstr "取得頻道時發生錯誤：{str}"
 
-#: addonCore.py:149
+#: addonCore.py:152
 #: downloadFail.py:50
 msgid "Error importing core functions: {str}"
 msgstr "匯入核心功能時發生錯誤：{str}"
 
-#: addonCore.py:834
+#: addonCore.py:924
 msgid "Error importing settings panel: {str}"
 msgstr "匯入設定面板時發生錯誤：{str}"
 
-#: addonCore.py:172
-#: addonCore.py:253
+#: addonCore.py:175
+#: addonCore.py:262
 msgid "Error initializing AbsoluteYoutube: {str}"
 msgstr "初始化 AbsoluteYoutube 時發生錯誤：{str}"
 
-#: channel_core.py:905
+#: channel_core.py:908
 msgid "Error loading cache."
 msgstr "載入快取時發生錯誤。"
 
-#: channel_core.py:535
-#: channel_core.py:797
+#: channel_core.py:538
+#: channel_core.py:800
 msgid "Error loading channel data."
 msgstr "載入頻道資料時發生錯誤。"
 
-#: addonCore.py:592
+#: addonCore.py:636
 msgid "Error opening channel dialog"
 msgstr "開啟頻道對話方塊時發生錯誤"
 
-#: addonCore.py:880
+#: addonCore.py:970
 msgid "Error opening channel/playlist list: {str}"
 msgstr "開啟頻道/播放清單列表時發生錯誤：{str}"
 
-#: addonCore.py:721
-#: addonCore.py:725
+#: addonCore.py:811
+#: addonCore.py:815
 msgid "Error opening download fail dialog: {str}"
 msgstr "開啟下載失敗對話方塊時發生錯誤：{str}"
 
-#: addonCore.py:632
+#: addonCore.py:676
 msgid "Error opening download list dialog: {str}"
 msgstr "開啟下載列表對話方塊時發生錯誤：{str}"
 
-#: addonCore.py:488
+#: addonCore.py:515
 msgid "Error opening folder"
 msgstr "開啟資料夾時發生錯誤"
 
-#: channel_core.py:1555
+#: channel_core.py:1560
 msgid "Error opening playlist."
 msgstr "開啟播放清單時發生錯誤。"
 
-#: addonCore.py:819
+#: addonCore.py:909
 msgid "Error opening search dialog: {str}"
 msgstr "開啟搜尋對話方塊時發生錯誤：{str}"
 
-#: addonCore.py:837
+#: addonCore.py:927
 msgid "Error opening settings dialog: {str}"
 msgstr "開啟設定對話方塊時發生錯誤：{str}"
 
-#: addonCore.py:800
+#: addonCore.py:890
 msgid "Error opening trim dialog: {str}"
 msgstr "開啟剪裁對話方塊時發生錯誤：{str}"
 
-#: addonCore.py:749
+#: addonCore.py:839
 msgid "Error opening video history: {str}"
 msgstr "開啟影片歷史記錄時發生錯誤：{str}"
 
-#: Download_core.py:2549
+#: Download_core.py:2746
 msgid "Error processing URL"
 msgstr "處理網址時發生錯誤"
 
@@ -815,19 +810,19 @@ msgstr "處理網址時發生錯誤"
 msgid "Error starting download"
 msgstr "開始下載時發生錯誤"
 
-#: channel_core.py:838
+#: channel_core.py:841
 msgid "Error updating channel URL."
 msgstr "更新頻道網址時發生錯誤。"
 
-#: channel_core.py:825
+#: channel_core.py:828
 msgid "Error updating channel."
 msgstr "更新頻道時發生錯誤。"
 
-#: addonCore.py:637
+#: addonCore.py:681
 msgid "Error: Download list module not available"
 msgstr "錯誤：下載列表模組無法使用"
 
-#: addonCore.py:711
+#: addonCore.py:801
 msgid "Error: DownloadFail module not available"
 msgstr "錯誤：下載失敗模組無法使用"
 
@@ -839,23 +834,24 @@ msgstr "錯誤：無法擷取快照。"
 msgid "Error: No snapshot file created."
 msgstr "錯誤：未建立快照檔案。"
 
-#: addonCore.py:824
+#: addonCore.py:914
 msgid "Error: Search module not available"
 msgstr "錯誤：搜尋模組無法使用"
 
-#: addonCore.py:780
+#: addonCore.py:870
 msgid "Error: Snapshot module not available"
 msgstr "錯誤：快照模組無法使用"
 
-#: addonCore.py:789
+#: addonCore.py:879
 msgid "Error: Trim module not available"
 msgstr "錯誤：裁剪模組無法使用"
 
-#: addonCore.py:736
+#: addonCore.py:826
 msgid "Error: Video history module not available"
 msgstr "錯誤：影片歷史記錄模組無法使用"
 
-#: Download_core.py:2574
+#: Download_core.py:2771
+#: Download_core.py:2821
 #: Trim.py:326
 msgid "Error: ffmpeg.exe not found."
 msgstr "找不到 ffmpeg.exe。"
@@ -864,61 +860,57 @@ msgstr "找不到 ffmpeg.exe。"
 msgid "Error: yt-dlp.exe not found."
 msgstr "找不到 yt-dlp.exe。"
 
+#: Youtube_settings.py:385
+msgid "Export YouTube Cookies from Firefox (Anti-Block)"
+msgstr "從 Firefox 匯出 YouTube Cookie (防封鎖)"
+
 #: Youtube_settings.py:502
-msgid "Export YouTube Cookies"
-msgstr "匯出 YouTube Cookie"
+msgid "Exporting cookies from Firefox..."
+msgstr "正在從 Firefox 匯出 Cookie..."
 
-#: Youtube_settings.py:368
-msgid "Export YouTube Cookies (Anti-Block)"
-msgstr "匯出 YouTube Cookie（防封鎖）"
-
-#: Youtube_settings.py:533
-msgid "Exporting cookies from {browser}..."
-msgstr "正在從 {browser} 匯出 Cookie..."
-
-#: Youtube_settings.py:811
+#: Youtube_settings.py:747
 msgid "Failed to create the specified folder. Please select a valid folder."
 msgstr "無法建立指定的資料夾。請選擇有效的資料夾。"
 
-#: addonCore.py:658
+#: addonCore.py:710
 msgid "Favorite channel"
 msgstr "最愛頻道"
 
-#: channel_core.py:1277
+#: channel_core.py:1282
 msgid "Fetched {count} items total."
 msgstr "總共取得 {count} 個項目。"
 
-#: addonCore.py:867
+#: addonCore.py:957
 msgid "Fetching channel information..."
 msgstr "正在取得頻道資訊..."
 
-#: channel_core.py:1356
+#: channel_core.py:1361
 msgid "Fetching channel items..."
 msgstr "正在取得頻道項目..."
 
-#: channel_core.py:1137
+#: channel_core.py:1140
 msgid "Fetching channel videos..."
 msgstr "正在取得頻道影片..."
 
 #: Trim.py:150
 #: channel_dialogs.py:148
-#: search.py:678
+#: search.py:657
 msgid "File Format"
 msgstr "檔案格式"
 
-#: Download_core.py:2579
+#: Download_core.py:2776
 msgid "File already exists. Skipping download."
 msgstr "檔案已存在。正在略過下載。"
 
-#: Download_core.py:2535
+#: Download_core.py:2732
 msgid "File exists"
 msgstr "檔案已存在"
 
-#: Youtube_settings.py:395
+#: Youtube_settings.py:412
 msgid "Force I&Pv4"
 msgstr "強制使用 I&Pv4"
 
-#: Youtube_settings.py:400
+#: Youtube_settings.py:417
 msgid "Force I&Pv6"
 msgstr "強制使用 I&Pv6"
 
@@ -927,7 +919,7 @@ msgstr "強制使用 I&Pv6"
 msgid "Format"
 msgstr "格式"
 
-#: Download_core.py:1244
+#: Download_core.py:1407
 msgid ""
 "Found {count} interrupted downloads\n"
 "Resume all?"
@@ -935,15 +927,15 @@ msgstr ""
 "找到 {count} 個中斷的下載\n"
 "是否全部恢復？"
 
-#: search.py:471
+#: search.py:451
 msgid "Found {count} videos for '{query}'."
 msgstr "找到 {count} 部「{query}」的影片。"
 
-#: search.py:387
+#: search.py:368
 msgid "Found {} videos..."
 msgstr "找到 {} 部影片..."
 
-#: Youtube_settings.py:259
+#: Youtube_settings.py:291
 msgid "Fragment &retries:"
 msgstr "片段重試次數(&R)："
 
@@ -951,26 +943,21 @@ msgstr "片段重試次數(&R)："
 msgid "Full-size snapshot complete"
 msgstr "全尺寸快照已完成"
 
-#: channel_core.py:176
-#: search.py:134
+#: channel_core.py:179
+#: search.py:151
 msgid "Go"
 msgstr "前往"
 
-#: channel_core.py:376
-#: search.py:189
+#: channel_core.py:379
+#: search.py:206
 msgid "Go to page of {}:"
 msgstr "前往 {} 的頁面:"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Google Chrome"
-msgstr "Google Chrome"
-
-#: Youtube_settings.py:464
+#: Youtube_settings.py:481
 msgid ""
 "How to get YouTube cookies:\n"
 "\n"
-"Option 1 (automatic): Use the 'Export YouTube Cookies (Anti-Block)' button below. Close your browser first, then press it and pick your browser from the list.\n"
+"Option 1 (automatic, Firefox only): Use the 'Export YouTube Cookies from Firefox (Anti-Block)' button below. Log in to YouTube in Mozilla Firefox first, then press it. Only Firefox is supported, because yt-dlp cannot read the cookies of Chrome, Edge, Brave or Opera.\n"
 "\n"
 "Option 2 (manual):\n"
 "1. Install 'Get cookies.txt' extension in Chrome or Firefox\n"
@@ -982,29 +969,29 @@ msgid ""
 msgstr ""
 "如何取得 YouTube Cookie：\n"
 "\n"
-"選項 1（自動）：使用下方的「匯出 YouTube Cookies (防封鎖)」按鈕。請先關閉瀏覽器，然後按下該按鈕並從清單中選擇您的瀏覽器。\n"
+"選項 1 (自動，僅限 Firefox)：使用下方「從 Firefox 匯出 YouTube Cookie (防封鎖)」按鈕。請先在 Mozilla Firefox 中登入 YouTube，然後按下此按鈕。僅支援 Firefox，因為 yt-dlp 無法讀取 Chrome、Edge、Brave 或 Opera 的 Cookie。\n"
 "\n"
-"選項 2（手動）：\n"
+"選項 2 (手動)：\n"
 "1. 在 Chrome 或 Firefox 中安裝「Get cookies.txt」擴充功能\n"
 "2. 在瀏覽器中登入 YouTube\n"
-"3. 點擊擴充功能圖示並匯出 Cookie\n"
-"4. 儲存為 cookies.txt 並在此處選取\n"
+"3. 按一下擴充功能圖示並匯出 Cookie\n"
+"4. 存檔為 cookies.txt 並在此處選取\n"
 "\n"
-"使用 Cookie 有助於避免遭到封鎖，因為 YouTube 會將您識別為已登入的使用者。"
+"使用 Cookie 有助於避免遭到封鎖，因為 YouTube 會將您視為已登入的使用者。"
 
-#: Youtube_settings.py:476
+#: Youtube_settings.py:494
 msgid "How to get cookies"
 msgstr "如何取得 Cookie"
 
-#: Youtube_settings.py:343
+#: Youtube_settings.py:375
 msgid "How to get cookies?"
 msgstr "如何取得 Cookie？"
 
-#: addonCore.py:576
+#: addonCore.py:620
 msgid "Immediate download mode disabled"
 msgstr "立即下載模式已停用"
 
-#: addonCore.py:574
+#: addonCore.py:618
 msgid "Immediate download mode enabled"
 msgstr "立即下載模式已啟用"
 
@@ -1016,11 +1003,11 @@ msgstr "無效的網址或開始時間"
 msgid "Invalid YouTube video URL"
 msgstr "無效的 YouTube 影片網址"
 
-#: addonCore.py:580
+#: addonCore.py:624
 msgid "Invalid channel URL"
 msgstr "無效的頻道網址"
 
-#: addonCore.py:490
+#: addonCore.py:517
 msgid "Invalid download folder"
 msgstr "無效的下載資料夾"
 
@@ -1033,29 +1020,29 @@ msgstr "項目已刪除"
 msgid "Item removed"
 msgstr "項目已移除"
 
-#: channel_core.py:1660
-#: search.py:558
+#: channel_core.py:1665
+#: search.py:537
 msgid "Item removed."
 msgstr "項目已移除。"
 
-#: Youtube_settings.py:435
+#: Youtube_settings.py:452
 msgid "JavaScript Runtime (Deno)"
 msgstr "JavaScript 執行環境 (Deno)"
 
-#: channel_core.py:67
+#: channel_core.py:70
 msgid "Live"
 msgstr "直播"
 
-#: channel_core.py:899
+#: channel_core.py:902
 msgid "Loaded {count} videos from cache."
 msgstr "已從快取載入 {count} 部影片。"
 
-#: channel_core.py:520
-#: channel_core.py:1121
+#: channel_core.py:523
+#: channel_core.py:1124
 msgid "Loaded {count} videos from {name}."
 msgstr "已從 {name} 載入 {count} 部影片。"
 
-#: playlist.py:226
+#: playlist.py:233
 msgid "Loaded {count} videos."
 msgstr "已載入 {count} 部影片。"
 
@@ -1063,40 +1050,34 @@ msgstr "已載入 {count} 部影片。"
 msgid "Loading playlist videos..."
 msgstr "正在載入播放清單影片..."
 
-#: Youtube_settings.py:140
+#: Youtube_settings.py:172
 msgid "MP3 &quality (kbps):"
 msgstr "MP3 &品質 (kbps)："
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Microsoft Edge"
-msgstr "Microsoft Edge"
-
-#: channel_core.py:721
+#: channel_core.py:724
 msgid "Move Down"
 msgstr "下移"
 
-#: channel_core.py:717
+#: channel_core.py:720
 msgid "Move Up"
 msgstr "上移"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Mozilla Firefox"
-msgstr "Mozilla Firefox"
-
-#: channel_core.py:167
+#: channel_core.py:170
 #: playlist.py:79
-#: search.py:125
+#: search.py:142
 msgid "NextPage"
 msgstr "下一頁"
 
-#: addonCore.py:397
-#: addonCore.py:690
+#: addonCore.py:408
+#: addonCore.py:742
 msgid "No YouTube URL found"
 msgstr "找不到 YouTube 網址"
 
-#: channel_core.py:247
+#: Youtube_settings.py:587
+msgid "No YouTube login was found in Firefox. Log in to YouTube in Firefox, then export again, or use the Get cookies.txt extension and choose the file with the Browse button."
+msgstr "在 Firefox 中找不到 YouTube 登入資訊。請先在 Firefox 中登入 YouTube，然後再次匯出，或者使用 Get cookies.txt 擴充功能並透過「瀏覽」按鈕選擇檔案。"
+
+#: channel_core.py:250
 msgid "No channel selected."
 msgstr "未選取頻道。"
 
@@ -1105,7 +1086,7 @@ msgstr "未選取頻道。"
 msgid "No downloads could be started"
 msgstr "無法啟動任何下載"
 
-#: addonCore.py:707
+#: addonCore.py:797
 msgid "No failed downloads"
 msgstr "沒有失敗的下載"
 
@@ -1121,11 +1102,11 @@ msgstr "沒有要處理的失敗下載"
 msgid "No history to clear"
 msgstr "沒有可清除的歷史記錄"
 
-#: channel_core.py:1086
+#: channel_core.py:1089
 msgid "No items found for this URL."
 msgstr "找不到此網址的項目。"
 
-#: channel_core.py:1281
+#: channel_core.py:1286
 msgid "No items found."
 msgstr "找不到項目。"
 
@@ -1149,45 +1130,45 @@ msgstr "沒有待處理的下載"
 msgid "No pending downloads to clear"
 msgstr "沒有等待中的下載可清除"
 
-#: search.py:468
+#: search.py:448
 msgid "No results found for '{query}'."
 msgstr "找不到與「{query}」相關的結果。"
 
-#: search.py:469
+#: search.py:449
 msgid "No results found."
 msgstr "找不到結果。"
 
-#: channel_core.py:87
+#: channel_core.py:90
 msgid "No saved data for this channel."
 msgstr "此頻道沒有儲存的資料。"
 
-#: channel_core.py:229
+#: channel_core.py:232
 msgid "No saved data for this content type yet."
 msgstr "此內容類型尚無儲存的資料。"
 
-#: adSkip.py:491
+#: adSkip.py:519
 msgid "No skip button found."
 msgstr "找不到略過按鈕。"
 
-#: Download_core.py:2582
+#: Download_core.py:2779
 msgid "No valid multimedia link found."
 msgstr "找不到有效的多媒體連結。"
 
-#: addonCore.py:739
+#: addonCore.py:829
 msgid "No video history yet"
 msgstr "尚無影片歷史記錄"
 
-#: channel_core.py:273
-#: playlist.py:471
-#: search.py:562
+#: channel_core.py:276
+#: playlist.py:478
+#: search.py:541
 msgid "No videos to download."
 msgstr "沒有可下載的影片。"
 
-#: addonCore.py:693
+#: addonCore.py:745
 msgid "Not a YouTube URL"
 msgstr "不是 YouTube 網址"
 
-#: Download_core.py:2615
+#: Download_core.py:2812
 msgid "Not a YouTube video or valid multimedia link"
 msgstr "不是 YouTube 影片或有效的多媒體連結"
 
@@ -1195,35 +1176,30 @@ msgstr "不是 YouTube 影片或有效的多媒體連結"
 msgid "Open URL"
 msgstr "開啟網址"
 
-#: addonCore.py:465
+#: addonCore.py:492
 msgid "Open context menu (single tap), open download folder (double tap), open search dialog (triple tap)"
 msgstr "開啟內容功能表（單擊）、開啟下載資料夾（雙擊）、開啟搜尋對話方塊（三擊）"
 
-#: addonCore.py:530
+#: addonCore.py:574
 msgid "Open download list (single tap), download fail manager (double tap), video history report (triple tap)"
 msgstr "開啟下載清單（單擊），下載失敗管理員（雙擊），影片歷史記錄報表（三擊）"
 
-#: channel_core.py:1576
+#: channel_core.py:1581
 msgid "Open in browser"
 msgstr "在瀏覽器中開啟"
 
-#: Youtube_settings.py:355
-#: Youtube_settings.py:480
-msgid "Opera"
-msgstr "Opera"
-
-#: channel_core.py:267
-#: search.py:226
+#: channel_core.py:270
+#: search.py:243
 msgid "Page number out of range (1-{})."
 msgstr "頁碼超出範圍 (1-{})。"
 
-#: channel_core.py:372
+#: channel_core.py:375
 #: playlist.py:123
-#: search.py:185
+#: search.py:202
 msgid "Page {}/{}"
 msgstr "第 {}/{} 頁"
 
-#: channel_core.py:713
+#: channel_core.py:716
 #: video_history.py:122
 msgid "Pin"
 msgstr "固定"
@@ -1238,17 +1214,17 @@ msgstr "{count} 個項目的固定狀態已變更"
 msgid "Pinned"
 msgstr "已固定"
 
-#: playlist.py:418
-#: search.py:507
+#: playlist.py:425
+#: search.py:486
 msgid "Play on YouTube"
 msgstr "在 YouTube 上播放"
 
-#: addonCore.py:378
+#: addonCore.py:387
 msgid "Playlist"
 msgstr "播放清單"
 
-#: channel_core.py:1619
-#: playlist.py:481
+#: channel_core.py:1624
+#: playlist.py:488
 msgid "Playlist download started."
 msgstr "播放清單下載已開始。"
 
@@ -1256,15 +1232,15 @@ msgstr "播放清單下載已開始。"
 msgid "Playlist download started: {title}"
 msgstr "播放清單下載已開始：{title}"
 
-#: addonCore.py:905
+#: addonCore.py:995
 msgid "Playlist mode disabled"
 msgstr "播放清單模式已停用"
 
-#: addonCore.py:905
+#: addonCore.py:995
 msgid "Playlist mode enabled"
 msgstr "播放清單模式已啟用"
 
-#: channel_core.py:69
+#: channel_core.py:72
 msgid "Playlists"
 msgstr "播放清單"
 
@@ -1278,16 +1254,16 @@ msgstr "請輸入頻道網址。"
 msgid "Please enter a channel name."
 msgstr "請輸入頻道名稱。"
 
-#: search.py:231
+#: search.py:248
 msgid "Please enter a search term."
 msgstr "請輸入搜尋詞。"
 
-#: channel_core.py:261
-#: search.py:220
+#: channel_core.py:264
+#: search.py:237
 msgid "Please enter a valid number."
 msgstr "請輸入有效的數字。"
 
-#: channel_core.py:68
+#: channel_core.py:71
 msgid "Podcasts"
 msgstr "Podcast"
 
@@ -1295,9 +1271,9 @@ msgstr "Podcast"
 msgid "Preview start"
 msgstr "預覽開始"
 
-#: channel_core.py:163
+#: channel_core.py:166
 #: playlist.py:75
-#: search.py:121
+#: search.py:138
 msgid "PreviousPage"
 msgstr "上一頁"
 
@@ -1305,15 +1281,15 @@ msgstr "上一頁"
 msgid "Processing snapshot..."
 msgstr "正在處理快照..."
 
-#: Youtube_settings.py:389
+#: Youtube_settings.py:406
 msgid "Proxy &URL:"
 msgstr "代理伺服器網址(&U):"
 
-#: Youtube_settings.py:135
+#: Youtube_settings.py:167
 msgid "Read YouTube subtitles automatically (Chrome, Edge, Firefox)"
 msgstr "自動朗讀 YouTube 字幕 (Chrome、Edge、Firefox)"
 
-#: channel_core.py:144
+#: channel_core.py:147
 msgid "Ready"
 msgstr "就緒"
 
@@ -1325,106 +1301,98 @@ msgstr "移除"
 msgid "Remove all items from the video history?"
 msgstr "是否從影片歷史記錄中移除所有項目？"
 
-#: channel_core.py:1595
-#: search.py:520
+#: channel_core.py:1600
+#: search.py:499
 msgid "Remove from list"
 msgstr "從清單中移除"
 
-#: Youtube_settings.py:409
+#: Youtube_settings.py:426
 msgid "Reset to &safe settings (recommended if blocked)"
 msgstr "重設為安全設定(&S) (若遭封鎖建議使用)"
 
-#: Youtube_settings.py:694
+#: Youtube_settings.py:630
 msgid "Reset to safe settings. Remember to use cookies for best results."
 msgstr "重設為安全設定。記得使用 Cookie 以獲得最佳效果。"
 
-#: Download_core.py:1206
+#: Download_core.py:1369
 msgid "Resume downloads"
 msgstr "繼續下載"
 
-#: Youtube_settings.py:109
+#: Youtube_settings.py:141
 msgid "Resume interrupted downloads on restart"
 msgstr "重新啟動時繼續未完成的下載"
 
-#: addonCore.py:885
+#: addonCore.py:975
 msgid "Save description (single tap), save subtitles (double tap), read YouTube subtitles automatically (triple tap): toggle each option"
 msgstr "儲存影片資訊 (按一下)、儲存字幕 (按兩下)、自動朗讀 YouTube 字幕 (按三下)：切換各個選項"
 
-#: addonCore.py:891
+#: addonCore.py:981
 msgid "Save description disabled"
 msgstr "已停用儲存影片資訊"
 
-#: addonCore.py:891
+#: addonCore.py:981
 msgid "Save description enabled"
 msgstr "已啟用儲存影片資訊"
 
-#: Youtube_settings.py:124
+#: Youtube_settings.py:156
 msgid "Save subtitles as a text file"
 msgstr "將字幕儲存為文字檔"
 
-#: addonCore.py:893
+#: addonCore.py:983
 msgid "Save subtitles disabled"
 msgstr "已停用儲存字幕"
 
-#: addonCore.py:893
+#: addonCore.py:983
 msgid "Save subtitles enabled"
 msgstr "已啟用儲存字幕"
 
-#: Youtube_settings.py:119
+#: Youtube_settings.py:151
 msgid "Save video description as a text file"
 msgstr "將影片資訊儲存為文字檔"
 
-#: search.py:88
+#: search.py:105
 msgid "Search"
 msgstr "搜尋"
 
-#: search.py:54
+#: search.py:72
 msgid "Search YouTube"
 msgstr "搜尋 YouTube"
 
-#: search.py:85
+#: search.py:102
 msgid "Search YouTube:"
 msgstr "搜尋 YouTube："
 
-#: addonCore.py:664
+#: addonCore.py:716
 msgid "Search Youtube"
 msgstr "搜尋 YouTube"
 
-#: search.py:238
+#: search.py:255
 msgid "Search already in progress."
 msgstr "搜尋已經在進行中。"
 
-#: search.py:473
+#: search.py:453
 msgid "Search completed."
 msgstr "搜尋已完成。"
 
-#: search.py:482
+#: search.py:461
 msgid "Search failed."
 msgstr "搜尋失敗。"
 
-#: search.py:481
+#: search.py:460
 msgid "Search failed: {error}"
 msgstr "搜尋失敗：{error}"
 
-#: channel_core.py:137
+#: channel_core.py:140
 msgid "Search:"
 msgstr "搜尋："
 
-#: search.py:267
+#: search.py:279
 msgid "Searching..."
 msgstr "搜尋中..."
 
-#: Youtube_settings.py:70
+#: Youtube_settings.py:102
 msgid "Select a directory"
 msgstr "選擇目錄"
-
-#: Youtube_settings.py:497
-msgid ""
-"Select the browser you are currently logged into YouTube with.\n"
-"Close that browser first if possible -- yt-dlp usually cannot read its cookie database while the browser is still running."
-msgstr ""
-"請選擇您目前登入 YouTube 的瀏覽器。\n"
-"如果可能，請先關閉該瀏覽器 — yt-dlp 通常無法在瀏覽器執行時讀取其 Cookie 資料庫。"
 
 #: download_list.py:216
 msgid "Selected item(s) already downloading"
@@ -1443,44 +1411,44 @@ msgstr "選取的項目已移至下載佇列的最前方"
 msgid "Selected items removed"
 msgstr "已移除所選項目"
 
-#: addonCore.py:698
-#: channel_core.py:1608
-#: playlist.py:453
-#: search.py:531
+#: addonCore.py:750
+#: channel_core.py:1613
+#: playlist.py:460
+#: search.py:510
 msgid "Short URL copied to clipboard"
 msgstr "短網址已複製到剪貼簿"
 
-#: channel_core.py:66
+#: channel_core.py:69
 msgid "Shorts"
 msgstr "Shorts 短片"
 
-#: channel_core.py:155
+#: channel_core.py:158
 #: playlist.py:67
-#: search.py:112
+#: search.py:129
 msgid "Show items:"
 msgstr "顯示項目："
 
-#: Youtube_settings.py:266
+#: Youtube_settings.py:298
 msgid "Skip &unavailable fragments"
 msgstr "跳過無法使用的片段 (&u)"
 
-#: Youtube_settings.py:169
+#: Youtube_settings.py:201
 msgid "Skip YouTube a&ds automatically (Z skips the ad that is playing)"
 msgstr "自動略過 YouTube 廣告 (按下 Z 鍵可略過目前播放的廣告)"
 
-#: Youtube_settings.py:182
+#: Youtube_settings.py:214
 msgid "Skip button te&xt for other YouTube languages, comma separated (for example {example}):"
 msgstr "其他 YouTube 語言的略過按鈕文字，以逗號分隔 (例如 {example})："
 
-#: Youtube_settings.py:104
+#: Youtube_settings.py:136
 msgid "Skip existing files"
 msgstr "跳過現有檔案"
 
-#: addonCore.py:563
+#: addonCore.py:607
 msgid "Skip the YouTube ad that is playing (Z by default on YouTube pages)"
 msgstr "略過正在播放的 YouTube 廣告 (在 YouTube 頁面上預設為 Z 鍵)"
 
-#: addonCore.py:661
+#: addonCore.py:713
 msgid "Snapshot"
 msgstr "快照"
 
@@ -1488,21 +1456,21 @@ msgstr "快照"
 msgid "Snapshot file already exists"
 msgstr "快照檔案已存在"
 
-#: Youtube_settings.py:273
+#: Youtube_settings.py:305
 msgid "Sound && Status Announcements"
 msgstr "聲音與狀態播報 (&S)"
 
-#: Youtube_settings.py:197
+#: Youtube_settings.py:229
 msgid "Speed && Connections"
 msgstr "速度與連線 (&S)"
 
 #: Trim.py:173
 #: channel_dialogs.py:167
-#: search.py:689
+#: search.py:668
 msgid "Start download"
 msgstr "開始下載"
 
-#: Youtube_settings.py:89
+#: Youtube_settings.py:121
 msgid "Start download immediately (NVDA+Y)"
 msgstr "立即開始下載 (NVDA+Y)"
 
@@ -1519,7 +1487,11 @@ msgstr "開始時間："
 msgid "Started {count} download(s)"
 msgstr "已開始 {count} 個下載"
 
-#: addonCore.py:426
+#: addonCore.py:783
+msgid "Starting download from {time}: {format}"
+msgstr "正在從 {time} 開始下載：{format}"
+
+#: addonCore.py:437
 msgid "Starting download: {format} - {title}"
 msgstr "正在開始下載：{format} - {title}"
 
@@ -1527,7 +1499,7 @@ msgstr "正在開始下載：{format} - {title}"
 msgid "Starting download: {title}"
 msgstr "開始下載：{title}"
 
-#: Download_core.py:1643
+#: Download_core.py:1828
 msgid "Starting next download from queue: {title}"
 msgstr "正在從佇列開始下一個下載：{title}"
 
@@ -1539,7 +1511,7 @@ msgstr "開始 {count} 個待下載項目"
 msgid "Status"
 msgstr "狀態"
 
-#: Youtube_settings.py:129
+#: Youtube_settings.py:161
 msgid "Subtitle languages, comma separated (for example th,en):"
 msgstr "字幕語言，以逗號分隔 (例如 th,en)："
 
@@ -1551,11 +1523,11 @@ msgstr "此項目沒有網址"
 msgid "This item is already downloading"
 msgstr "此項目正在下載中"
 
-#: Download_core.py:2145
+#: Download_core.py:2336
 msgid "This livestream hasn't started yet. It starts in {time}."
 msgstr "此直播尚未開始。將於 {time} 後開始。"
 
-#: Download_core.py:2143
+#: Download_core.py:2334
 msgid "This video hasn't premiered yet. It starts in {time}."
 msgstr "此影片尚未首播。將於 {time} 後開始。"
 
@@ -1563,29 +1535,29 @@ msgstr "此影片尚未首播。將於 {time} 後開始。"
 msgid "Title"
 msgstr "標題"
 
-#: channel_core.py:1649
-#: playlist.py:443
+#: channel_core.py:1654
+#: playlist.py:450
 msgid "Title correction completed and locked."
 msgstr "標題修正已完成並鎖定。"
 
-#: channel_core.py:580
+#: channel_core.py:583
 msgid "Title correction completed for {count} videos."
 msgstr "已完成 {count} 部影片的標題修正。"
 
-#: channel_core.py:1651
-#: playlist.py:445
+#: channel_core.py:1656
+#: playlist.py:452
 msgid "Title correction failed."
 msgstr "標題修正失敗。"
 
-#: addonCore.py:568
+#: addonCore.py:612
 msgid "Toggle download immediately"
 msgstr "切換為立即下載"
 
-#: addonCore.py:900
+#: addonCore.py:990
 msgid "Toggle playlist mode"
 msgstr "切換播放清單模式"
 
-#: addonCore.py:662
+#: addonCore.py:714
 msgid "Trim setting"
 msgstr "剪輯設定"
 
@@ -1599,7 +1571,7 @@ msgstr "正在剪輯並下載 {format}..."
 msgid "URL"
 msgstr "URL"
 
-#: channel_core.py:1611
+#: channel_core.py:1616
 msgid "URL copied to clipboard"
 msgstr "網址已複製到剪貼簿"
 
@@ -1607,12 +1579,12 @@ msgstr "網址已複製到剪貼簿"
 msgid "URL is required"
 msgstr "需要網址"
 
-#: Download_core.py:2520
+#: Download_core.py:2717
 msgid "URL not found"
 msgstr "找不到網址"
 
-#: Download_core.py:1498
-#: addonCore.py:420
+#: Download_core.py:1683
+#: addonCore.py:431
 #: downloadFail.py:110
 #: downloadFail.py:111
 #: downloadFail.py:112
@@ -1621,7 +1593,7 @@ msgstr "找不到網址"
 msgid "Unknown"
 msgstr "未知"
 
-#: channel_core.py:713
+#: channel_core.py:716
 #: video_history.py:122
 msgid "Unpin"
 msgstr "取消固定"
@@ -1630,70 +1602,70 @@ msgstr "取消固定"
 msgid "Unpinned"
 msgstr "已取消固定"
 
-#: Youtube_settings.py:440
+#: Youtube_settings.py:457
 msgid "Update Deno now"
 msgstr "立即更新 Deno"
 
-#: Youtube_settings.py:776
-#: Youtube_settings.py:791
-#: addonCore.py:298
+#: Youtube_settings.py:712
+#: Youtube_settings.py:727
+#: addonCore.py:307
 msgid "Update failed: {str}"
 msgstr "更新失敗：{str}"
 
-#: Youtube_settings.py:429
-#: Youtube_settings.py:444
+#: Youtube_settings.py:446
+#: Youtube_settings.py:461
 msgid "Update status: Idle"
 msgstr "更新狀態：閒置"
 
-#: Youtube_settings.py:775
-#: Youtube_settings.py:790
+#: Youtube_settings.py:711
+#: Youtube_settings.py:726
 msgid "Update status: Update failed: {str}"
 msgstr "更新狀態：更新失敗：{str}"
 
-#: Youtube_settings.py:771
-#: Youtube_settings.py:786
+#: Youtube_settings.py:707
+#: Youtube_settings.py:722
 msgid "Update status: Update successful"
 msgstr "更新狀態：更新成功"
 
-#: Youtube_settings.py:760
-#: Youtube_settings.py:783
+#: Youtube_settings.py:696
+#: Youtube_settings.py:719
 msgid "Update status: Updating..."
 msgstr "更新狀態：正在更新..."
 
-#: Youtube_settings.py:425
+#: Youtube_settings.py:442
 msgid "Update yt-dlp now"
 msgstr "立即更新 yt-dlp"
 
-#: Youtube_settings.py:784
+#: Youtube_settings.py:720
 msgid "Updating Deno..."
 msgstr "正在更新 Deno..."
 
-#: Youtube_settings.py:761
-#: addonCore.py:293
+#: Youtube_settings.py:697
+#: addonCore.py:302
 msgid "Updating yt-dlp..."
 msgstr "正在更新 yt-dlp..."
 
-#: Youtube_settings.py:330
+#: Youtube_settings.py:362
 msgid "Use &cookies (recommended to avoid block)"
 msgstr "使用(&c) cookies（建議使用以避免遭封鎖）"
 
-#: Youtube_settings.py:373
+#: Youtube_settings.py:390
 msgid "Use &custom user agent"
 msgstr "使用自訂使用者代理(&c)"
 
-#: Youtube_settings.py:384
+#: Youtube_settings.py:401
 msgid "Use &proxy"
 msgstr "使用(&p) 代理伺服器"
 
-#: Youtube_settings.py:202
+#: Youtube_settings.py:234
 msgid "Use download section"
 msgstr "使用下載區段"
 
-#: Youtube_settings.py:378
+#: Youtube_settings.py:395
 msgid "User &agent:"
 msgstr "使用者代理(&a)："
 
-#: addonCore.py:656
+#: addonCore.py:708
 msgid "Video History Report"
 msgstr "影片歷史紀錄報告"
 
@@ -1703,10 +1675,14 @@ msgstr "影片歷史紀錄報告 - 絕對 YouTube"
 
 #: downloadFail.py:70
 #: download_list.py:69
-#: search.py:30
+#: search.py:48
 #: video_history.py:39
 msgid "Video Title"
 msgstr "影片標題"
+
+#: addonCore.py:777
+msgid "Video URL at the current time copied to clipboard"
+msgstr "目前時間的影片網址已複製到剪貼簿"
 
 #: Trim.py:143
 msgid "Video duration: unknown; Overall period: 0 seconds"
@@ -1720,7 +1696,7 @@ msgstr "影片長度：{duration}；總時長：{period} 秒"
 msgid "Video history cleared"
 msgstr "已清除影片歷史紀錄"
 
-#: channel_core.py:65
+#: channel_core.py:68
 msgid "Videos"
 msgstr "影片"
 
@@ -1732,16 +1708,16 @@ msgstr "{title} 中的影片"
 msgid "Waiting"
 msgstr "等待中"
 
-#: addonCore.py:772
-#: addonCore.py:785
+#: addonCore.py:862
+#: addonCore.py:875
 msgid "You must be on a YouTube page to use this feature"
 msgstr "您必須位於 YouTube 頁面才能使用此功能"
 
-#: Youtube_settings.py:164
+#: Youtube_settings.py:196
 msgid "YouTube ad skipping"
 msgstr "YouTube 廣告略過功能"
 
-#: channel_core.py:32
+#: channel_core.py:35
 msgid "Your favorite channel"
 msgstr "您的最愛頻道"
 
@@ -1753,7 +1729,7 @@ msgstr "無效"
 msgid "invalid (negative)"
 msgstr "無效（負數）"
 
-#: search.py:48
+#: search.py:66
 msgid "loading..."
 msgstr "載入中..."
 
@@ -1761,49 +1737,36 @@ msgstr "載入中..."
 msgid "unknown"
 msgstr "未知"
 
-#: Youtube_settings.py:631
-msgid "unknown error"
-msgstr "未知錯誤"
-
-#: Youtube_settings.py:415
+#: Youtube_settings.py:432
 msgid "yt-dlp Update"
 msgstr "yt-dlp 更新"
 
-#: Youtube_settings.py:772
-#: addonCore.py:295
+#: Youtube_settings.py:708
+#: addonCore.py:304
 msgid "yt-dlp updated successfully"
 msgstr "yt-dlp 更新成功"
 
-#: Download_core.py:2552
-#: Youtube_settings.py:513
+#: Download_core.py:2749
+#: Download_core.py:2818
+#: Youtube_settings.py:498
 msgid "yt-dlp.exe missing"
 msgstr "找不到 yt-dlp.exe"
 
-#: channel_core.py:994
-#: search.py:242
+#: channel_core.py:997
+#: search.py:259
 msgid "yt-dlp.exe not found."
 msgstr "找不到 yt-dlp.exe。"
 
-#: Youtube_settings.py:519
-msgid ""
-"{browser} appears to still be running. The cookie database is usually locked while the browser is open, so the export will likely fail with a database error.\n"
-"\n"
-"Close {browser} completely, then click OK to continue anyway or Cancel to stop and close it first."
-msgstr ""
-"{browser} 似乎仍在執行。瀏覽器開啟時，Cookie 資料庫通常會被鎖定，因此匯率可能會因資料庫錯誤而失敗。\n"
-"\n"
-"請完全關閉 {browser}，然後按一下「確定」繼續，或按一下「取消」停止並先將其關閉。"
-
-#: channel_core.py:334
-#: search.py:609
+#: channel_core.py:337
+#: search.py:588
 msgid "{count} downloads queued."
 msgstr "已將 {count} 個下載加入佇列。"
 
-#: channel_core.py:1279
+#: channel_core.py:1284
 msgid "{count} new items updated."
 msgstr "已更新 {count} 個新項目。"
 
-#: Download_core.py:1860
+#: Download_core.py:2049
 msgid "{mb} MB downloaded"
 msgstr "已下載 {mb} MB"
 
@@ -1819,16 +1782,16 @@ msgstr ""
 "{name} {new} 可用 (已安裝: {old})。\n"
 "是否立即更新？"
 
-#: Download_core.py:1845
+#: Download_core.py:2034
 msgid "{percent}%"
 msgstr "{percent}%"
 
-#: addonCore.py:919
+#: addonCore.py:1009
 msgid "{quality} kbps"
 msgstr "{quality} kbps"
 
-#: channel_core.py:373
+#: channel_core.py:376
 #: playlist.py:124
-#: search.py:186
+#: search.py:203
 msgid "{}, showing {} of {} videos"
 msgstr "{}，顯示第 {} 個，共 {} 個影片"
